@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const baseUrl = siteConfig.url.replace(/\/$/, '');
   const pageUrl = `${baseUrl}/${SLUG}`;
-  const ogImageUrl = `/api/og?title=${encodeURIComponent(project.title)}&subtitle=${encodeURIComponent(project.subtitle)}&category=${encodeURIComponent(project.category)}`;
+  const ogImageUrl = '/assets/CICD-Pipeline.png';
 
   return {
     title: project.seoTitle,

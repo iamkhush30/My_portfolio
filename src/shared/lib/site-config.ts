@@ -4,7 +4,7 @@ export const siteConfig = {
   description:
     'Portfolio of Khush Makwana — Cloud & DevOps Engineer and UI/UX Designer. Specializing in CI/CD pipelines, container orchestration, AWS infrastructure, and intuitive interface design.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://khushmakwana.com',
-  ogImage: '/api/og',
+  ogImage: '/favicon.png',
   links: {
     github: 'https://github.com/iamkhush30',
     linkedin: 'https://linkedin.com/in/khush30',
