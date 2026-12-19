@@ -1,8 +1,6 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  output: 'export',
-  trailingSlash: true,
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -16,10 +14,14 @@ const nextConfig: NextConfig = {
         destination: '/cicd-pipeline-ml-app',
         permanent: true,
       },
+      {
+        source: '/terraform-aws-web-hosting',
+        destination: '/aws-web-hosting',
+        permanent: true,
+      },
     ];
   },
   images: {
-    unoptimized: true,
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       {

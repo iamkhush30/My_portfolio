@@ -235,14 +235,14 @@ export const SkillsParallax = () => {
                 </div>
               </div>
 
-              {/* One "See proof →" link to matching Vault project */}
+              {/* One link to the matching Vault project */}
               <div className="pt-4 border-t border-border">
                 <Link
                   href={cap.proofHref}
                   className="inline-flex items-center gap-2 text-primary hover:text-blue-700 font-semibold text-sm group-hover:gap-3 transition-all"
-                  aria-label={`See proof for ${cap.title}`}
+                  aria-label={`Explore ${cap.title}`}
                 >
-                  <span>See proof</span>
+                  <span>Explore</span>
                   <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>

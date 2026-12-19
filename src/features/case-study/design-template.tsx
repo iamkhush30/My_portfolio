@@ -71,8 +71,8 @@ export const DesignProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
       name: siteConfig.name,
       url: baseUrl,
     },
-    datePublished: `${project.date}-01-01`,
-    image: `${baseUrl}${project.image}`,
+    datePublished: project.date ? `${project.date}-01-01` : undefined,
+    image: project.image ? `${baseUrl}${project.image}` : undefined,
     url: `${baseUrl}/${project.slug}`,
     keywords: project.tools.join(', '),
   };
@@ -506,7 +506,7 @@ export const DesignProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                       </div>
                     ))}
                   </div>
-                ) : (
+                ) : project.image ? (
                   <div className="rounded-xl sm:rounded-2xl border border-border bg-white p-4 sm:p-6 md:p-8 space-y-4 sm:space-y-6 w-full min-w-0">
                     <div className="relative aspect-[16/10] sm:aspect-[21/9] rounded-lg sm:rounded-xl overflow-hidden bg-slate-900 border border-border">
                       <Image
@@ -518,7 +518,7 @@ export const DesignProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                       />
                     </div>
                   </div>
-                )}
+                ) : null}
               </section>
 
               {/* Previous / Next Project Navigation */}

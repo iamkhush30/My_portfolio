@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     siteName: 'Khush Makwana Portfolio',
     images: [
       {
-        url: '/favicon.png',
+        url: '/api/og?title=Khush%20Makwana&subtitle=Cloud%20%26%20DevOps%20Engineer%20%C2%B7%20UI%2FUX%20Designer&category=Portfolio',
         width: 1200,
         height: 630,
         alt: 'Khush Makwana | Cloud & DevOps Engineer, UI/UX Designer',
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
       'Portfolio of Khush Makwana — Cloud & DevOps Engineer and UI/UX Designer.',
     creator: '@iamkhush30',
     images: [
-      '/favicon.png',
+      '/api/og?title=Khush%20Makwana&subtitle=Cloud%20%26%20DevOps%20Engineer%20%C2%B7%20UI%2FUX%20Designer&category=Portfolio',
     ],
   },
   robots: {

@@ -228,7 +228,7 @@ export const StickySectionNav: React.FC<StickySectionNavProps> = ({ sections }) 
           </button>
 
           <Link
-            href="/#vault"
+            href="/vault"
             className="hover:text-blue-400 flex items-center gap-1 transition-colors cursor-pointer"
             aria-label="Return to Vault archive"
           >

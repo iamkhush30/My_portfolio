@@ -7,7 +7,7 @@ export const AboutEducation: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
 
-  const fullText = `I'm Khush Makwana — a Cloud & DevOps Engineer and UI/UX Designer. I architect automated CI/CD pipelines using GitLab, Jenkins, Docker, and Kubernetes, delivering software from code commit to containerized registry without manual handoffs. On AWS, I provision modular infrastructure with Terraform, multi-AZ networking, and proactive CloudWatch telemetry. On the design side, I engineer high-density dashboards, wireframes, and design systems in Figma. I treat both disciplines as one: engineering makes my interfaces buildable, and design makes my infrastructure intuitive.`;
+  const fullText = `I'm Khush Makwana, a self-taught Cloud & DevOps engineer and UI/UX designer. On the cloud side, I built a Jenkins, Docker, and Nexus pipeline that tests a Flask app and stops the build when tests fail, and a Terraform setup on AWS that serves my portfolio from private EC2 instances across two AZs, behind a load balancer with auto scaling. On the design side, I've taught UI/UX to college students for six months and work in Figma on wireframes and design systems. I treat both as one discipline: engineering makes my interfaces buildable, and design makes my infrastructure intuitive.`;
 
   const words = fullText.split(" ");
   const totalLetters = fullText.length;
@@ -38,7 +38,7 @@ export const AboutEducation: React.FC = () => {
                 <span className="text-body text-foreground leading-[1.45]">
                   Cloud Infrastructure & DevOps Pipelines
                   <br />
-                  <span className="text-muted-foreground text-sm">Terraform · Docker · Kubernetes · AWS</span>
+                  <span className="text-muted-foreground text-sm">Terraform · Docker · Jenkins · AWS </span>
                 </span>
               </div>
             </div>

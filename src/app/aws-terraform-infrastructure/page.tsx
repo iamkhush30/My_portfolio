@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const baseUrl = siteConfig.url.replace(/\/$/, '');
   const pageUrl = `${baseUrl}/${SLUG}`;
-  const ogImageUrl = '/assets/Terraform-Provisioned%20AWS%20Infrastructure.png';
+  const ogImageUrl = `/api/og?title=${encodeURIComponent(project.title)}&subtitle=${encodeURIComponent(project.subtitle)}&category=${encodeURIComponent(project.category)}`;
 
   return {
     title: project.seoTitle,

@@ -1,10 +1,9 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { ArrowUp, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { siteConfig } from "@/shared/lib/site-config";
 
 const NAV_LINKS = [
+  { label: "Home", href: "/#hero" },
   { label: "About", href: "/#about" },
   { label: "My Lab", href: "/#lab" },
   { label: "Vault", href: "/#vault" },
@@ -12,84 +11,45 @@ const NAV_LINKS = [
 ];
 
 const SOCIAL_LINKS = [
-  { label: "GitHub", href: "https://github.com/iamkhush30", handle: "@iamkhush30" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/khush30", handle: "in/khush30" },
-  { label: "Mail", href: "mailto:khushmakwana1980@gmail.com", handle: "khushmakwana1980@gmail.com" },
+  { label: "GitHub", href: siteConfig.links.github, handle: "@iamkhush30", icon: Github, external: true },
+  { label: "LinkedIn", href: siteConfig.links.linkedin, handle: "in/khush30", icon: Linkedin, external: true },
+  { label: "Email", href: `mailto:${siteConfig.links.email}`, handle: siteConfig.links.email, icon: Mail },
 ];
 
-export const Footer: React.FC = () => {
-  const [mounted, setMounted] = useState(false);
-  const [currentTime, setCurrentTime] = useState<Date | null>(null);
+const navLinkClass =
+  "group inline-flex w-fit items-center gap-2 text-sm font-medium text-white/70 transition-colors duration-200 hover:text-[hsl(var(--primary))]";
 
-  useEffect(() => {
-    setMounted(true);
-    setCurrentTime(new Date());
-
-    const timer = window.setInterval(() => {
-      setCurrentTime(new Date());
-    }, 1000);
-
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const currentYear = mounted && currentTime ? currentTime.getFullYear() : new Date().getFullYear();
-
-  const dayDate =
-    mounted && currentTime
-      ? new Intl.DateTimeFormat("en-GB", {
-        weekday: "long",
-        day: "2-digit",
-        month: "long",
-        year: "numeric",
-        timeZone: "Asia/Kolkata",
-      }).format(currentTime)
-      : "Active System";
-
-  const timeZoneLabel =
-    mounted && currentTime
-      ? new Intl.DateTimeFormat("en-US", {
-        timeZone: "Asia/Kolkata",
-        timeZoneName: "short",
-      }).formatToParts(currentTime).find((part) => part.type === "timeZoneName")?.value ?? "IST"
-      : "IST (Asia/Kolkata)";
+export const Footer = () => {
+  const currentYear = new Date().getFullYear();
 
   return (
     <footer
       id="contact"
-      className="relative bg-[var(--dark-bg)] border-t border-[var(--dark-border)] overflow-hidden"
+      className="relative isolate overflow-hidden border-t border-white/[0.08] bg-[var(--dark-bg)] text-[var(--dark-text)]"
       aria-label="Site footer"
     >
-      {/* ── Main Grid: 3 columns on desktop ── */}
       <div
-        className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr] md:gap-x-8 lg:gap-x-12"
-        style={{ borderBottom: "1px solid var(--footer-line)" }}
-      >
-        {/* Col 1 — Brand */}
-        <div className="footer-box min-h-[180px] md:min-h-[320px] px-[var(--space-md)] py-[var(--space-lg)] sm:px-[var(--space-lg)] sm:py-[var(--space-xl)]">
-          <p className="text-heading text-[var(--dark-text)]">
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_82%_0%,rgba(37,99,235,0.12),transparent_44%)]"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 grid grid-cols-1 border-b border-[var(--footer-line)] md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="footer-box border-r-0 px-6 py-9 md:border-r md:px-8 md:py-10 lg:px-12 lg:py-12">
+          <h2 className="font-heading text-[clamp(2rem,4vw,2.75rem)] font-semibold leading-none tracking-[-0.04em] text-[var(--dark-text)]">
             Khush Makwana
+          </h2>
+          <p className="mt-5 max-w-[38ch] text-sm leading-7 text-[var(--dark-text-muted)]">
+            I’m a self-taught Cloud & DevOps enthusiast with teaching experience in web design. I build hands-on projects with AWS and CI/CD, and create user-focused websites.
           </p>
-          <p className="text-body text-[var(--dark-text-muted)] mt-[var(--space-md)] max-w-[320px]">
-            Having a strong foundation in software engineering principles. Good knowledge in AWS cloud infrastructure, automated CI/CD pipelines, and intuitive design systems. Open to engineering roles and ambitious collaborations.
+          <p className="text-nav mt-5 flex items-center gap-2 text-[var(--dark-text-muted)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--primary))]" aria-hidden="true" />
+            Open to engineering roles and collaborations
           </p>
-          <div className="mt-4 pt-3 border-t border-white/5">
-            <a
-              href="mailto:khushmakwana1980@gmail.com"
-              className="text-primary hover:text-blue-400 font-mono text-xs font-semibold flex items-center gap-1.5 transition-colors"
-              aria-label="Send email to khushmakwana1980@gmail.com"
-            >
-              <span>khushmakwana1980@gmail.com</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
         </div>
 
-        {/* Col 2 — Navigation */}
-        <div className="footer-box min-h-[180px] md:min-h-[320px] px-[var(--space-md)] py-[var(--space-lg)] sm:px-[var(--space-lg)] sm:py-[var(--space-xl)]">
-          <p className="text-label text-[var(--dark-text-muted)] mb-[var(--space-lg)] uppercase font-mono text-xs tracking-wider">
-            Navigation
-          </p>
-          <nav className="flex flex-col gap-[var(--space-md)]" aria-label="Footer navigation">
+        <div className="footer-box border-r-0 px-6 py-8 md:border-r md:px-8 md:py-10 lg:px-10 lg:py-12">
+          <p className="text-label text-[var(--dark-text-muted)]">Explore</p>
+          <nav className="mt-5 flex flex-col items-start gap-4" aria-label="Footer navigation">
             {NAV_LINKS.map((link) =>
               link.external ? (
                 <a
@@ -98,104 +58,71 @@ export const Footer: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${link.label} (opens in new tab)`}
-                  className="text-nav text-[var(--dark-text)] opacity-70 hover:opacity-100 hover:text-[hsl(var(--primary))] transition-all duration-[var(--duration-fast)] w-fit relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 hover:after:w-full after:bg-[hsl(var(--primary))] after:transition-all after:duration-[var(--duration-base)] group flex items-center justify-between gap-2"
+                  className={navLinkClass}
                 >
-                  <span>{link.label}</span>
-                  <span className="arrow-icon transition-transform duration-[var(--duration-base)] group-hover:rotate-45 inline-block" aria-hidden="true">
-                    ↗
-                  </span>
+                  {link.label}
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-45 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </a>
               ) : (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  aria-label={link.label}
-                  className="text-nav text-[var(--dark-text)] opacity-70 hover:opacity-100 hover:text-[hsl(var(--primary))] transition-all duration-[var(--duration-fast)] w-fit relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 hover:after:w-full after:bg-[hsl(var(--primary))] after:transition-all after:duration-[var(--duration-base)] group flex items-center justify-between gap-2"
-                >
-                  <span>{link.label}</span>
-                  <span className="arrow-icon transition-transform duration-[var(--duration-base)] group-hover:rotate-45 inline-block" aria-hidden="true">
-                    ↗
-                  </span>
+                <Link key={link.label} href={link.href} className={navLinkClass}>
+                  {link.label}
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-45 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </Link>
-              )
+              ),
             )}
           </nav>
         </div>
 
-        {/* Col 3 — Connect */}
-        <div
-          className="footer-box min-h-[180px] md:min-h-[320px] px-[var(--space-md)] py-[var(--space-lg)] sm:px-[var(--space-lg)] sm:py-[var(--space-xl)]"
-          style={{ borderRight: "none" }}
-        >
-          <p className="text-label text-[var(--dark-text-muted)] mb-[var(--space-lg)] uppercase font-mono text-xs tracking-wider">
-            Connect
-          </p>
-          <div className="flex flex-col gap-[var(--space-md)]">
-            {SOCIAL_LINKS.map((link) => (
+        <div className="footer-box border-r-0 px-6 py-8 md:px-8 md:py-10 lg:px-10 lg:py-12">
+          <p className="text-label text-[var(--dark-text-muted)]">Find me online</p>
+          <div className="mt-5 flex flex-col gap-3">
+            {SOCIAL_LINKS.map(({ label, href, handle, icon: Icon, external }) => (
               <a
-                key={link.label}
-                href={link.href}
-                target={link.label !== "Mail" ? "_blank" : undefined}
-                rel={link.label !== "Mail" ? "noopener noreferrer" : undefined}
-                aria-label={`${link.label}: ${link.handle}`}
-                className="text-nav text-[var(--dark-text)] opacity-70 hover:opacity-100 hover:text-[hsl(var(--primary))] transition-all duration-[var(--duration-fast)] w-fit relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 hover:after:w-full after:bg-[hsl(var(--primary))] after:transition-all after:duration-[var(--duration-base)] group flex items-center justify-between gap-2"
+                key={label}
+                href={href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+                aria-label={`${label}: ${handle}${external ? " (opens in new tab)" : ""}`}
+                className="group flex items-center justify-between gap-4 rounded-md border border-white/[0.08] bg-white/[0.02] px-3.5 py-3 transition-colors duration-200 hover:border-white/[0.16] hover:bg-white/[0.05]"
               >
-                <span>{link.label}</span>
-                <span className="arrow-icon transition-transform duration-[var(--duration-base)] group-hover:rotate-45 inline-block" aria-hidden="true">
-                  ↗
+                <span className="flex min-w-0 items-center gap-3">
+                  <Icon
+                    className="h-4 w-4 shrink-0 text-white/60 transition-colors group-hover:text-[hsl(var(--primary))]"
+                    aria-hidden="true"
+                  />
+                  <span className="flex min-w-0 flex-col">
+                    <span className="text-sm font-medium text-white/85">{label}</span>
+                    <span className="truncate text-xs text-white/45">{handle}</span>
+                  </span>
                 </span>
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 text-white/40 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[hsl(var(--primary))]"
+                  aria-hidden="true"
+                />
               </a>
             ))}
           </div>
         </div>
       </div>
 
-      {/* ── Bottom Bar ── */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
-        <div
-          className="footer-box px-[var(--space-md)] py-[var(--space-lg)] sm:px-[var(--space-lg)] sm:py-[var(--space-xl)]"
-          style={{ borderBottom: "none" }}
+      <div className="relative z-10 flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between md:px-8 lg:px-12">
+        <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-white/45">
+          © {currentYear} Khush Makwana
+        </p>
+        <Link
+          href="/"
+          className="group inline-flex w-fit items-center gap-2 text-xs font-medium text-white/55 transition-colors hover:text-white"
         >
-          <p className="text-label text-[var(--dark-text-muted)]">
-            © {currentYear} Khush Makwana · All rights reserved.
-          </p>
-        </div>
-        <div
-          className="footer-box flex flex-col items-start md:items-end justify-center gap-1 md:gap-0 px-[var(--space-md)] py-[var(--space-lg)] sm:px-[var(--space-lg)] sm:py-[var(--space-xl)]"
-          style={{ borderRight: "none", borderBottom: "none" }}
-        >
-          <p className="text-nav text-[var(--dark-text-muted)]">{dayDate}</p>
-          <p className="text-label text-[var(--dark-text-muted)] mt-1 opacity-70 font-mono text-xs">
-            {timeZoneLabel}
-          </p>
-        </div>
+          Back to top
+          <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" aria-hidden="true" />
+        </Link>
       </div>
-
-      {/* ── Ambient glow ── */}
-      <div
-        className="pointer-events-none absolute top-0 right-0"
-        style={{
-          width: "600px",
-          height: "400px",
-          background:
-            "radial-gradient(ellipse at 100% 0%, rgba(37, 99, 235, 0.4) 0%, rgba(37, 99, 235, 0.15) 40%, transparent 70%)",
-          filter: "blur(80px)",
-          opacity: 0.6,
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute bottom-0 left-0"
-        style={{
-          width: "500px",
-          height: "300px",
-          background:
-            "radial-gradient(ellipse at 0% 100%, rgba(37, 99, 235, 0.3) 0%, rgba(37, 99, 235, 0.08) 50%, transparent 80%)",
-          filter: "blur(70px)",
-          opacity: 0.5,
-        }}
-        aria-hidden="true"
-      />
     </footer>
   );
 };

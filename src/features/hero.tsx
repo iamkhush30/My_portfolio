@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
+import Link from 'next/link';
 import { Linkedin, Github, Mail } from "lucide-react";
 import "./hero.css";
 
@@ -323,13 +324,13 @@ export const Hero = () => {
             <p className="hero-tagline text-body text-left">Where cloud infrastructure meets intention — I architect automated CI/CD pipelines, containerized systems, and human-centered interfaces.</p>
             <div className="hero-availability">Open to select projects — let's talk</div>
             <div className="hero-btns flex flex-wrap items-center gap-3">
-              <a href="#vault" className="hero-btn-primary text-button" aria-label="View projects">
+              <Link href="/vault" className="hero-btn-primary text-button" aria-label="View projects">
                 <span>View projects</span>
                 <svg className="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path d="M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   <path d="M13 5l6 7-6 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-              </a>
+              </Link>
             </div>
             <div className="hero-socials">
               <a href="https://linkedin.com/in/khush30" target="_blank" rel="noopener noreferrer" className="hero-social-icon" aria-label="Khush Makwana on LinkedIn">

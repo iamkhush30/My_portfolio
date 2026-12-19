@@ -22,6 +22,14 @@ export interface SpecGroup {
   items: string[];
 }
 
+export interface ArchitectureDecision {
+  id: string;
+  title: string;
+  tag: string;
+  configuration: string;
+  implication: string;
+}
+
 export interface ScreenItem {
   title: string;
   desc: string;
@@ -79,13 +87,13 @@ export interface ProjectItem {
   category: ProjectCategory;
   template: ProjectTemplate;
   role: string;
-  date: string;
+  date?: string;
   tools: string[];
   summary: string;
   archivedParagraph?: string;
   seoTitle: string;
   seoDescription: string;
-  image: string;
+  image?: string;
   githubUrl?: string;
   liveUrl?: string;
   figmaUrl?: string;
@@ -95,6 +103,7 @@ export interface ProjectItem {
   pipelineFlow?: string;
   stages?: ProjectStage[];
   breakdown?: { stage: string; action: string; detail: string }[];
+  architectureDecisions?: ArchitectureDecision[];
   infrastructureSpecs?: SpecGroup[];
   codeSnippets?: { title: string; language: string; code: string }[];
   engineeringChallenges?: EngineeringChallenge[];
@@ -139,7 +148,7 @@ export const PROJECTS: ProjectItem[] = [
     seoTitle: 'CI/CD Pipeline for ML App | Khush Makwana DevOps Case Study',
     seoDescription:
       'Technical breakdown of the Jenkins CI/CD pipeline using Pytest, Docker, Sonatype Nexus, AWS ECR, Terraform, and local container deployment for a Heart Disease Machine Learning application.',
-    image: '/assets/CICD-Pipeline.png',
+    image: '/assets/cicd-ml-pipeline.svg',
     githubUrl: 'https://github.com/iamkhush30/HeartRisk-Predictor',
     hasLivePreview: false,
     metrics: [
@@ -334,7 +343,7 @@ export const PROJECTS: ProjectItem[] = [
     seoTitle: 'Terraform AWS Infrastructure | Khush Makwana Cloud & DevOps',
     seoDescription:
       'Accurate breakdown of modular AWS infrastructure built with Terraform (>= 1.5.0, AWS Provider ~> 6.0) in ap-south-1: Dynamic Ubuntu AMI, EC2 with Nginx user_data, encrypted S3, on-demand DynamoDB, and multi-environment modules.',
-    image: '/assets/Terraform-Provisioned AWS Infrastructure.png',
+    image: '/assets/terraform-aws-infrastructure-overview.svg',
     githubUrl: 'https://github.com/iamkhush30/aws-terraform-infrastructure',
     hasLivePreview: false,
     isDraftSlot: false,
@@ -472,6 +481,221 @@ export const PROJECTS: ProjectItem[] = [
     ],
     todoPlaceholders: [],
   },
+
+  {
+    id: '05',
+    slug: 'aws-web-hosting',
+    title: 'AWS Portfolio Web Hosting',
+    shortTitle: 'AWS Web Hosting · Terraform',
+    subtitle: 'Static Portfolio Hosting on AWS',
+    tagline: 'AWS · Terraform · Static Web Hosting',
+    category: 'DevOps',
+    template: 'devops',
+    role: 'Cloud Engineer',
+    tools: [
+      'Terraform',
+      'AWS VPC',
+      'Amazon EC2',
+      'Auto Scaling',
+      'Application Load Balancer',
+      'Apache',
+      'AWS Systems Manager',
+    ],
+    summary:
+      'Built and tested an AWS hosting setup through the AWS Management Console, then recreated the infrastructure with Terraform. The configuration serves a static Next.js export with Apache on EC2 instances in private subnets, reached through an internet-facing Application Load Balancer. A two-Availability-Zone VPC and Auto Scaling Group define the network and compute layout.',
+    archivedParagraph:
+      'The project follows a manual-first workflow: provision and test the hosting setup in the AWS Console, then describe its network, load balancing, instance access, and scaling configuration as Terraform resources.',
+    seoTitle: 'AWS Portfolio Web Hosting with Terraform | Khush Makwana',
+    seoDescription:
+      'A Cloud Engineer case study covering a static portfolio hosting setup on AWS, first built and tested through the AWS Console and then implemented with Terraform.',
+    image: '/assets/aws-webapp-architecture.svg',
+    githubUrl: 'https://github.com/iamkhush30/AWS-webapp-terraform',
+    hasLivePreview: false,
+    metrics: [
+      {
+        label: 'Availability Zones',
+        value: '2 AZs',
+        note: 'Public and private subnets in ap-south-1a and ap-south-1b',
+      },
+      {
+        label: 'Auto Scaling Range',
+        value: '2–4 EC2',
+        note: 'Configured minimum 2, desired 2, and maximum 4 instances',
+      },
+      {
+        label: 'Scaling Target',
+        value: '50% CPU',
+        note: 'Auto Scaling target tracking is configured for 50% average CPU utilization',
+      },
+    ],
+    pipelineFlow:
+      'Internet → Application Load Balancer (HTTP :80) → Target Group → Apache on EC2 in private subnets',
+    stages: [
+      {
+        name: 'Network Foundation',
+        tool: 'VPC · Public & Private Subnets',
+        detail: 'Two Availability Zones · 10.0.0.0/16',
+        iconName: 'Layers',
+        responsibility:
+          'Creates the VPC, internet gateway, two public subnets, two private subnets, and route tables across ap-south-1a and ap-south-1b.',
+        command: '10.0.0.0/16',
+        guardrail:
+          'The ALB and NAT Gateway use public subnets; the Auto Scaling Group uses private subnets. One NAT Gateway provides outbound access for instance bootstrap.',
+      },
+      {
+        name: 'Public Entry',
+        tool: 'Application Load Balancer',
+        detail: 'Internet-facing · HTTP listener on port 80',
+        iconName: 'Activity',
+        responsibility:
+          'Accepts public HTTP traffic and forwards it through a target group to the web instances.',
+        command: 'HTTP :80',
+        guardrail:
+          'The ALB security group allows inbound TCP port 80 from the internet; the listener forwards to the configured target group.',
+      },
+      {
+        name: 'Private Web Tier',
+        tool: 'EC2 Auto Scaling Group',
+        detail: 'Ubuntu · Apache · Private subnets',
+        iconName: 'Box',
+        responsibility:
+          'Runs the portfolio web servers on EC2 instances distributed across the two private subnets.',
+        command: 't3.small · 8 GiB gp3',
+        guardrail:
+          'The instance security group accepts HTTP only from the ALB security group. The launch template requires IMDSv2 and uses an encrypted gp3 root volume.',
+      },
+      {
+        name: 'Instance Bootstrap',
+        tool: 'Apache · Git · User Data',
+        detail: 'Install web server and copy static site files',
+        iconName: 'Settings',
+        responsibility:
+          'Installs Apache and Git, clones the configured portfolio repository branch, copies its contents to /var/www/html/, and enables Apache.',
+        command: 'git clone --branch main',
+        guardrail:
+          'The bootstrap script expects the repository contents to be the pre-built static site; it does not run a Next.js build.',
+      },
+      {
+        name: 'Health & Scaling',
+        tool: 'ELB Health Checks · CPU Target Tracking',
+        detail: 'HTTP / health check · CPU target 50%',
+        iconName: 'Activity',
+        responsibility:
+          'Keeps the Auto Scaling Group within its configured capacity range and uses average CPU utilization for target tracking.',
+        command: '2–4 instances · 50% CPU target',
+        guardrail:
+          'The group is configured for a minimum of 2, desired capacity of 2, and maximum of 4 instances, with ELB health checks and a 300-second grace period.',
+      },
+    ],
+    architectureDecisions: [
+      {
+        id: '01',
+        title: 'Private web tier, managed access',
+        tag: 'Security & access',
+        configuration:
+          'EC2 instances run in private subnets. Their security group allows HTTP only from the ALB; no SSH ingress rule or key pair is configured. The instance role attaches AmazonSSMManagedInstanceCore.',
+        implication:
+          'Web requests enter through the ALB, while instance access is configured for Systems Manager.',
+      },
+      {
+        id: '02',
+        title: 'Two-AZ web tier',
+        tag: 'Availability',
+        configuration:
+          'The Auto Scaling Group uses private subnets in two Availability Zones. in the first public subnet provides outbound access for both.',
+        implication:
+          'The web tier spans two Availability Zones, but private outbound access depends on that single NAT Gateway.',
+      },
+      {
+        id: '03',
+        title: 'Static site supplied at launch',
+        tag: 'Deployment',
+        configuration:
+          'User data installs Apache and Git, clones the configured repository branch, and copies repository-root contents to /var/www/html/.',
+        implication:
+          'The repository must contain the pre-built static export; the bootstrap script does not run a Next.js build.',
+      },
+    ],
+    infrastructureSpecs: [
+      {
+        category: 'Network Layout',
+        items: [
+          'VPC CIDR: 10.0.0.0/16 with DNS hostnames and DNS resolution enabled',
+          'Two public and two private subnets across ap-south-1a and ap-south-1b',
+          'Internet Gateway routes public subnet traffic',
+          'One NAT Gateway in the first public subnet provides outbound access for private instances',
+        ],
+      },
+      {
+        category: 'Traffic & Instance Access',
+        items: [
+          'Internet-facing Application Load Balancer with an HTTP listener on port 80',
+          'ALB forwards requests to an HTTP target group with a / health check configured for status 200',
+          'EC2 security group allows HTTP only from the ALB security group',
+          'The EC2 IAM role attaches AmazonSSMManagedInstanceCore for Systems Manager access; no SSH ingress rule or key pair is configured',
+          'Launch Template requires IMDSv2 tokens',
+        ],
+      },
+      {
+        category: 'Compute & Static-Site Bootstrap',
+        items: [
+          'Ubuntu AMI is resolved dynamically through Canonical’s public SSM parameter',
+          'Default instance type is t3.small with an encrypted 8 GiB gp3 root volume',
+          'User data installs Apache and Git, then clones the configured GitHub repository branch',
+          'The script copies repository-root contents to /var/www/html/ and removes the cloned .git directory',
+          'The configured repository is expected to contain the pre-built static Next.js export',
+        ],
+      },
+    ],
+    iacWorkflow: [
+      {
+        step: '01',
+        phase: 'Initialize Terraform',
+        command: 'terraform init',
+        action:
+          'Initializes the working directory and installs the required AWS provider.',
+        guardrail:
+          'The configuration requires Terraform >= 1.5.0 and AWS provider ~> 6.0.',
+      },
+      {
+        step: '02',
+        phase: 'Validate Configuration',
+        command: 'terraform validate',
+        action:
+          'Checks the Terraform configuration for syntax and internal consistency.',
+        guardrail:
+          'Run validation before generating a plan so configuration errors are surfaced early.',
+      },
+      {
+        step: '03',
+        phase: 'Review the Plan',
+        command: 'terraform plan',
+        action:
+          'Previews the infrastructure changes Terraform proposes for the current configuration.',
+        guardrail:
+          'Review the proposed changes before applying them to the AWS account.',
+      },
+      {
+        step: '04',
+        phase: 'Apply the Configuration',
+        command: 'terraform apply',
+        action:
+          'Creates or updates the AWS resources described by the reviewed plan.',
+        guardrail:
+          'The AWS resources incur hourly charges; keep the deployment active only when needed.',
+      },
+      {
+        step: '05',
+        phase: 'Tear Down Test Resources',
+        command: 'terraform destroy',
+        action:
+          'Removes the resources managed by this Terraform configuration when the test deployment is no longer needed.',
+        guardrail:
+          'Confirm the planned resources before destroying them.',
+      },
+    ],
+  },
+
 
   {
     id: '03',

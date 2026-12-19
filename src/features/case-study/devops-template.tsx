@@ -8,6 +8,7 @@ import { Badge } from '@/shared/ui/badge';
 import { Breadcrumbs } from '@/features/case-study/breadcrumbs';
 import { StickySectionNav, SectionLink } from '@/features/case-study/sticky-section-nav';
 import { ProjectNav } from '@/features/case-study/project-nav';
+import { AwsWebHostingArchitecture } from '@/features/case-study/aws-web-hosting-architecture';
 import { ProjectItem } from '@/data/projects';
 import { siteConfig } from '@/shared/lib/site-config';
 import {
@@ -48,18 +49,33 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
   const baseUrl = siteConfig.url.replace(/\/$/, '');
 
   const hasVerification = Boolean(project.isDraftSlot);
-  const isTerraform = project.slug.includes('terraform');
+  const isTerraform = project.tools.includes('Terraform');
+  const hasInteractiveHostingArchitecture =
+    project.slug === 'aws-web-hosting';
+  const hasEngineeringChallenges = Boolean(project.engineeringChallenges?.length);
+  const hasInfrastructureSpecs = Boolean(project.infrastructureSpecs?.length);
+  const hasIacWorkflow = Boolean(project.iacWorkflow?.length);
+
+  const terraformSections: SectionLink[] = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'architecture', label: 'Architecture' },
+    ...(project.architectureDecisions?.length
+      ? [{ id: 'decisions', label: 'Architecture Decisions & Trade-offs' }]
+      : []),
+    ...(hasEngineeringChallenges
+      ? [{ id: 'challenges', label: 'Engineering Challenges' }]
+      : []),
+    ...(hasInfrastructureSpecs
+      ? [{ id: 'specifications', label: 'Production Guardrails' }]
+      : []),
+    ...(hasIacWorkflow ? [{ id: 'lifecycle', label: 'IaC Lifecycle & CLI' }] : []),
+  ].map((section, index) => ({
+    ...section,
+    label: `${String(index + 1).padStart(2, '0')}. ${section.label}`,
+  }));
 
   const sections: SectionLink[] = isTerraform
-    ? [
-        { id: 'overview', label: '01. Overview' },
-        { id: 'architecture', label: '02. Architecture' },
-        { id: 'challenges', label: '03. Engineering Challenges' },
-        { id: 'specifications', label: '04. Production Guardrails' },
-        ...(project.iacWorkflow && project.iacWorkflow.length > 0
-          ? [{ id: 'lifecycle', label: '05. IaC Lifecycle & CLI' }]
-          : []),
-      ]
+    ? terraformSections
     : [
       { id: 'overview', label: '01. Overview' },
       ...(project.stages && project.stages.length > 0
@@ -79,6 +95,9 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
       ...(hasVerification ? [{ id: 'verification', label: '06. Verification' }] : []),
     ];
 
+  const sectionNumber = (sectionId: string) =>
+    String(sections.findIndex((section) => section.id === sectionId) + 1).padStart(2, '0');
+
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
@@ -89,8 +108,8 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
       name: siteConfig.name,
       url: baseUrl,
     },
-    datePublished: `${project.date}-01-01`,
-    image: `${baseUrl}${project.image}`,
+    datePublished: project.date ? `${project.date}-01-01` : undefined,
+    image: project.image ? `${baseUrl}${project.image}` : undefined,
     url: `${baseUrl}/${project.slug}`,
     keywords: project.tools.join(', '),
   };
@@ -197,7 +216,7 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                     01 · Context & Architecture
                   </span>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
-                    Project Overview
+                  Project Overview
                   </h2>
                 </div>
 
@@ -236,27 +255,37 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                 <section id="architecture" className="w-full min-w-0 scroll-mt-24 sm:scroll-mt-32 space-y-4 sm:space-y-6">
                   <div className="space-y-1.5 sm:space-y-2">
                     <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold">
-                      02 · {project.slug.includes('terraform') ? 'Provisioning Flow' : 'Automated Flow'}
+                      02 · {isTerraform ? 'Provisioning Flow' : 'Automated Flow'}
                     </span>
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
-                      {project.slug.includes('terraform') ? 'Infrastructure Architecture' : 'Pipeline Architecture'}
+                    <h2
+                      className={`${isTerraform
+                        ? 'text-lg sm:text-xl md:text-2xl'
+                        : 'text-xl sm:text-2xl md:text-3xl'} font-bold text-foreground break-words`}
+                    >
+                      {isTerraform ? 'Infrastructure Architecture' : 'Pipeline Architecture'}
                     </h2>
                   </div>
 
                   {/* Dark Cyber Architecture Console */}
                   <div className="w-full min-w-0 rounded-xl sm:rounded-2xl bg-[#080B14] p-4 sm:p-7 md:p-10 border border-blue-900/40 shadow-2xl relative overflow-hidden">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 mb-6 sm:mb-8 pb-3.5 sm:pb-4 border-b border-white/10 w-full min-w-0">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                        <span className="text-[11px] sm:text-xs font-mono text-blue-400 uppercase tracking-wider sm:tracking-widest font-semibold truncate">
-                          {project.pipelineFlow || 'End-to-End Pipeline'}
+                    {!hasInteractiveHostingArchitecture && (
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 mb-6 sm:mb-8 pb-3.5 sm:pb-4 border-b border-white/10 w-full min-w-0">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                          <span className="text-[11px] sm:text-xs font-mono text-blue-400 uppercase tracking-wider sm:tracking-widest font-semibold truncate">
+                            {project.pipelineFlow || 'End-to-End Pipeline'}
+                          </span>
+                        </div>
+                        <span className="text-[10px] sm:text-xs font-mono text-slate-400 shrink-0">
+                          {`${project.stages.length} Stages Verified`}
                         </span>
                       </div>
-                      <span className="text-[10px] sm:text-xs font-mono text-slate-400 shrink-0">
-                        {project.stages.length} Stages Verified
-                      </span>
-                    </div>
+                    )}
 
+                    {hasInteractiveHostingArchitecture ? (
+                      <AwsWebHostingArchitecture />
+                    ) : (
+                      <>
                     {/* Mobile interactive cue */}
                     <div className="sm:hidden mb-3">
                       <span className="text-[10px] font-mono text-blue-400/90 bg-blue-950/70 px-2.5 py-1 rounded-md border border-blue-500/20 inline-block">
@@ -346,6 +375,65 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                         </div>
                       </div>
                     )}
+                      </>
+                    )}
+                  </div>
+                </section>
+              )}
+
+              {project.architectureDecisions && project.architectureDecisions.length > 0 && (
+                <section id="decisions" className="w-full min-w-0 scroll-mt-24 sm:scroll-mt-32 space-y-4 sm:space-y-6">
+                  <div className="space-y-1.5 sm:space-y-2">
+                    <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold">
+                      {sectionNumber('decisions')} · Architecture Decisions
+                    </span>
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
+                      Architecture Decisions & Trade-offs
+                    </h2>
+                    <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
+                      Configured choices and their operational implications.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 w-full min-w-0">
+                    {project.architectureDecisions.map((decision) => (
+                      <article
+                        key={decision.id}
+                        className="p-4 sm:p-6 md:p-7 rounded-xl sm:rounded-2xl bg-white border border-border shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between space-y-4 sm:space-y-5 w-full min-w-0"
+                      >
+                        <div className="space-y-3.5 sm:space-y-4">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 w-full min-w-0">
+                            <span className="w-7 h-7 rounded-lg bg-primary/10 text-primary font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                              {decision.id}
+                            </span>
+                            <span className="px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-mono bg-blue-50 text-blue-700 border border-blue-200 self-start sm:self-auto shrink-0 max-w-full">
+                              {decision.tag}
+                            </span>
+                          </div>
+
+                          <div>
+                            <h3 className="text-base sm:text-lg font-bold text-foreground">
+                              {decision.title}
+                            </h3>
+                            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                              {decision.configuration}
+                            </p>
+                          </div>
+
+                          <div className="space-y-2.5 sm:space-y-3 pt-3 border-t border-slate-100 w-full min-w-0">
+                            <div className="flex items-center gap-2">
+                              <CheckCircle2 size={14} className="text-primary shrink-0" />
+                              <span className="text-xs font-semibold text-foreground">
+                                Operational implication
+                              </span>
+                            </div>
+                            <p className="text-xs text-muted-foreground pl-5 leading-relaxed">
+                              {decision.implication}
+                            </p>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
                   </div>
                 </section>
               )}
@@ -395,7 +483,7 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                 <section id="challenges" className="w-full min-w-0 scroll-mt-24 sm:scroll-mt-32 space-y-4 sm:space-y-6">
                   <div className="space-y-1.5 sm:space-y-2">
                     <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold">
-                      03 · Troubleshooting & Resilience
+                      {sectionNumber('challenges')} · Troubleshooting & Resilience
                     </span>
                     <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
                       Engineering Challenges & Architectural Solutions
@@ -460,11 +548,13 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
               )}
 
               {/* Technical Specifications / Production Guardrails */}
-              {project.infrastructureSpecs && (
+              {hasInfrastructureSpecs && project.infrastructureSpecs && (
                 <section id="specifications" className="w-full min-w-0 scroll-mt-24 sm:scroll-mt-32 space-y-4 sm:space-y-6">
                   <div className="space-y-1.5 sm:space-y-2">
                     <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold">
-                      {isTerraform ? '04 · Enterprise Readiness' : '04 · Systems Infrastructure'}
+                      {isTerraform
+                        ? `${sectionNumber('specifications')} · Enterprise Readiness`
+                        : '04 · Systems Infrastructure'}
                     </span>
                     <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
                       {isTerraform ? 'Production Guardrails & Governance' : 'Technical Specifications'}
@@ -500,13 +590,13 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                 <section id="lifecycle" className="w-full min-w-0 scroll-mt-24 sm:scroll-mt-32 space-y-4 sm:space-y-6">
                   <div className="space-y-1.5 sm:space-y-2">
                     <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold">
-                      05 · CLI Operations & Safe Rollouts
+                      {sectionNumber('lifecycle')} · Terraform CLI & Resource Lifecycle
                     </span>
                     <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
                       IaC Lifecycle & Deployment Operations
                     </h2>
                     <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
-                      Deterministic provisioning lifecycle from static syntax and schema pre-flight checks to cryptographic plan locking, endpoint telemetry verification, and zero-cost teardown.
+                      The Terraform configuration defines the AWS web tier, with a workflow from validation and plan review through provisioning and teardown.
                     </p>
                   </div>
 
@@ -630,7 +720,7 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                       05 · Declarative Code
                     </span>
                     <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
-                      {project.slug.includes('terraform')
+                      {isTerraform
                         ? 'Terraform Manifests & Configurations'
                         : 'Pipeline & Manifest Files'}
                     </h2>

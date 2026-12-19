@@ -52,7 +52,7 @@ export const Breadcrumbs: React.FC<BreadcrumbProps> = ({ projectTitle, projectSl
         <span className="hidden sm:inline">Home</span>
       </Link>
       <ChevronRight size={12} className="opacity-40 shrink-0" aria-hidden="true" />
-      <Link href="/#vault" className="hover:text-primary transition-colors shrink-0">
+      <Link href="/vault" className="hover:text-primary transition-colors shrink-0">
         My Vault
       </Link>
       <ChevronRight size={12} className="opacity-40 shrink-0" aria-hidden="true" />

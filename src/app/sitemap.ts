@@ -2,8 +2,6 @@ import { MetadataRoute } from 'next';
 import { PROJECTS } from '@/data/projects';
 import { siteConfig } from '@/shared/lib/site-config';
 
-export const dynamic = 'force-static';
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url.replace(/\/$/, '');
   const now = new Date();

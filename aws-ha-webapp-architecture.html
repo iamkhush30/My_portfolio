@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive multi-AZ portfolio hosting architecture on AWS</title>
+<style>
+  :root {
+    color-scheme: dark;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: #080B14;
+    color: #F5F5F7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #080B14; }
+  body { overflow-x: hidden; }
+  main { width: 100%; padding: 0 16px 32px; }
+  .diagram-hint {
+    max-width: 1400px;
+    margin: 16px auto 8px;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .diagram-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+    grid-template-areas: "diagram details";
+    align-items: start;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .diagram-scroll {
+    grid-area: diagram;
+    width: 100%;
+    margin: 0 auto;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  svg { display: block; width: 100%; min-width: 760px; max-width: 1024px; height: auto; margin: 0 auto; }
+  text { font-family: inherit; }
+  .diagram-node { cursor: pointer; outline: none; }
+  .diagram-node rect { transition: stroke 160ms ease, stroke-width 160ms ease, filter 160ms ease; }
+  .diagram-node:hover rect,
+  .diagram-node:focus-visible rect,
+  .diagram-node[data-selected="true"] rect {
+    stroke: #93c5fd;
+    stroke-width: 3;
+    filter: drop-shadow(0 0 7px rgba(96, 165, 250, 0.55));
+  }
+  .diagram-node[data-selected="true"] text { fill: #fff; }
+  .diagram-node:focus-visible { outline: none; }
+  .details-panel {
+    grid-area: details;
+    position: sticky;
+    top: 16px;
+    max-width: 360px;
+    margin: 0;
+    padding: 20px 24px;
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.28), rgba(15, 23, 42, 0.92));
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  }
+  .details-kicker {
+    margin: 0 0 6px;
+    color: #93c5fd;
+    font: 600 11px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .details-panel h2 { margin: 0; font-size: clamp(18px, 3vw, 24px); }
+  .details-use-case { margin: 10px 0 0; color: #e2e8f0; line-height: 1.6; }
+  .details-config { margin: 8px 0 0; color: #94a3b8; font-size: 14px; line-height: 1.6; }
+  @media (max-width: 640px) {
+    main { padding: 0 8px 24px; }
+    .details-panel { padding: 16px; }
+  }
+  @media (max-width: 900px) {
+    .diagram-layout {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "details" "diagram";
+      gap: 12px;
+    }
+    .details-panel {
+      top: 8px;
+      z-index: 2;
+      max-width: none;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="diagram-layout">
+
+<div class="diagram-scroll" role="region" aria-label="Scrollable AWS architecture diagram" tabindex="0">
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive AWS portfolio hosting architecture diagram">
+  <defs>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#141c33"/>
+    </pattern>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#60a5fa"/>
+    </marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1024" height="1024" fill="#080B14"/>
+  <rect width="1024" height="1024" fill="url(#dots)"/>
+
+  <!-- Header -->
+  
+  <!-- Internet -->
+  <g class="diagram-node" data-node="visitors" tabindex="0" role="button" aria-pressed="false" aria-label="Internet visitors">
+  <rect x="422" y="116" width="180" height="38" rx="19" fill="#0f172a" stroke="#334155"/>
+  <text x="512" y="140" font-size="14" font-weight="600" fill="#e2e8f0" text-anchor="middle">Internet visitors</text>
+  </g>
+  <line x1="512" y1="154" x2="512" y2="177" stroke="#60a5fa" stroke-width="2" marker-end="url(#ab)"/>
+
+  <!-- VPC -->
+  <rect x="40" y="192" width="944" height="598" rx="18" fill="#2563EB" fill-opacity="0.04" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="64" y="226" font-size="15" font-weight="600" fill="#93c5fd">VPC 10.0.0.0/16</text>
+
+  <!-- Internet gateway badge -->
+  <g class="diagram-node" data-node="internet-gateway" tabindex="0" role="button" aria-pressed="false" aria-label="Internet gateway">
+  <rect x="432" y="178" width="160" height="28" rx="14" fill="#1e293b" stroke="#60a5fa"/>
+  <text x="512" y="197" font-size="13" font-weight="600" fill="#dbeafe" text-anchor="middle">Internet gateway</text>
+  </g>
+
+  <!-- AZ headers -->
+  <text x="280" y="262" font-size="14" fill="#94A3B8" text-anchor="middle">Availability zone ap-south-1a</text>
+  <text x="744" y="262" font-size="14" fill="#94A3B8" text-anchor="middle">Availability zone ap-south-1b</text>
+
+  <!-- Public subnets -->
+  <rect x="72" y="276" width="416" height="176" rx="12" fill="#3b82f6" fill-opacity="0.09" stroke="#3b82f6" stroke-opacity="0.8"/>
+  <rect x="536" y="276" width="416" height="176" rx="12" fill="#3b82f6" fill-opacity="0.09" stroke="#3b82f6" stroke-opacity="0.8"/>
+  <text x="236" y="440" font-size="13" fill="#93c5fd">Public subnet 10.0.1.0/24</text>
+  <text x="552" y="440" font-size="13" fill="#93c5fd">Public subnet 10.0.2.0/24</text>
+
+  <!-- Internet gateway to ALB -->
+  <line x1="512" y1="206" x2="512" y2="290" stroke="#60a5fa" stroke-width="2" marker-end="url(#ab)"/>
+
+  <!-- ALB -->
+  <g class="diagram-node" data-node="alb" tabindex="0" role="button" aria-pressed="false" aria-label="Application load balancer">
+  <rect x="160" y="292" width="704" height="56" rx="12" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="512" y="314" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">Application load balancer</text>
+  <text x="512" y="335" font-size="13" fill="#bfdbfe" text-anchor="middle">Internet-facing, HTTP 80, security group kh-alb-sg, spans both zones</text>
+  </g>
+
+  <!-- NAT gateway -->
+  <g class="diagram-node" data-node="nat" tabindex="0" role="button" aria-pressed="false" aria-label="NAT gateway">
+  <rect x="88" y="366" width="140" height="56" rx="10" fill="#2a1f0a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="158" y="390" font-size="14" font-weight="700" fill="#fde68a" text-anchor="middle">NAT gateway</text>
+  <text x="158" y="410" font-size="13" fill="#fcd34d" text-anchor="middle">with Elastic IP</text>
+  </g>
+
+  <!-- ALB to EC2 -->
+  <line x1="420" y1="348" x2="420" y2="564" stroke="#60a5fa" stroke-width="2" marker-end="url(#ab)"/>
+  <line x1="800" y1="348" x2="800" y2="564" stroke="#60a5fa" stroke-width="2" marker-end="url(#ab)"/>
+  <g class="diagram-node" data-node="target-group" tabindex="0" role="button" aria-pressed="false" aria-label="Load balancer target group">
+    <text x="812" y="474" font-size="13" fill="#bfdbfe">Target group</text>
+    <text x="812" y="491" font-size="13" fill="#93c5fd">HTTP / → 200</text>
+  </g>
+
+  <!-- Auto Scaling group -->
+  <g class="diagram-node" data-node="autoscaling" tabindex="0" role="button" aria-pressed="false" aria-label="Auto Scaling group">
+  <rect x="56" y="506" width="912" height="246" rx="16" fill="#34d399" fill-opacity="0.04" stroke="#34d399" stroke-width="1.6" stroke-dasharray="8 6"/>
+  <text x="76" y="740" font-size="14" font-weight="600" fill="#6ee7b7">Auto Scaling group: min 2 · desired 2 · max 4 · CPU target 50%</text>
+  </g>
+
+  <!-- Private subnets -->
+  <rect x="72" y="526" width="416" height="186" rx="12" fill="#8b5cf6" fill-opacity="0.09" stroke="#8b5cf6" stroke-opacity="0.85"/>
+  <rect x="536" y="526" width="416" height="186" rx="12" fill="#8b5cf6" fill-opacity="0.09" stroke="#8b5cf6" stroke-opacity="0.85"/>
+  <text x="88" y="698" font-size="13" fill="#c4b5fd">Private subnet 10.0.3.0/24</text>
+  <text x="552" y="698" font-size="13" fill="#c4b5fd">Private subnet 10.0.4.0/24</text>
+
+  <!-- EC2 instances -->
+  <g class="diagram-node" data-node="ec2-a" tabindex="0" role="button" aria-pressed="false" aria-label="EC2 web instance in Availability Zone ap-south-1a">
+  <rect x="116" y="566" width="328" height="94" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="280" y="594" font-size="16" font-weight="700" fill="#F5F5F7" text-anchor="middle">EC2 instance</text>
+  <text x="280" y="618" font-size="13" fill="#cbd5e1" text-anchor="middle">Ubuntu, Apache2, static portfolio</text>
+  <text x="280" y="640" font-size="13" fill="#94A3B8" text-anchor="middle">Security group kh-ec2-sg, no public IP</text>
+  </g>
+
+  <g class="diagram-node" data-node="ec2-b" tabindex="0" role="button" aria-pressed="false" aria-label="EC2 web instance in Availability Zone ap-south-1b">
+  <rect x="580" y="566" width="328" height="94" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="744" y="594" font-size="16" font-weight="700" fill="#F5F5F7" text-anchor="middle">EC2 instance</text>
+  <text x="744" y="618" font-size="13" fill="#cbd5e1" text-anchor="middle">Ubuntu, Apache2, static portfolio</text>
+  <text x="744" y="640" font-size="13" fill="#94A3B8" text-anchor="middle">Security group kh-ec2-sg, no public IP</text>
+  </g>
+
+  <!-- Outbound traffic through NAT -->
+  <path d="M158 566 V424" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#am)"/>
+  <path d="M580 613 H512 V394 H230" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#am)"/>
+  <text x="170" y="486" font-size="13" fill="#fcd34d">apt and git via NAT</text>
+
+  <!-- External row -->
+  
+
+  <!-- Legend -->
+  <line x1="40" y1="976" x2="78" y2="976" stroke="#60a5fa" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="90" y="981" font-size="13" fill="#94A3B8">Visitor requests</text>
+  <line x1="260" y1="976" x2="298" y2="976" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#am)"/>
+  <text x="310" y="981" font-size="13" fill="#94A3B8">Outbound traffic from private instances</text>
+</svg>
+</div>
+</div>
+</main>
+
+
+</body>
+</html>

@@ -173,16 +173,69 @@ function DesktopCard({ project }: { project: ProjectItem }) {
         </div>
       </div>
 
-      <div className="relative bg-slate-950 overflow-hidden">
+      <ProjectCardVisual
+        project={project}
+        className="relative bg-slate-950 overflow-hidden"
+      />
+    </Link>
+  );
+}
+
+function ProjectCardVisual({
+  project,
+  className,
+}: {
+  project: ProjectItem;
+  className: string;
+}) {
+  if (project.image) {
+    return (
+      <div className={className}>
         <Image
           src={project.image}
           alt={`${project.title} - ${project.category} case study showcase preview by Khush Makwana`}
           fill
           sizes="(max-width: 1024px) 50vw, 550px"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          className="object-cover"
         />
       </div>
-    </Link>
+    );
+  }
+
+  return (
+    <div
+      className={`${className} flex items-center justify-center bg-[#080B14] p-5 sm:p-8`}
+      role="img"
+      aria-label={`${project.title} architecture preview, not a project screenshot`}
+    >
+      <div aria-hidden="true" className="w-full max-w-md">
+        <p className="mb-5 text-center text-[10px] font-mono font-semibold uppercase tracking-[0.18em] text-blue-300">
+          Architecture Preview · Not a Screenshot
+        </p>
+        <div className="flex items-center justify-center gap-2 sm:gap-3">
+          <div className="min-w-0 flex-1 rounded-xl border border-blue-400/30 bg-blue-950/40 px-2 py-3 text-center sm:px-4">
+            <span className="block text-[10px] font-mono uppercase tracking-wider text-blue-300">
+              Public
+            </span>
+            <span className="mt-1 block text-xs font-bold text-white sm:text-sm">
+              ALB · HTTP
+            </span>
+          </div>
+          <ArrowRight size={16} className="shrink-0 text-blue-400" />
+          <div className="min-w-0 flex-1 rounded-xl border border-emerald-400/30 bg-emerald-950/30 px-2 py-3 text-center sm:px-4">
+            <span className="block text-[10px] font-mono uppercase tracking-wider text-emerald-300">
+              Private
+            </span>
+            <span className="mt-1 block text-xs font-bold text-white sm:text-sm">
+              EC2 · Apache
+            </span>
+          </div>
+        </div>
+        <p className="mt-4 text-center text-[10px] font-mono text-slate-400 sm:text-xs">
+          Auto Scaling · 2–4 instances · 2 Availability Zones
+        </p>
+      </div>
+    </div>
   );
 }
 
@@ -195,12 +248,9 @@ function MobileCard({ project }: { project: ProjectItem }) {
     >
       {/* Top Project Visual */}
       <div className="relative w-full h-[180px] xs:h-[210px] bg-slate-950 overflow-hidden">
-        <Image
-          src={project.image}
-          alt={`${project.title} - ${project.category} mobile showcase preview by Khush Makwana`}
-          fill
-          sizes="(max-width: 768px) 100vw, 400px"
-          className="object-cover"
+        <ProjectCardVisual
+          project={project}
+          className="absolute inset-0"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
         <div className="absolute bottom-3 left-3 flex items-center gap-2">

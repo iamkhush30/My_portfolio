@@ -5,11 +5,12 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
+import { getHomeSectionById, getHomeSectionByPath, HOME_SECTIONS } from '@/shared/lib/home-sections';
 
 /**
  * @fileOverview High-fidelity navigation bar with organic "liquid" concave curves.
  * Updated with About, My Lab, KM, My Vault, and Contact hierarchy.
- * KM Logo targets #hero for smooth scroll to home from any page.
+ * The KM logo returns to the home route from any page.
  */
 
 export const Header = () => {
@@ -18,14 +19,14 @@ export const Header = () => {
 
   const handleHeroClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     setActiveSection('hero');
-    if (window.location.pathname === '/') {
+    if (window.location.pathname === '/' || getHomeSectionByPath(window.location.pathname)) {
       e.preventDefault();
       if (window.__lenis) {
         window.__lenis.scrollTo(0);
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-      if (window.location.hash) {
+      if (window.location.pathname !== '/') {
         window.history.replaceState(null, '', '/');
       }
     }
@@ -33,7 +34,9 @@ export const Header = () => {
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     setActiveSection(targetId);
-    if (window.location.pathname === '/') {
+    if (window.location.pathname === '/' || getHomeSectionByPath(window.location.pathname)) {
+      const section = getHomeSectionById(targetId);
+      if (!section) return;
       const el = document.getElementById(targetId);
       if (el) {
         e.preventDefault();
@@ -42,7 +45,7 @@ export const Header = () => {
         } else {
           el.scrollIntoView({ behavior: 'smooth' });
         }
-        window.history.replaceState(null, '', `/#${targetId}`);
+        window.history.replaceState(null, '', section.path);
       }
     }
   };
@@ -50,7 +53,7 @@ export const Header = () => {
   const handleMobileNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     setActiveSection(targetId);
     closeMobileMenu();
-    if (window.location.pathname === '/') {
+    if (window.location.pathname === '/' || getHomeSectionByPath(window.location.pathname)) {
       if (targetId === 'hero') {
         e.preventDefault();
         if (window.__lenis) {
@@ -58,11 +61,13 @@ export const Header = () => {
         } else {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        if (window.location.hash) {
+        if (window.location.pathname !== '/') {
           window.history.replaceState(null, '', '/');
         }
         return;
       }
+      const section = getHomeSectionById(targetId);
+      if (!section) return;
       const el = document.getElementById(targetId);
       if (el) {
         e.preventDefault();
@@ -71,7 +76,7 @@ export const Header = () => {
         } else {
           el.scrollIntoView({ behavior: 'smooth' });
         }
-        window.history.replaceState(null, '', `/#${targetId}`);
+        window.history.replaceState(null, '', section.path);
       }
     }
   };
@@ -82,7 +87,8 @@ export const Header = () => {
     if (typeof window === 'undefined') return;
 
     const updateActiveSection = () => {
-      if (window.location.pathname !== '/') return;
+      const sectionRoute = getHomeSectionByPath(window.location.pathname);
+      if (window.location.pathname !== '/' && !sectionRoute) return;
 
       const scrollY = window.scrollY;
       const windowHeight = window.innerHeight;
@@ -96,7 +102,7 @@ export const Header = () => {
 
       // Top snap: activate hero when near the top
       if (scrollY < windowHeight * 0.35) {
-        setActiveSection('hero');
+        setActiveSection(sectionRoute?.id ?? 'hero');
         return;
       }
 
@@ -243,7 +249,7 @@ export const Header = () => {
           {/* Left Menu Items */}
           <div className="hidden md:flex items-center gap-10 flex-1 justify-end pr-12">
             <Link 
-              href="/#about" 
+              href="/about" 
               onClick={(e) => handleNavClick(e, 'about')}
               className={cn(
                 "relative py-1 text-nav transition-all duration-300 ease-out",
@@ -263,7 +269,7 @@ export const Header = () => {
               />
             </Link>
             <Link 
-              href="/#lab" 
+              href="/lab" 
               onClick={(e) => handleNavClick(e, 'lab')}
               className={cn(
                 "relative py-1 text-nav transition-all duration-300 ease-out",
@@ -301,7 +307,7 @@ export const Header = () => {
           {/* Right Menu Items */}
           <div className="hidden md:flex items-center gap-10 flex-1 justify-start pl-12">
             <Link 
-              href="/#vault" 
+              href="/vault" 
               onClick={(e) => handleNavClick(e, 'vault')}
               className={cn(
                 "relative py-1 text-nav transition-all duration-300 ease-out",
@@ -321,7 +327,7 @@ export const Header = () => {
               />
             </Link>
             <Link 
-              href="/#contact" 
+              href="/contact" 
               onClick={(e) => handleNavClick(e, 'contact')}
               className={cn(
                 "relative py-1 text-nav transition-all duration-300 ease-out",
@@ -427,10 +433,11 @@ export const Header = () => {
                       <ul className="space-y-3">
                         {[
                           { id: 'hero', label: 'Home', href: '/' },
-                          { id: 'about', label: 'About', href: '/#about' },
-                          { id: 'lab', label: 'My Lab', href: '/#lab' },
-                          { id: 'vault', label: 'My Vault', href: '/#vault' },
-                          { id: 'contact', label: 'Contact', href: '/#contact' },
+                          ...HOME_SECTIONS.map(({ id, label, path }) => ({
+                            id,
+                            label,
+                            href: path,
+                          })),
                         ].map((item) => {
                           const isActive = activeSection === item.id;
                           return (
