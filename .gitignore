@@ -40,4 +40,5 @@ next-env.d.ts
 .genkit/*
 .env*
 
-# firebase logs (removed)"*.swp" 
+# firebase logs (removed)
+*.swp

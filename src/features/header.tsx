@@ -249,7 +249,7 @@ export const Header = () => {
           {/* Left Menu Items */}
           <div className="hidden md:flex items-center gap-10 flex-1 justify-end pr-12">
             <Link 
-              href="/about" 
+              href="/about"
               onClick={(e) => handleNavClick(e, 'about')}
               className={cn(
                 "relative py-1 text-nav transition-all duration-300 ease-out",
@@ -269,7 +269,7 @@ export const Header = () => {
               />
             </Link>
             <Link 
-              href="/lab" 
+              href="/lab"
               onClick={(e) => handleNavClick(e, 'lab')}
               className={cn(
                 "relative py-1 text-nav transition-all duration-300 ease-out",
@@ -307,7 +307,7 @@ export const Header = () => {
           {/* Right Menu Items */}
           <div className="hidden md:flex items-center gap-10 flex-1 justify-start pl-12">
             <Link 
-              href="/vault" 
+              href="/vault"
               onClick={(e) => handleNavClick(e, 'vault')}
               className={cn(
                 "relative py-1 text-nav transition-all duration-300 ease-out",
@@ -327,7 +327,7 @@ export const Header = () => {
               />
             </Link>
             <Link 
-              href="/contact" 
+              href="/contact"
               onClick={(e) => handleNavClick(e, 'contact')}
               className={cn(
                 "relative py-1 text-nav transition-all duration-300 ease-out",
