@@ -137,70 +137,6 @@ export const Header = () => {
     };
   }, []);
 
-  // Generate randomized positions and animation params for mobile bubbles
-  const [bubblePositions, setBubblePositions] = useState<
-    { left: string; top: string; delay: number; duration: number; offsetX: number; offsetY: number }[]
-  >([]);
-
-  useEffect(() => {
-    const rand = (min: number, max: number) => Math.random() * (max - min) + min;
-    // Quadrant centers expressed in percent (container normalized to 100x100)
-    const base = [
-      { cx: 20, cy: 18 },
-      { cx: 80, cy: 18 },
-      { cx: 20, cy: 78 },
-      { cx: 80, cy: 78 },
-    ];
-
-    // Bubble diameter in percent of container (keeps same as CSS width/height)
-    const diameter = 26; // percent
-    const gap = 6; // percent extra gap between bubbles
-    const minDist = diameter + gap; // min center-to-center distance
-
-    const placed: { x: number; y: number }[] = [];
-    const positions = base.map((b) => {
-      let attempts = 0;
-      let x = Math.round(rand(b.cx - 6, b.cx + 6));
-      let y = Math.round(rand(b.cy - 6, b.cy + 6));
-
-      const isTooClose = (nx: number, ny: number) => {
-        for (const p of placed) {
-          const dx = p.x - nx;
-          const dy = p.y - ny;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < minDist) return true;
-        }
-        return false;
-      };
-
-      while (isTooClose(x, y) && attempts < 12) {
-        x = Math.round(rand(b.cx - 8, b.cx + 8));
-        y = Math.round(rand(b.cy - 8, b.cy + 8));
-        attempts += 1;
-      }
-
-      // If still colliding after retries, nudge away deterministically
-      if (isTooClose(x, y)) {
-        let angle = Math.random() * Math.PI * 2;
-        x = Math.round(Math.min(92, Math.max(6, x + Math.cos(angle) * minDist)));
-        y = Math.round(Math.min(92, Math.max(6, y + Math.sin(angle) * minDist)));
-      }
-
-      placed.push({ x, y });
-
-      return {
-        left: `${x}%`,
-        top: `${y}%`,
-        delay: Math.round(rand(20, 260)),
-        duration: Math.round(rand(3200, 5600)),
-        offsetX: Math.round(rand(-10, 10)),
-        offsetY: Math.round(rand(-8, 8)),
-      };
-    });
-
-    setBubblePositions(positions);
-  }, []);
-
   useEffect(() => {
     const onResize = () => {
       if (window.innerWidth >= 768) {
@@ -388,24 +324,17 @@ export const Header = () => {
               onClick={closeMobileMenu}
               style={{
                 top: '58px',
-                background: mobileMenuOpen ? 'rgba(10,15,30,0.10)' : 'transparent',
-                backdropFilter: mobileMenuOpen ? 'blur(4px) saturate(105%)' : 'blur(0px) saturate(100%)',
-                WebkitBackdropFilter: mobileMenuOpen ? 'blur(4px) saturate(105%)' : 'blur(0px) saturate(100%)',
-                clipPath: mobileMenuOpen
-                  ? 'circle(160% at calc(100% - 24px) 28px)'
-                  : 'circle(0px at calc(100% - 24px) 28px)',
+                background: 'rgba(10,15,30,0.22)',
+                backdropFilter: 'blur(4px)',
+                WebkitBackdropFilter: 'blur(4px)',
                 opacity: mobileMenuOpen ? 1 : 0,
               }}
             />
 
             <div
-              className="absolute inset-0 overflow-hidden"
+              className="absolute inset-0 overflow-hidden transition-opacity duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
               style={{
-                clipPath: mobileMenuOpen
-                  ? 'circle(160% at calc(100% - 24px) 28px)'
-                  : 'circle(0px at calc(100% - 24px) 28px)',
-                transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                opacity: 1,
+                opacity: mobileMenuOpen ? 1 : 0,
               }}
             >
               <div className="absolute inset-x-0 top-0 h-1.5 bg-[#2563EB]" />
@@ -421,8 +350,8 @@ export const Header = () => {
                     minWidth: '180px',
                     marginRight: '0px',
                     transformOrigin: 'top right',
-                    transform: mobileMenuOpen ? 'scaleY(1)' : 'scaleY(0.06)',
-                    transition: 'transform 680ms cubic-bezier(0.16, 1, 0.3, 1)',
+                    transform: mobileMenuOpen ? 'scaleY(1)' : 'scaleY(0.92)',
+                    transition: 'transform 340ms cubic-bezier(0.16, 1, 0.3, 1)',
                     borderTop: '1px solid rgba(255,255,255,0.04)',
                     backdropFilter: 'blur(18px) saturate(130%)',
                     WebkitBackdropFilter: 'blur(18px) saturate(130%)',

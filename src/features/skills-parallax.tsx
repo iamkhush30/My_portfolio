@@ -2,7 +2,15 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Badge } from '@/shared/ui/badge';
+import {
+  ClipWipeHeading,
+  SoftCrossfade,
+  StaggerRise,
+  RadarDot,
+  EXPO_EASE,
+} from '@/shared/ui/motion-primitives';
 import {
   Server,
   Cloud,
@@ -179,79 +187,86 @@ export const SkillsParallax = () => {
       <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10">
         {/* Section Header */}
         <div className="mb-12 md:mb-16 space-y-3">
-          <span className="text-label text-primary uppercase tracking-widest font-mono text-xs">
-            Architecture & Capabilities
-          </span>
-          <h2 className="text-heading text-foreground tracking-tight">
+          <SoftCrossfade>
+            <span className="text-label text-primary uppercase tracking-widest font-mono text-xs block">
+              Architecture & Capabilities
+            </span>
+          </SoftCrossfade>
+          <ClipWipeHeading as="h2" className="text-heading text-foreground tracking-tight">
             My Lab
-          </h2>
-          <p className="text-body text-muted-foreground max-w-2xl text-sm sm:text-base">
-            Interactive system architecture and core competencies. Scan the pipeline stages below, or explore verified case studies.
-          </p>
+          </ClipWipeHeading>
+          <SoftCrossfade delay={0.08}>
+            <p className="text-body text-muted-foreground max-w-2xl text-sm sm:text-base">
+              Interactive system architecture and core competencies. Scan the pipeline stages below, or explore verified case studies.
+            </p>
+          </SoftCrossfade>
         </div>
 
         {/* ── 3 SCANNABLE CAPABILITY CARDS (Scan-First) ── */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-16 md:mb-24">
           {CAPABILITIES.map((cap, idx) => (
-            <div
-              key={idx}
-              className="relative rounded-2xl bg-white border border-border p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:border-primary/50 group"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="p-3 rounded-xl bg-primary/10 text-primary">
-                    {cap.icon}
+            <StaggerRise key={idx} index={idx} className="h-full">
+              <div className="relative h-full rounded-2xl bg-white border border-border p-7 sm:p-8 flex flex-col justify-between transition-[box-shadow,border-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:shadow-xl hover:border-primary/50 group">
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="p-3 rounded-xl bg-primary/10 text-primary">
+                      {cap.icon}
+                    </div>
+                    <div className="text-right">
+                      <span className="block text-2xl font-bold font-mono text-primary">
+                        {cap.stat}
+                      </span>
+                      <span className="block text-[11px] font-mono text-muted-foreground uppercase tracking-wider">
+                        {cap.statLabel}
+                      </span>
+                    </div>
                   </div>
-                  <div className="text-right">
-                    <span className="block text-2xl font-bold font-mono text-primary">
-                      {cap.stat}
-                    </span>
-                    <span className="block text-[11px] font-mono text-muted-foreground uppercase tracking-wider">
-                      {cap.statLabel}
-                    </span>
+
+                  <h3 className="text-xl font-bold text-foreground mb-3">
+                    {cap.title}
+                  </h3>
+
+                  {/* Scannable one-line outcome (Max 12 words) */}
+                  <p className="text-sm text-foreground/80 font-medium leading-relaxed mb-6">
+                    {cap.outcome}
+                  </p>
+
+                  {/* 3-5 Tool Chips */}
+                  <div className="flex flex-wrap gap-2 mb-8">
+                    {cap.tools.map((t, ti) => (
+                      <Badge
+                        key={ti}
+                        variant="capsule"
+                        className="bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-200 text-xs py-1 px-3"
+                      >
+                        {t}
+                      </Badge>
+                    ))}
                   </div>
                 </div>
 
-                <h3 className="text-xl font-bold text-foreground mb-3">
-                  {cap.title}
-                </h3>
-
-                {/* Scannable one-line outcome (Max 12 words) */}
-                <p className="text-sm text-foreground/80 font-medium leading-relaxed mb-6">
-                  {cap.outcome}
-                </p>
-
-                {/* 3-5 Tool Chips */}
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {cap.tools.map((t, ti) => (
-                    <Badge
-                      key={ti}
-                      variant="capsule"
-                      className="bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-200 text-xs py-1 px-3"
-                    >
-                      {t}
-                    </Badge>
-                  ))}
+                {/* One link to the matching Vault project */}
+                <div className="pt-4 border-t border-border">
+                  <Link
+                    href={cap.proofHref}
+                    className="inline-flex items-center gap-2 text-primary hover:text-blue-700 font-semibold text-sm transition-colors duration-200"
+                    aria-label={`Explore ${cap.title}`}
+                  >
+                    <span className="relative">
+                      Explore
+                      <span className="absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 bg-current transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
+                    </span>
+                    <ArrowRight size={16} className="transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
+                  </Link>
                 </div>
               </div>
-
-              {/* One link to the matching Vault project */}
-              <div className="pt-4 border-t border-border">
-                <Link
-                  href={cap.proofHref}
-                  className="inline-flex items-center gap-2 text-primary hover:text-blue-700 font-semibold text-sm group-hover:gap-3 transition-all"
-                  aria-label={`Explore ${cap.title}`}
-                >
-                  <span>Explore</span>
-                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
-            </div>
+            </StaggerRise>
           ))}
         </div>
 
         {/* ── INTERACTIVE STACK DIAGRAM (3D Cyber Style) ── */}
-        <div className="rounded-2xl bg-[#080B14] border border-blue-900/40 p-6 md:p-10 shadow-2xl relative overflow-hidden">
+        <StaggerRise index={1}>
+          <div className="rounded-2xl bg-[#080B14] border border-blue-900/40 p-6 md:p-10 shadow-2xl relative overflow-hidden">
           {/* Ambient Glow Effects */}
           <div
             className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"
@@ -274,7 +289,7 @@ export const SkillsParallax = () => {
                 </h3>
               </div>
               <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <RadarDot color="emerald" size="sm" />
                 <span>Hover any node for details</span>
               </div>
             </div>
@@ -302,9 +317,9 @@ export const SkillsParallax = () => {
                       onClick={() => setActiveDevopsNode(node.id)}
                       onMouseEnter={() => setActiveDevopsNode(node.id)}
                       className={cn(
-                        "group relative flex flex-col items-start p-3.5 rounded-xl border transition-all duration-200 text-left cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
+                        "group relative flex flex-col items-start p-3.5 rounded-xl border transition-[background-color,border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] text-left cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:scale-[0.98]",
                         isActive
-                          ? "bg-blue-950/50 border-blue-500 shadow-[0_0_20px_rgba(37,99,235,0.25)] translate-y-[-2px]"
+                          ? "bg-blue-950/50 border-blue-500 shadow-[0_0_20px_rgba(37,99,235,0.25)] -translate-y-0.5"
                           : "bg-white/[0.03] border-white/10 hover:border-blue-500/50 hover:bg-white/[0.06]"
                       )}
                     >
@@ -328,24 +343,33 @@ export const SkillsParallax = () => {
               </div>
 
               {/* DevOps Active Detail Card */}
-              <div className="p-4 rounded-xl bg-blue-950/30 border border-blue-900/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-blue-500/20 text-blue-400">
-                    {selectedDevops.icon}
-                  </div>
-                  <div>
-                    <span className="font-semibold text-white">
-                      {selectedDevops.label} ({selectedDevops.tool}):
-                    </span>{" "}
-                    <span className="text-slate-300">{selectedDevops.desc}</span>
-                  </div>
-                </div>
+              <div className="p-4 rounded-xl bg-blue-950/30 border border-blue-900/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm overflow-hidden min-h-[68px]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={selectedDevops.id}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.2, ease: EXPO_EASE }}
+                    className="flex items-center gap-3 min-w-0"
+                  >
+                    <div className="p-2 rounded-lg bg-blue-500/20 text-blue-400 shrink-0">
+                      {selectedDevops.icon}
+                    </div>
+                    <div>
+                      <span className="font-semibold text-white">
+                        {selectedDevops.label} ({selectedDevops.tool}):
+                      </span>{" "}
+                      <span className="text-slate-300">{selectedDevops.desc}</span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
                 <Link
                   href="/cicd-pipeline-ml-app"
-                  className="shrink-0 text-blue-400 hover:text-blue-300 font-mono text-xs flex items-center gap-1.5 group font-medium"
+                  className="shrink-0 text-blue-400 hover:text-blue-300 font-mono text-xs flex items-center gap-1.5 group font-medium transition-colors duration-200"
                 >
                   <span>See Pipeline Proof</span>
-                  <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                  <ArrowRight size={13} className="transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>
@@ -373,9 +397,9 @@ export const SkillsParallax = () => {
                       onClick={() => setActiveDesignNode(node.id)}
                       onMouseEnter={() => setActiveDesignNode(node.id)}
                       className={cn(
-                        "group relative flex flex-col items-start p-3.5 rounded-xl border transition-all duration-200 text-left cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
+                        "group relative flex flex-col items-start p-3.5 rounded-xl border transition-[background-color,border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] text-left cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 active:scale-[0.98]",
                         isActive
-                          ? "bg-indigo-950/50 border-indigo-500 shadow-[0_0_20px_rgba(99,102,241,0.25)] translate-y-[-2px]"
+                          ? "bg-indigo-950/50 border-indigo-500 shadow-[0_0_20px_rgba(99,102,241,0.25)] -translate-y-0.5"
                           : "bg-white/[0.03] border-white/10 hover:border-indigo-500/50 hover:bg-white/[0.06]"
                       )}
                     >
@@ -399,29 +423,39 @@ export const SkillsParallax = () => {
               </div>
 
               {/* Design Active Detail Card */}
-              <div className="p-4 rounded-xl bg-indigo-950/30 border border-indigo-900/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-indigo-500/20 text-indigo-400">
-                    {selectedDesign.icon}
-                  </div>
-                  <div>
-                    <span className="font-semibold text-white">
-                      {selectedDesign.label} ({selectedDesign.tool}):
-                    </span>{" "}
-                    <span className="text-slate-300">{selectedDesign.desc}</span>
-                  </div>
-                </div>
+              <div className="p-4 rounded-xl bg-indigo-950/30 border border-indigo-900/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm overflow-hidden min-h-[68px]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={selectedDesign.id}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.2, ease: EXPO_EASE }}
+                    className="flex items-center gap-3 min-w-0"
+                  >
+                    <div className="p-2 rounded-lg bg-indigo-500/20 text-indigo-400 shrink-0">
+                      {selectedDesign.icon}
+                    </div>
+                    <div>
+                      <span className="font-semibold text-white">
+                        {selectedDesign.label} ({selectedDesign.tool}):
+                      </span>{" "}
+                      <span className="text-slate-300">{selectedDesign.desc}</span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
                 <Link
                   href="/preed-financial-intelligence"
-                  className="shrink-0 text-indigo-400 hover:text-indigo-300 font-mono text-xs flex items-center gap-1.5 group font-medium"
+                  className="shrink-0 text-indigo-400 hover:text-indigo-300 font-mono text-xs flex items-center gap-1.5 group font-medium transition-colors duration-200"
                 >
                   <span>See Design Proof</span>
-                  <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                  <ArrowRight size={13} className="transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>
           </div>
-        </div>
+          </div>
+        </StaggerRise>
       </div>
     </div>
   );

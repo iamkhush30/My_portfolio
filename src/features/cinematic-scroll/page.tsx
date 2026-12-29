@@ -1,19 +1,103 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useMemo, useState, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Badge } from "@/shared/ui/badge";
-import { PROJECTS, ProjectItem } from "@/data/projects";
+import { ClipWipeHeading, SoftCrossfade } from "@/shared/ui/motion-primitives";
+import type { ProjectCategory, ProjectItem } from "@/data/projects";
+import { cn } from "@/shared/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function LayeredPanelReveal() {
+export type VaultProjectSummary = Pick<
+  ProjectItem,
+  | "id"
+  | "slug"
+  | "title"
+  | "category"
+  | "tagline"
+  | "summary"
+  | "image"
+  | "hasLivePreview"
+  | "isDraftSlot"
+>;
+
+const VAULT_TABS: { id: ProjectCategory; label: string }[] = [
+  { id: "DevOps", label: "DevOps & Cloud" },
+  { id: "UI/UX Design", label: "UI/UX Design" },
+];
+
+export default function LayeredPanelReveal({
+  projects,
+}: {
+  projects: VaultProjectSummary[];
+}) {
+  const router = useRouter();
+  const [activeTab, setActiveTab] = useState<ProjectCategory>("DevOps");
   const sectionRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement[]>([]);
+
+  const filteredProjects = useMemo(
+    () => projects.filter((project) => project.category === activeTab),
+    [projects, activeTab]
+  );
+
+  const tabCounts = useMemo(() => {
+    const counts: Record<ProjectCategory, number> = {
+      DevOps: 0,
+      "UI/UX Design": 0,
+    };
+    projects.forEach((project) => {
+      counts[project.category] += 1;
+    });
+    return counts;
+  }, [projects]);
+
+  useEffect(() => {
+    const prefetchAll = () => {
+      projects.forEach((project) => {
+        router.prefetch(`/${project.slug}`);
+      });
+    };
+
+    if (typeof window !== "undefined" && typeof window.requestIdleCallback === "function") {
+      const idleId = window.requestIdleCallback(prefetchAll);
+      return () => window.cancelIdleCallback(idleId);
+    }
+
+    const timerId = globalThis.setTimeout(prefetchAll, 400);
+    return () => globalThis.clearTimeout(timerId);
+  }, [router, projects]);
+
+  const handleTabChange = useCallback(
+    (tab: ProjectCategory) => {
+      if (tab === activeTab) return;
+      setActiveTab(tab);
+
+      const vaultEl = document.getElementById("vault");
+      if (vaultEl) {
+        const rect = vaultEl.getBoundingClientRect();
+        if (rect.top < -20) {
+          if (window.__lenis) {
+            window.__lenis.scrollTo(vaultEl, {
+              offset: 0,
+              duration: 0.5,
+              force: true,
+            });
+          } else {
+            vaultEl.scrollIntoView({ behavior: "smooth" });
+          }
+        }
+      }
+    },
+    [activeTab]
+  );
 
   useEffect(() => {
     // Respect prefers-reduced-motion
@@ -21,7 +105,7 @@ export default function LayeredPanelReveal() {
       return;
     }
 
-    const cards = cardsRef.current.filter(Boolean);
+    const cards = cardsRef.current.slice(0, filteredProjects.length).filter(Boolean);
     const total = cards.length;
     if (total === 0) return;
 
@@ -33,6 +117,8 @@ export default function LayeredPanelReveal() {
       cards.forEach((card, i) => {
         gsap.set(card, {
           yPercent: i === 0 ? 0 : 100,
+          scale: 1,
+          opacity: 1,
           zIndex: i,
         });
       });
@@ -41,7 +127,7 @@ export default function LayeredPanelReveal() {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
-          end: `+=${(total - 1) * window.innerHeight}`,
+          end: () => `+=${Math.max(0, total - 1) * window.innerHeight}`,
           scrub: 0.6,
           pin: true,
           anticipatePin: 1,
@@ -67,12 +153,17 @@ export default function LayeredPanelReveal() {
       });
     });
 
-    ScrollTrigger.refresh();
+    const rafId = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
 
     return () => {
+      cancelAnimationFrame(rafId);
       mm.revert();
     };
-  }, []);
+  }, [activeTab, filteredProjects.length]);
+
+  cardsRef.current = [];
 
   return (
     <section aria-labelledby="vault-heading" className="relative w-full">
@@ -82,26 +173,84 @@ export default function LayeredPanelReveal() {
         className="hidden md:block relative w-full"
         style={{ height: "100vh" }}
       >
-        <div className="absolute top-0 left-0 w-full z-20 px-6 md:px-12 pt-8">
-          <div className="max-w-6xl mx-auto">
-            <span className="text-label text-primary uppercase tracking-widest font-mono text-xs">
-              Selected Archive
-            </span>
-            <h2 id="vault-heading" className="text-heading text-foreground mt-2">
-              My Vault
-            </h2>
+        <div className="absolute top-0 left-0 w-full z-40 px-6 md:px-12 pt-8 pointer-events-none">
+          <div className="max-w-6xl mx-auto flex items-end justify-between gap-6">
+            <div>
+              <SoftCrossfade>
+                <span className="text-label text-primary uppercase tracking-widest font-mono text-xs block">
+                  Selected Archive
+                </span>
+              </SoftCrossfade>
+              <ClipWipeHeading as="h2" className="text-heading text-foreground mt-2">
+                <span id="vault-heading">My Vault</span>
+              </ClipWipeHeading>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Filter projects by discipline"
+              className="pointer-events-auto relative inline-flex items-center p-1 rounded-full bg-white border border-border shadow-sm"
+            >
+              {VAULT_TABS.map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    role="tab"
+                    type="button"
+                    aria-selected={isActive}
+                    onClick={() => handleTabChange(tab.id)}
+                    className={cn(
+                      "relative px-4 py-2 rounded-full text-xs font-mono font-semibold transition-colors duration-200 inline-flex items-center gap-2 cursor-pointer whitespace-nowrap z-10",
+                      isActive
+                        ? "text-white"
+                        : "text-slate-600 hover:text-foreground"
+                    )}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="vault-active-pill-desktop"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-full bg-[#0A0F1E] shadow-sm -z-10"
+                      />
+                    )}
+                    <span>{tab.label}</span>
+                    <span
+                      className={cn(
+                        "px-1.5 py-0.5 rounded-full text-[10px] leading-none font-mono transition-colors duration-200",
+                        isActive
+                          ? "bg-white/15 text-blue-300"
+                          : "bg-slate-100 text-slate-500"
+                      )}
+                    >
+                      {tabCounts[tab.id]}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        {PROJECTS.map((project, i) => (
+        {filteredProjects.map((project, i) => (
           <div
-            key={project.id}
+            key={`${activeTab}-${project.id}`}
             ref={(el) => {
               if (el) cardsRef.current[i] = el;
             }}
             className="absolute inset-0 flex items-start justify-center px-6 pt-[220px]"
           >
-            <DesktopCard project={project} />
+            <motion.div
+              initial={i === 0 ? { opacity: 0, y: 24, scale: 0.985 } : false}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full max-w-[1100px]"
+            >
+              <DesktopCard
+                project={project}
+                onPrefetch={() => router.prefetch(`/${project.slug}`)}
+              />
+            </motion.div>
           </div>
         ))}
       </div>
@@ -109,30 +258,98 @@ export default function LayeredPanelReveal() {
       {/* ── MOBILE RESPONSIVE VAULT FEED (< md) ── */}
       {/* Free-scrolling, native momentum, touch-friendly, zero pinning glitches */}
       <div className="block md:hidden px-4 pt-10 pb-16">
-        <div className="mb-6">
-          <span className="text-label text-primary uppercase tracking-widest font-mono text-xs font-semibold">
-            Selected Archive
-          </span>
-          <h2 className="text-3xl font-extrabold text-foreground mt-1 tracking-tight">
+        <div className="mb-5">
+          <SoftCrossfade>
+            <span className="text-label text-primary uppercase tracking-widest font-mono text-xs font-semibold block">
+              Selected Archive
+            </span>
+          </SoftCrossfade>
+          <ClipWipeHeading as="h2" className="text-3xl font-extrabold text-foreground mt-1 tracking-tight">
             My Vault
-          </h2>
+          </ClipWipeHeading>
         </div>
 
-        <div className="space-y-6">
-          {PROJECTS.map((project) => (
-            <MobileCard key={project.id} project={project} />
-          ))}
+        <div
+          role="tablist"
+          aria-label="Filter projects by discipline"
+          className="mb-6 relative grid grid-cols-2 gap-1 p-1 rounded-full bg-white border border-border shadow-sm w-full"
+        >
+          {VAULT_TABS.map((tab) => {
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                role="tab"
+                type="button"
+                aria-selected={isActive}
+                onClick={() => handleTabChange(tab.id)}
+                className={cn(
+                  "relative px-3 py-2 rounded-full text-[11px] font-mono font-semibold transition-colors duration-200 inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap z-10",
+                  isActive
+                    ? "text-white"
+                    : "text-slate-600 hover:text-foreground"
+                )}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="vault-active-pill-mobile"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-full bg-[#0A0F1E] shadow-sm -z-10"
+                  />
+                )}
+                <span>{tab.label}</span>
+                <span
+                  className={cn(
+                    "px-1.5 py-0.5 rounded-full text-[10px] leading-none font-mono transition-colors duration-200",
+                    isActive
+                      ? "bg-white/15 text-blue-300"
+                      : "bg-slate-100 text-slate-500"
+                  )}
+                >
+                  {tabCounts[tab.id]}
+                </span>
+              </button>
+            );
+          })}
         </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="space-y-6"
+          >
+            {filteredProjects.map((project) => (
+              <MobileCard
+                key={project.id}
+                project={project}
+                onPrefetch={() => router.prefetch(`/${project.slug}`)}
+              />
+            ))}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );
 }
 
 /** Desktop Card with Split Screen Presentation */
-function DesktopCard({ project }: { project: ProjectItem }) {
+function DesktopCard({
+  project,
+  onPrefetch,
+}: {
+  project: VaultProjectSummary;
+  onPrefetch: () => void;
+}) {
   return (
     <Link
       href={`/${project.slug}`}
+      prefetch={true}
+      onMouseEnter={onPrefetch}
+      onFocus={onPrefetch}
       className="w-full max-w-[1100px] h-[clamp(440px,55vh,520px)] rounded-2xl bg-white shadow-xl overflow-hidden grid grid-cols-[1.05fr_1fr] border border-border group hover:border-primary/50 transition-colors"
     >
       <div className="p-8 lg:p-10 flex flex-col justify-between">
@@ -185,7 +402,7 @@ function ProjectCardVisual({
   project,
   className,
 }: {
-  project: ProjectItem;
+  project: VaultProjectSummary;
   className: string;
 }) {
   if (project.image) {
@@ -240,10 +457,19 @@ function ProjectCardVisual({
 }
 
 /** Mobile Touch-Optimized Card - Crisp, Full Width, Native Scrolling */
-function MobileCard({ project }: { project: ProjectItem }) {
+function MobileCard({
+  project,
+  onPrefetch,
+}: {
+  project: VaultProjectSummary;
+  onPrefetch: () => void;
+}) {
   return (
     <Link
       href={`/${project.slug}`}
+      prefetch={true}
+      onTouchStart={onPrefetch}
+      onFocus={onPrefetch}
       className="block w-full rounded-2xl bg-white border border-border shadow-md overflow-hidden active:scale-[0.99] transition-transform"
     >
       {/* Top Project Visual */}

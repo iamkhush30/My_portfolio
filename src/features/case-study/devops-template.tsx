@@ -2,14 +2,23 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Header } from '@/features/header';
 import { Footer } from '@/features/footer';
 import { Badge } from '@/shared/ui/badge';
+import {
+  ClipWipeHeading,
+  EaseUpHeading,
+  SoftCrossfade,
+  StaggerRise,
+  RadarDot,
+  EXPO_EASE,
+} from '@/shared/ui/motion-primitives';
 import { Breadcrumbs } from '@/features/case-study/breadcrumbs';
 import { StickySectionNav, SectionLink } from '@/features/case-study/sticky-section-nav';
-import { ProjectNav } from '@/features/case-study/project-nav';
+import { ProjectNav, type AdjacentProjects } from '@/features/case-study/project-nav';
 import { AwsWebHostingArchitecture } from '@/features/case-study/aws-web-hosting-architecture';
-import { ProjectItem } from '@/data/projects';
+import type { ProjectItem } from '@/data/projects';
 import { siteConfig } from '@/shared/lib/site-config';
 import {
   Gitlab,
@@ -44,7 +53,10 @@ const ICON_MAP: Record<string, React.ReactNode> = {
   Layers: <Layers className="w-5 h-5 text-primary" />,
 };
 
-export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ project }) => {
+export const DevOpsProjectTemplate: React.FC<{
+  project: ProjectItem;
+  adjacentProjects: AdjacentProjects;
+}> = ({ project, adjacentProjects }) => {
   const [activeStage, setActiveStage] = useState<number>(0);
   const baseUrl = siteConfig.url.replace(/\/$/, '');
 
@@ -129,22 +141,30 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
 
           {/* Top Hero Section */}
           <div className="mb-10 sm:mb-16 md:mb-20">
-            <div className="flex flex-wrap items-center gap-2 mb-3 sm:mb-4">
-              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
-                {project.category} Case Study
-              </span>
-              <span className="px-3 py-1 rounded-full text-xs font-mono text-muted-foreground bg-slate-100 border border-slate-200">
-                {project.role}
-              </span>
-            </div>
+            <SoftCrossfade immediate>
+              <div className="flex flex-wrap items-center gap-2 mb-3 sm:mb-4">
+                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
+                  {project.category} Case Study
+                </span>
+                <span className="px-3 py-1 rounded-full text-xs font-mono text-muted-foreground bg-slate-100 border border-slate-200">
+                  {project.role}
+                </span>
+              </div>
+            </SoftCrossfade>
 
-            <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground tracking-tight leading-[1.15] sm:leading-[1.1] mb-4 sm:mb-6 max-w-4xl break-words">
+            <ClipWipeHeading
+              as="h1"
+              immediate
+              className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground tracking-tight leading-[1.15] sm:leading-[1.1] mb-4 sm:mb-6 max-w-4xl break-words"
+            >
               {project.title}
-            </h1>
+            </ClipWipeHeading>
 
-            <p className="text-sm sm:text-lg md:text-xl text-muted-foreground max-w-3xl leading-relaxed mb-6 sm:mb-8">
-              {project.subtitle}
-            </p>
+            <SoftCrossfade immediate delay={0.08}>
+              <p className="text-sm sm:text-lg md:text-xl text-muted-foreground max-w-3xl leading-relaxed mb-6 sm:mb-8">
+                {project.subtitle}
+              </p>
+            </SoftCrossfade>
 
             {/* Quick Action Links / Repo */}
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
@@ -170,19 +190,21 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
             {/* Metrics Bar */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-border">
               {project.metrics.map((metric, i) => (
-                <div key={i} className="p-4 sm:p-5 rounded-xl bg-white border border-border shadow-sm min-w-0">
-                  <span className="block text-2xl sm:text-3xl font-extrabold font-mono text-primary">
-                    {metric.value}
-                  </span>
-                  <span className="block text-[11px] sm:text-xs font-mono uppercase tracking-wider text-foreground font-semibold mt-1">
-                    {metric.label}
-                  </span>
-                  {metric.note && (
-                    <span className="block text-[11px] sm:text-xs text-muted-foreground mt-1 leading-snug">
-                      {metric.note}
+                <StaggerRise key={i} index={i} immediate>
+                  <div className="p-4 sm:p-5 rounded-xl bg-white border border-border shadow-sm min-w-0 h-full">
+                    <span className="block text-2xl sm:text-3xl font-extrabold font-mono text-primary">
+                      {metric.value}
                     </span>
-                  )}
-                </div>
+                    <span className="block text-[11px] sm:text-xs font-mono uppercase tracking-wider text-foreground font-semibold mt-1">
+                      {metric.label}
+                    </span>
+                    {metric.note && (
+                      <span className="block text-[11px] sm:text-xs text-muted-foreground mt-1 leading-snug">
+                        {metric.note}
+                      </span>
+                    )}
+                  </div>
+                </StaggerRise>
               ))}
             </div>
           </div>
@@ -212,15 +234,17 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
               {/* 01. Overview */}
               <section id="overview" className="w-full min-w-0 scroll-mt-24 sm:scroll-mt-32 space-y-4 sm:space-y-6">
                 <div className="space-y-1.5 sm:space-y-2">
-                  <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold">
-                    01 · Context & Architecture
-                  </span>
-                  <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
-                  Project Overview
-                  </h2>
+                  <SoftCrossfade>
+                    <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold block">
+                      01 · Context & Architecture
+                    </span>
+                  </SoftCrossfade>
+                  <EaseUpHeading as="h2" className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
+                    Project Overview
+                  </EaseUpHeading>
                 </div>
 
-                <div className="prose prose-slate max-w-none text-foreground/80 leading-relaxed space-y-4">
+                <SoftCrossfade delay={0.06} className="prose prose-slate max-w-none text-foreground/80 leading-relaxed space-y-4">
                   <p className="text-sm sm:text-base md:text-lg font-medium text-foreground leading-relaxed">
                     {project.summary}
                   </p>
@@ -229,10 +253,10 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                       {project.archivedParagraph}
                     </div>
                   )}
-                </div>
+                </SoftCrossfade>
 
                 {/* Tool Stack Badges */}
-                <div className="pt-2 sm:pt-4">
+                <StaggerRise index={1} className="pt-2 sm:pt-4">
                   <span className="text-xs font-mono uppercase text-muted-foreground tracking-wider block mb-2.5 sm:mb-3 font-semibold">
                     Core Technology Stack
                   </span>
@@ -247,31 +271,34 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                       </Badge>
                     ))}
                   </div>
-                </div>
+                </StaggerRise>
               </section>
 
               {/* 02. Architecture Pipeline Diagram */}
               {project.stages && (
                 <section id="architecture" className="w-full min-w-0 scroll-mt-24 sm:scroll-mt-32 space-y-4 sm:space-y-6">
                   <div className="space-y-1.5 sm:space-y-2">
-                    <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold">
-                      02 · {isTerraform ? 'Provisioning Flow' : 'Automated Flow'}
-                    </span>
-                    <h2
+                    <SoftCrossfade>
+                      <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold block">
+                        02 · {isTerraform ? 'Provisioning Flow' : 'Automated Flow'}
+                      </span>
+                    </SoftCrossfade>
+                    <EaseUpHeading
+                      as="h2"
                       className={`${isTerraform
                         ? 'text-lg sm:text-xl md:text-2xl'
                         : 'text-xl sm:text-2xl md:text-3xl'} font-bold text-foreground break-words`}
                     >
                       {isTerraform ? 'Infrastructure Architecture' : 'Pipeline Architecture'}
-                    </h2>
+                    </EaseUpHeading>
                   </div>
 
                   {/* Dark Cyber Architecture Console */}
-                  <div className="w-full min-w-0 rounded-xl sm:rounded-2xl bg-[#080B14] p-4 sm:p-7 md:p-10 border border-blue-900/40 shadow-2xl relative overflow-hidden">
+                  <StaggerRise index={1} className="w-full min-w-0 rounded-xl sm:rounded-2xl bg-[#080B14] p-4 sm:p-7 md:p-10 border border-blue-900/40 shadow-2xl relative overflow-hidden">
                     {!hasInteractiveHostingArchitecture && (
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 mb-6 sm:mb-8 pb-3.5 sm:pb-4 border-b border-white/10 w-full min-w-0">
                         <div className="flex items-center gap-2 min-w-0">
-                          <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                          <RadarDot color="emerald" size="sm" />
                           <span className="text-[11px] sm:text-xs font-mono text-blue-400 uppercase tracking-wider sm:tracking-widest font-semibold truncate">
                             {project.pipelineFlow || 'End-to-End Pipeline'}
                           </span>
@@ -327,7 +354,15 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
 
                     {/* Live Stage Telemetry & Mechanics Inspection Panel */}
                     {project.stages[activeStage] && (
-                      <div className="mt-5 sm:mt-6 pt-5 sm:pt-6 border-t border-white/10 space-y-3.5 sm:space-y-4 w-full min-w-0">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={activeStage}
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.2, ease: EXPO_EASE }}
+                          className="mt-5 sm:mt-6 pt-5 sm:pt-6 border-t border-white/10 space-y-3.5 sm:space-y-4 w-full min-w-0"
+                        >
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/[0.02] p-3 sm:p-4 rounded-xl border border-white/5 w-full min-w-0">
                           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                             <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-blue-500/20 text-blue-400 font-mono text-[11px] sm:text-xs font-bold flex items-center justify-center border border-blue-500/30 shrink-0">
@@ -373,34 +408,39 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                             </p>
                           </div>
                         </div>
-                      </div>
+                        </motion.div>
+                      </AnimatePresence>
                     )}
                       </>
                     )}
-                  </div>
+                  </StaggerRise>
                 </section>
               )}
 
               {project.architectureDecisions && project.architectureDecisions.length > 0 && (
                 <section id="decisions" className="w-full min-w-0 scroll-mt-24 sm:scroll-mt-32 space-y-4 sm:space-y-6">
                   <div className="space-y-1.5 sm:space-y-2">
-                    <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold">
-                      {sectionNumber('decisions')} · Architecture Decisions
-                    </span>
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
+                    <SoftCrossfade>
+                      <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold block">
+                        {sectionNumber('decisions')} · Architecture Decisions
+                      </span>
+                    </SoftCrossfade>
+                    <EaseUpHeading as="h2" className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
                       Architecture Decisions & Trade-offs
-                    </h2>
-                    <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
-                      Configured choices and their operational implications.
-                    </p>
+                    </EaseUpHeading>
+                    <SoftCrossfade delay={0.06}>
+                      <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
+                        Configured choices and their operational implications.
+                      </p>
+                    </SoftCrossfade>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 w-full min-w-0">
-                    {project.architectureDecisions.map((decision) => (
-                      <article
-                        key={decision.id}
-                        className="p-4 sm:p-6 md:p-7 rounded-xl sm:rounded-2xl bg-white border border-border shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between space-y-4 sm:space-y-5 w-full min-w-0"
-                      >
+                    {project.architectureDecisions.map((decision, dIdx) => (
+                      <StaggerRise key={decision.id} index={dIdx} className="w-full min-w-0 h-full">
+                        <article
+                          className="p-4 sm:p-6 md:p-7 rounded-xl sm:rounded-2xl bg-white border border-border shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between space-y-4 sm:space-y-5 w-full min-w-0 h-full"
+                        >
                         <div className="space-y-3.5 sm:space-y-4">
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 w-full min-w-0">
                             <span className="w-7 h-7 rounded-lg bg-primary/10 text-primary font-mono text-xs font-bold flex items-center justify-center shrink-0">
@@ -432,7 +472,8 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                             </p>
                           </div>
                         </div>
-                      </article>
+                        </article>
+                      </StaggerRise>
                     ))}
                   </div>
                 </section>
@@ -442,20 +483,22 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
               {!isTerraform && project.breakdown && (
                 <section id="execution" className="w-full min-w-0 scroll-mt-24 sm:scroll-mt-32 space-y-4 sm:space-y-6">
                   <div className="space-y-1.5 sm:space-y-2">
-                    <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold">
-                      03 · Step-by-Step Delivery
-                    </span>
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
+                    <SoftCrossfade>
+                      <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold block">
+                        03 · Step-by-Step Delivery
+                      </span>
+                    </SoftCrossfade>
+                    <EaseUpHeading as="h2" className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
                       Execution Flow Breakdown
-                    </h2>
+                    </EaseUpHeading>
                   </div>
 
                   <div className="space-y-2.5 sm:space-y-3 w-full min-w-0">
                     {project.breakdown.map((item, idx) => (
-                      <div
-                        key={idx}
-                        className="p-3.5 sm:p-5 rounded-xl bg-white border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-primary/40 transition-colors w-full min-w-0"
-                      >
+                      <StaggerRise key={idx} index={idx} className="w-full min-w-0">
+                        <div
+                          className="p-3.5 sm:p-5 rounded-xl bg-white border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-primary/40 transition-colors w-full min-w-0"
+                        >
                         <div className="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0">
                           <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-primary/10 text-primary font-mono text-xs font-bold flex items-center justify-center shrink-0 border border-primary/20">
                             {String(idx + 1).padStart(2, '0')}
@@ -472,7 +515,8 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                         <code className="text-[11px] sm:text-xs font-mono bg-slate-100 text-slate-800 px-2.5 sm:px-3 py-1.5 rounded-md border border-slate-200 shrink-0 self-start sm:self-auto max-w-full overflow-x-auto whitespace-nowrap">
                           {item.detail}
                         </code>
-                      </div>
+                        </div>
+                      </StaggerRise>
                     ))}
                   </div>
                 </section>
@@ -482,23 +526,27 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
               {isTerraform && project.engineeringChallenges && project.engineeringChallenges.length > 0 && (
                 <section id="challenges" className="w-full min-w-0 scroll-mt-24 sm:scroll-mt-32 space-y-4 sm:space-y-6">
                   <div className="space-y-1.5 sm:space-y-2">
-                    <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold">
-                      {sectionNumber('challenges')} · Troubleshooting & Resilience
-                    </span>
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
+                    <SoftCrossfade>
+                      <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold block">
+                        {sectionNumber('challenges')} · Troubleshooting & Resilience
+                      </span>
+                    </SoftCrossfade>
+                    <EaseUpHeading as="h2" className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
                       Engineering Challenges & Architectural Solutions
-                    </h2>
-                    <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
-                      Real-world architectural hurdles resolved during infrastructure automation, addressed at the dynamic provider, AMI resolution, and modular composition layers.
-                    </p>
+                    </EaseUpHeading>
+                    <SoftCrossfade delay={0.06}>
+                      <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
+                        Real-world architectural hurdles resolved during infrastructure automation, addressed at the dynamic provider, AMI resolution, and modular composition layers.
+                      </p>
+                    </SoftCrossfade>
                   </div>
 
                   <div className="space-y-4 sm:space-y-6 w-full min-w-0">
                     {project.engineeringChallenges.map((item, idx) => (
-                      <div
-                        key={idx}
-                        className="rounded-xl sm:rounded-2xl bg-white border border-border shadow-sm hover:shadow-md transition-shadow overflow-hidden w-full min-w-0"
-                      >
+                      <StaggerRise key={idx} index={idx} className="w-full min-w-0">
+                        <div
+                          className="rounded-xl sm:rounded-2xl bg-white border border-border shadow-sm hover:shadow-md transition-shadow overflow-hidden w-full min-w-0"
+                        >
                         {/* Header bar */}
                         <div className="px-4 sm:px-6 py-3 sm:py-4 bg-slate-50/80 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 w-full min-w-0">
                           <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
@@ -541,7 +589,8 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                           </div>
 
                         </div>
-                      </div>
+                        </div>
+                      </StaggerRise>
                     ))}
                   </div>
                 </section>
@@ -551,22 +600,24 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
               {hasInfrastructureSpecs && project.infrastructureSpecs && (
                 <section id="specifications" className="w-full min-w-0 scroll-mt-24 sm:scroll-mt-32 space-y-4 sm:space-y-6">
                   <div className="space-y-1.5 sm:space-y-2">
-                    <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold">
-                      {isTerraform
-                        ? `${sectionNumber('specifications')} · Enterprise Readiness`
-                        : '04 · Systems Infrastructure'}
-                    </span>
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
+                    <SoftCrossfade>
+                      <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold block">
+                        {isTerraform
+                          ? `${sectionNumber('specifications')} · Enterprise Readiness`
+                          : '04 · Systems Infrastructure'}
+                      </span>
+                    </SoftCrossfade>
+                    <EaseUpHeading as="h2" className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
                       {isTerraform ? 'Production Guardrails & Governance' : 'Technical Specifications'}
-                    </h2>
+                    </EaseUpHeading>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 w-full min-w-0">
                     {project.infrastructureSpecs.map((group, idx) => (
-                      <div
-                        key={idx}
-                        className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-white border border-border space-y-3 sm:space-y-4 min-w-0"
-                      >
+                      <StaggerRise key={idx} index={idx} className="min-w-0 h-full">
+                        <div
+                          className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-white border border-border space-y-3 sm:space-y-4 min-w-0 h-full"
+                        >
                         <h3 className="text-sm sm:text-base font-bold text-foreground flex items-center gap-2 pb-2.5 sm:pb-3 border-b border-border">
                           <Layers size={16} className="text-primary shrink-0" />
                           <span>{group.category}</span>
@@ -579,7 +630,8 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                             </li>
                           ))}
                         </ul>
-                      </div>
+                        </div>
+                      </StaggerRise>
                     ))}
                   </div>
                 </section>
@@ -589,23 +641,27 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
               {isTerraform && project.iacWorkflow && project.iacWorkflow.length > 0 && (
                 <section id="lifecycle" className="w-full min-w-0 scroll-mt-24 sm:scroll-mt-32 space-y-4 sm:space-y-6">
                   <div className="space-y-1.5 sm:space-y-2">
-                    <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold">
-                      {sectionNumber('lifecycle')} · Terraform CLI & Resource Lifecycle
-                    </span>
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
+                    <SoftCrossfade>
+                      <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold block">
+                        {sectionNumber('lifecycle')} · Terraform CLI & Resource Lifecycle
+                      </span>
+                    </SoftCrossfade>
+                    <EaseUpHeading as="h2" className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
                       IaC Lifecycle & Deployment Operations
-                    </h2>
-                    <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
-                      The Terraform configuration defines the AWS web tier, with a workflow from validation and plan review through provisioning and teardown.
-                    </p>
+                    </EaseUpHeading>
+                    <SoftCrossfade delay={0.06}>
+                      <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
+                        The Terraform configuration defines the AWS web tier, with a workflow from validation and plan review through provisioning and teardown.
+                      </p>
+                    </SoftCrossfade>
                   </div>
 
                   <div className="space-y-2.5 sm:space-y-3 w-full min-w-0">
                     {project.iacWorkflow.map((item, idx) => (
-                      <div
-                        key={idx}
-                        className="p-3.5 sm:p-5 rounded-xl bg-white border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-primary/40 transition-colors w-full min-w-0"
-                      >
+                      <StaggerRise key={idx} index={idx} className="w-full min-w-0">
+                        <div
+                          className="p-3.5 sm:p-5 rounded-xl bg-white border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-primary/40 transition-colors w-full min-w-0"
+                        >
                         <div className="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0">
                           <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-primary/10 text-primary font-mono text-xs font-bold flex items-center justify-center shrink-0 border border-primary/20">
                             {item.step}
@@ -622,7 +678,8 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                         <code className="text-[11px] sm:text-xs font-mono bg-slate-100 text-slate-800 px-2.5 sm:px-3 py-1.5 rounded-md border border-slate-200 shrink-0 self-start sm:self-auto max-w-full overflow-x-auto whitespace-nowrap">
                           {item.command}
                         </code>
-                      </div>
+                        </div>
+                      </StaggerRise>
                     ))}
                   </div>
                 </section>
@@ -632,23 +689,27 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
               {!isTerraform && project.engineeringChallenges && project.engineeringChallenges.length > 0 ? (
                 <section id="challenges" className="w-full min-w-0 scroll-mt-24 sm:scroll-mt-32 space-y-4 sm:space-y-6">
                   <div className="space-y-1.5 sm:space-y-2">
-                    <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold">
-                      05 · Troubleshooting & Resilience
-                    </span>
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
+                    <SoftCrossfade>
+                      <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold block">
+                        05 · Troubleshooting & Resilience
+                      </span>
+                    </SoftCrossfade>
+                    <EaseUpHeading as="h2" className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
                       Engineering Challenges & Solutions
-                    </h2>
-                    <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
-                      Real-world production hurdles encountered during pipeline construction, diagnosed at the container, orchestrator, and registry layers.
-                    </p>
+                    </EaseUpHeading>
+                    <SoftCrossfade delay={0.06}>
+                      <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
+                        Real-world production hurdles encountered during pipeline construction, diagnosed at the container, orchestrator, and registry layers.
+                      </p>
+                    </SoftCrossfade>
                   </div>
 
                   <div className="space-y-4 sm:space-y-6 w-full min-w-0">
                     {project.engineeringChallenges.map((item, idx) => (
-                      <div
-                        key={idx}
-                        className="rounded-xl sm:rounded-2xl bg-white border border-border shadow-sm hover:shadow-md transition-shadow overflow-hidden w-full min-w-0"
-                      >
+                      <StaggerRise key={idx} index={idx} className="w-full min-w-0">
+                        <div
+                          className="rounded-xl sm:rounded-2xl bg-white border border-border shadow-sm hover:shadow-md transition-shadow overflow-hidden w-full min-w-0"
+                        >
                         {/* Header bar */}
                         <div className="px-4 sm:px-6 py-3 sm:py-4 bg-slate-50/80 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 w-full min-w-0">
                           <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
@@ -709,29 +770,32 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                           )}
 
                         </div>
-                      </div>
+                        </div>
+                      </StaggerRise>
                     ))}
                   </div>
                 </section>
               ) : !isTerraform && project.codeSnippets && (
                 <section id="manifests" className="w-full min-w-0 scroll-mt-24 sm:scroll-mt-32 space-y-4 sm:space-y-6">
                   <div className="space-y-1.5 sm:space-y-2">
-                    <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold">
-                      05 · Declarative Code
-                    </span>
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
+                    <SoftCrossfade>
+                      <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold block">
+                        05 · Declarative Code
+                      </span>
+                    </SoftCrossfade>
+                    <EaseUpHeading as="h2" className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
                       {isTerraform
                         ? 'Terraform Manifests & Configurations'
                         : 'Pipeline & Manifest Files'}
-                    </h2>
+                    </EaseUpHeading>
                   </div>
 
                   <div className="space-y-4 sm:space-y-6 w-full min-w-0">
                     {project.codeSnippets.map((snippet, idx) => (
-                      <div
-                        key={idx}
-                        className="rounded-xl sm:rounded-2xl bg-[#080B14] border border-blue-900/40 overflow-hidden shadow-xl w-full min-w-0 max-w-full"
-                      >
+                      <StaggerRise key={idx} index={idx} className="w-full min-w-0">
+                        <div
+                          className="rounded-xl sm:rounded-2xl bg-[#080B14] border border-blue-900/40 overflow-hidden shadow-xl w-full min-w-0 max-w-full"
+                        >
                         <div className="flex items-center justify-between px-4 sm:px-6 py-2.5 sm:py-3.5 bg-black/40 border-b border-white/10 text-xs font-mono text-slate-300">
                           <div className="flex items-center gap-2 min-w-0">
                             <FileCode size={15} className="text-blue-400 shrink-0" />
@@ -744,7 +808,8 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                         <pre className="p-4 sm:p-6 overflow-x-auto text-[11px] sm:text-xs md:text-sm font-mono text-slate-200 leading-relaxed w-full max-w-full">
                           <code>{snippet.code}</code>
                         </pre>
-                      </div>
+                        </div>
+                      </StaggerRise>
                     ))}
                   </div>
                 </section>
@@ -754,16 +819,18 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
               {hasVerification && (
                 <section id="verification" className="w-full min-w-0 scroll-mt-24 sm:scroll-mt-32 space-y-4 sm:space-y-6">
                   <div className="space-y-1.5 sm:space-y-2">
-                    <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold">
-                      06 · Verification & Observability
-                    </span>
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
+                    <SoftCrossfade>
+                      <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-widest font-semibold block">
+                        06 · Verification & Observability
+                      </span>
+                    </SoftCrossfade>
+                    <EaseUpHeading as="h2" className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words">
                       Architecture Proof & Telemetry
-                    </h2>
+                    </EaseUpHeading>
                   </div>
 
                   {/* Screenshots or Diagram Placeholder */}
-                  <div className="rounded-xl sm:rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 sm:p-8 md:p-12 text-center space-y-3 sm:space-y-4 w-full min-w-0">
+                  <StaggerRise index={1} className="rounded-xl sm:rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 sm:p-8 md:p-12 text-center space-y-3 sm:space-y-4 w-full min-w-0">
                     <div className="mx-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
                       <Terminal size={20} className="sm:w-[22px] sm:h-[22px]" />
                     </div>
@@ -789,12 +856,12 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                         ))}
                       </div>
                     )}
-                  </div>
+                  </StaggerRise>
                 </section>
               )}
 
               {/* Previous / Next Project Navigation */}
-              <ProjectNav currentSlug={project.slug} />
+              <ProjectNav adjacent={adjacentProjects} />
             </div>
           </div>
         </div>

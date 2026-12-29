@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getProjectBySlug } from '@/data/projects';
+import { getAdjacentProjects, getProjectBySlug } from '@/data/projects';
 import { DesignProjectTemplate } from '@/features/case-study/design-template';
 import { siteConfig } from '@/shared/lib/site-config';
 
@@ -47,5 +47,11 @@ export default function ServiceTrackPage() {
   const project = getProjectBySlug(SLUG);
   if (!project) notFound();
 
-  return <DesignProjectTemplate project={project} />;
+  const { prev, next } = getAdjacentProjects(SLUG);
+  const adjacentProjects = {
+    prev: { slug: prev.slug, category: prev.category, title: prev.title },
+    next: { slug: next.slug, category: next.category, title: next.title },
+  };
+
+  return <DesignProjectTemplate project={project} adjacentProjects={adjacentProjects} />;
 }

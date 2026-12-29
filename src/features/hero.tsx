@@ -195,6 +195,13 @@ export const Hero = () => {
   }, [applyPct, resumeLenis]);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      applyPct(75);
+      setCmdActive(true);
+      return;
+    }
+
     // Start colorless (wire front visible) and automatically reveal
     // after the page has fully loaded and fonts/images have been painted.
     applyPct(0);
@@ -322,7 +329,7 @@ export const Hero = () => {
             </h1>
             <p className="text-label text-primary mt-3 mb-4 tracking-widest uppercase">Cloud & DevOps Engineer · UI/UX Designer</p>
             <p className="hero-tagline text-body text-left">Where cloud infrastructure meets intention — I architect automated CI/CD pipelines, containerized systems, and human-centered interfaces.</p>
-            <div className="hero-availability">Open to select projects — let's talk</div>
+            <div className="hero-availability">Open to roles & internships</div>
             <div className="hero-btns flex flex-wrap items-center gap-3">
               <Link href="/vault" className="hero-btn-primary text-button" aria-label="View projects">
                 <span>View projects</span>
@@ -394,7 +401,7 @@ export const Hero = () => {
             </div>
             <p className="text-label text-primary mt-3 mb-4 tracking-widest uppercase">Cloud & DevOps Engineer · UI/UX Designer</p>
             <p className="hero-tagline text-body text-left">Where cloud infrastructure meets intention — I architect automated CI/CD pipelines, containerized systems, and human-centered interfaces.</p>
-            <div className="hero-availability">Open to select projects — let's talk</div>
+            <div className="hero-availability">Open to roles & internships</div>
             <div className="hero-btns flex flex-wrap items-center gap-3">
               <div className="hero-btn-primary text-button" aria-hidden="true">
                 <span>View projects</span>

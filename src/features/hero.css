@@ -343,15 +343,23 @@
 }
 
 .screen-wire .hero-btn-primary {
-  background: #111;
-  color: #fff;
-  border: 1px solid #111;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(17, 17, 17, 0.05) 6px,
+    rgba(17, 17, 17, 0.05) 7px
+  );
+  color: #111;
+  border: 1.5px dashed #111;
+  border-radius: 2px;
 }
 
 .screen-wire .hero-btn-ghost {
   background: transparent;
   color: #555;
-  border: 1px solid #555;
+  border: 1px dashed #555;
+  border-radius: 2px;
 }
 
 /* ── SOCIALS ── */

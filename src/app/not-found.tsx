@@ -12,6 +12,9 @@ export default function NotFound() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = (e: React.MouseEvent) => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
     const { clientX, clientY, currentTarget } = e;
     const rect = currentTarget.getBoundingClientRect();
     const dx = (clientX - rect.left - rect.width / 2) / (rect.width / 2);
@@ -69,16 +72,6 @@ export default function NotFound() {
         <span className="text-[#F5F5F7]">K</span>
         <span className="text-[#2563EB]">M</span>
       </div>
-
-      <style jsx global>{`
-        @keyframes drift {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-14px); }
-        }
-        .animate-drift {
-          animation: drift 7s ease-in-out infinite;
-        }
-      `}</style>
     </div>
   );
 }

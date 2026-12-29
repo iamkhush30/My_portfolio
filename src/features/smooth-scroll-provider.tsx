@@ -1,6 +1,7 @@
 "use client";
 
 import Lenis from 'lenis';
+import { MotionConfig } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { ReactNode, useEffect, useLayoutEffect, useRef } from 'react';
 import { getHomeSectionByPath } from '@/shared/lib/home-sections';
@@ -30,8 +31,12 @@ export const SmoothScrollProvider = ({ children }: { children: ReactNode }) => {
     if (window.location.hash) return;
 
     const resetScrollPosition = () => {
-      window.scrollTo(0, 0);
-      lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+      const lenis = lenisRef.current;
+      if (lenis) {
+        lenis.scrollTo(0, { immediate: true, force: true });
+        lenis.resize();
+      }
     };
 
     resetScrollPosition();
@@ -41,6 +46,9 @@ export const SmoothScrollProvider = ({ children }: { children: ReactNode }) => {
   }, [pathname]);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
     const lenis = new Lenis({
       lerp: 0.1,
       duration: 1.2,
@@ -64,9 +72,10 @@ export const SmoothScrollProvider = ({ children }: { children: ReactNode }) => {
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      lenisRef.current = null;
       window.__lenis = undefined;
     };
   }, []);
 
-  return <>{children}</>;
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 };

@@ -18,7 +18,7 @@ export function SectionPathScroll({ sectionId }: { sectionId: string }) {
           });
         } else {
           const top = section.getBoundingClientRect().top + window.scrollY - 20;
-          window.scrollTo(0, top);
+          window.scrollTo({ top, left: 0, behavior: 'instant' as ScrollBehavior });
         }
       });
     });

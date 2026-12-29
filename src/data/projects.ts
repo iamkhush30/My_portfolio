@@ -712,262 +712,6 @@ export const PROJECTS: ProjectItem[] = [
 
 
   {
-    id: '03',
-    slug: 'preed-financial-intelligence',
-    title: 'Preed · Financial Intelligence',
-    shortTitle: 'Preed · Financial App',
-    subtitle: 'AI-Powered Stock Prediction & Algorithmic Market Intelligence Platform',
-    tagline: 'UI/UX Case Study',
-    category: 'UI/UX Design',
-    template: 'design',
-    role: 'Lead UI/UX Designer & Frontend Engineer',
-    date: '2024',
-    tools: ['React.js', 'JavaScript', 'CSS Design Tokens', 'UI/UX Design', 'Data Visualization'],
-    summary:
-      'A full-featured AI-powered stock prediction web application engineered directly in React and JavaScript — combining algorithmic signal analysis, live portfolio tracking, and multi-stock comparison into a data-dense, dark-mode-first financial interface.',
-    archivedParagraph:
-      'Designed interfaces that are clear, functional, and visually deliberate — translated directly from information architecture into high-performance React components with modular state, responsive data tables, and dynamic financial charts.',
-    seoTitle: 'Preed Financial Intelligence | Khush Makwana UI/UX Case Study',
-    seoDescription:
-      'UI/UX design and frontend case study for Preed: An AI-driven stock prediction dashboard engineered in React and JavaScript with real-time portfolio analytics.',
-    image: '/assets/preed1.png',
-    figmaUrl: 'https://www.figma.com',
-    hasLivePreview: false,
-    metrics: [
-      { label: 'Prediction Accuracy', value: '87.5%', note: 'Verified across 24 logged prediction events' },
-      { label: 'Core Modules', value: '5 Screens', note: 'Analysis, Dashboard, Portfolio, Compare, Logs' },
-      { label: 'Design System', value: '28 Tokens', note: 'Curated colors, typography scales, spacing, & radius' },
-    ],
-    challenge:
-      'Retail investors are often overwhelmed by cluttered financial dashboards, arcane signals, and opaque algorithmic predictions. The core challenge was distilling complex algorithmic signals and Indian market equity data into clear, actionable, confident recommendations without stripping away essential analytical depth.',
-    solution:
-      'Created a structured, dark-mode-first modular design system with high-contrast data visualization, clear BUY/HOLD/SELL signal hierarchies with confidence scoring, and dedicated workspaces for single-stock deep dives, portfolio tracking, and multi-asset comparisons.',
-    screens: [
-      {
-        title: 'Prediction Analysis',
-        desc: 'Core signal input engine returning BUY / HOLD / SELL recommendations with multi-factor confidence scoring, price targets, and algorithmic rationale.',
-        iconName: 'BarChart2',
-      },
-      {
-        title: 'Market Overview & Dashboard',
-        desc: 'Comprehensive command center featuring top market gainers, active signals, portfolio snapshot, and real-time market sentiment telemetry.',
-        iconName: 'LayoutDashboard',
-      },
-      {
-        title: 'Portfolio Tracker',
-        desc: 'Live tracking of active investments, portfolio valuation (₹54,309.1+), realized returns, and a candidate watchlist of analyzed stocks ready for entry.',
-        iconName: 'Briefcase',
-      },
-      {
-        title: 'Stock Comparison Matrix',
-        desc: 'Side-by-side comparative analytics evaluating confidence, technical indicators (RSI, MACD), sentiment, and Kelly Criterion allocation sizing.',
-        iconName: 'ArrowLeftRight',
-      },
-      {
-        title: 'Prediction Logs & Audit History',
-        desc: 'Audited chronological ledger tracking predictions vs actual outcomes, historical variance, accuracy rates (87.5%), and one-click CSV export.',
-        iconName: 'FileText',
-      },
-    ],
-    designSystemTokens: {
-      typography: [
-        'Inter Bold (Headings & Metrics)',
-        'Inter Medium (UI Controls & Table Data)',
-        'Inter Regular (Body & Subtitles)',
-      ],
-      colors: [
-        { name: 'Dark Surface', hex: '#0B1326' },
-        { name: 'Primary Blue', hex: '#2563EB' },
-        { name: 'Bullish Green', hex: '#10B981' },
-        { name: 'Hold Deep Blue', hex: '#1E3A8A' },
-        { name: 'Return Amber', hex: '#F59E0B' },
-        { name: 'Metric Purple', hex: '#A855F7' },
-      ],
-      tokensCount: 28,
-    },
-    keyFindings: [
-      'Multi-factor confidence scoring (Sentiment, Technical, Fundamental) builds significantly higher user trust than a standalone target price.',
-      'A dark-mode-first table architecture with sticky column headers and high-contrast badges allows rapid scanning across volatile market sessions.',
-      'Clear position-sizing recommendations (Kelly Criterion, Fixed Fraction) help retail users manage downside risk alongside predictions.',
-    ],
-    proofSectionTitle: 'Production Interface',
-    proofSectionSubtitle: '05 · Code Implementation & Visual Proof',
-    proofSectionBadge: 'Built with React.js & JavaScript · Production Frontend Architecture',
-    proofScreens: [
-      {
-        title: 'Dashboard',
-        desc: 'Production dashboard view featuring multi-factor Signal Analysis (BUY 59%), available signal indicators (High Potential, Momentum Breakout), and algorithmic confidence factor progress metrics.',
-        image: '/assets/preed/preed-dashboard.png',
-        highlights: [
-          'Recharts algorithmic Signal Analysis with confidence weighting',
-          'Confidence factor metrics: Sentiment (32%), Technical (15%), & Fundamental (12%)',
-          'Algorithmic recommendation rationale with priority tagging',
-        ],
-      },
-      {
-        title: 'Portfolio Tracker',
-        desc: 'Real-time portfolio management view tracking overall portfolio valuation (₹54,309.1), total invested capital (₹50,000), total returns (+₹4,309.1), 95.0% prediction accuracy, and analyzed equity candidate table.',
-        image: '/assets/preed/preed-portfolio-tracker.png',
-        highlights: [
-          'Dynamic KPI summary cards: Portfolio Value, Invested Capital, & Returns',
-          'Analyzed stock candidate queue with direct BUY execution actions',
-          'Historical tracking and performance metrics for active holdings',
-        ],
-      },
-      {
-        title: 'Stock Detailed Comparison',
-        desc: 'Side-by-side comparative financial matrix evaluating Reliance, TCS, and Infosys across 12 quantitative metrics including Kelly Criterion position sizing, trend predictions, and sentiment scores.',
-        image: '/assets/preed/preed-stock-comparison.png',
-        highlights: [
-          'Multi-asset comparative table across 12 quantitative dimensions',
-          'Mathematical position sizing formulas (Kelly Criterion & Fixed Fraction)',
-          'Dynamic stock selection chips supporting up to 6 simultaneous equities',
-        ],
-      },
-    ],
-    todoPlaceholders: [],
-  },
-
-  {
-    id: '04',
-    slug: 'online-electronics-store',
-    title: 'Online Electronics Store',
-    shortTitle: 'Electronics Store UX',
-    subtitle: 'High-Conversion E-Commerce Mobile & Web Experience',
-    tagline: 'E-Commerce UI/UX',
-    category: 'UI/UX Design',
-    template: 'design',
-    role: 'Product Designer',
-    date: '2024',
-    tools: ['Figma', 'Wireframing', 'Prototyping', 'Mobile UX', 'Design Systems'],
-    summary:
-      'A high-conversion storefront designed with behavioral UX principles — precision-crafted product flows, micro-interactions, responsive category filtering, and a streamlined multi-step checkout architecture.',
-    archivedParagraph:
-      'Designed wireframes, product catalog architectures, and checkout funnel prototypes that remove friction and guide buyers clearly from discovery to purchase.',
-    seoTitle: 'Online Electronics Store | Khush Makwana UI/UX Case Study',
-    seoDescription:
-      'E-commerce UI/UX case study: Mobile-first electronics storefront optimized for rapid product discovery, scannability, and frictionless checkout.',
-    image: '/assets/Electronic-Store.png',
-    figmaUrl: 'https://www.figma.com',
-    hasLivePreview: false,
-    metrics: [
-      { label: 'Screen Flows', value: '20+ Screens', note: 'Catalog, product detail, cart, checkout, profile & more' },
-      { label: 'Checkout Steps', value: '3 Steps', note: 'Reduced friction cart-to-order confirmation funnel' },
-      { label: 'Responsive Layout', value: 'Mobile-First', note: 'Optimized touch targets and bottom sheet drawers' },
-    ],
-    challenge:
-      'Electronics consumers demand detailed technical specs, comparative pricing, and verified reviews without getting bogged down in messy specification tables during quick mobile purchasing.',
-    solution:
-      'Designed a scannable spec-card hierarchy, sticky buy-box on mobile viewports, rapid filter drawer, and a transparent 3-step checkout with instant address validation.',
-    screens: [
-      {
-        title: 'Authentication & Guided Onboarding',
-        desc: 'Clean sign-in and sign-up flows with social logins and passwordless authentication.',
-        iconName: 'User',
-      },
-      {
-        title: 'Home & Category Discovery',
-        desc: 'Scannable product grid with horizontal category pills, promotional banners, and quick-add actions.',
-        iconName: 'Layers',
-      },
-      {
-        title: 'Real-Time Search & Faceted Filtering',
-        desc: 'Instant search with suggestions, recent searches, and multi-facet filtering (brand, price, specs).',
-        iconName: 'Zap',
-      },
-      {
-        title: 'Product Deep Dive & Spec Matrix',
-        desc: 'High-res image gallery, key highlights, expandable technical specifications, and verified buyer reviews.',
-        iconName: 'Smartphone',
-      },
-      {
-        title: 'Cart & Seamless Checkout',
-        desc: 'Streamlined checkout funnel with shipping estimate, coupon code validation, and order tracking.',
-        iconName: 'LayoutDashboard',
-      },
-      {
-        title: 'Profile, Wishlist & Many More',
-        desc: 'Comprehensive auxiliary flows including user wishlist, order tracking ledger, saved addresses, and profile settings across 15+ mobile screens.',
-        iconName: 'Sparkles',
-      },
-    ],
-    designSystemTokens: {
-      typography: [
-        'Roboto Bold (Headers & Product Titles)',
-        'Roboto Medium (Pricing & Navigation Controls)',
-        'Roboto Regular (Body & Spec Descriptions)',
-      ],
-      colors: [
-        { name: 'Brand Amber Header', hex: '#FF9800' },
-        { name: 'Primary Action Orange', hex: '#ED7C1E' },
-        { name: 'Electric Price Blue', hex: '#2196F3' },
-        { name: 'Wishlist Navy Blue', hex: '#0D47A1' },
-        { name: 'Dark Mode Surface', hex: '#09031B' },
-        { name: 'Pure White Surface', hex: '#FFFFFF' },
-      ],
-    },
-    keyFindings: [
-      'Sticky purchase actions on mobile increased mock checkout completions significantly.',
-      'Collapsible spec accordions kept the product page clean while remaining accessible for power users.',
-    ],
-    proofSectionTitle: 'Key UX Decisions & Mobile Architecture',
-    proofSectionSubtitle: '05 · Architectural Strategy',
-    uxDecisions: [
-      {
-        id: '01',
-        title: 'Dual-Theme Contrast Architecture',
-        tag: 'Visual Ergonomics & Hardware Clarity',
-        overview:
-          'Consumer electronics (cameras, smartphones, audio gear) are mostly dark hardware. In standard dark mode, dark products blend into dark backgrounds and lose contour clarity.',
-        keyPoints: [
-          {
-            title: 'High-Contrast White Card Framing',
-            detail:
-              'Product imagery is mounted on clean white cards (#FFFFFF) inside the dark theme (#09031B), keeping dark hardware edges, lenses, and finishes instantly recognizable.',
-          },
-          {
-            title: 'Dedicated Electric Price Accent',
-            detail:
-              'All pricing is pinned to vibrant sky blue (#2196F3), ensuring clear visual hierarchy and immediate price recognition across both light and dark themes.',
-          },
-          {
-            title: 'Adaptive Interactive Controls',
-            detail:
-              'Filled royal blue action buttons in light mode seamlessly transition to crisp white outline controls in dark mode to minimize visual fatigue.',
-          },
-        ],
-      },
-      {
-        id: '02',
-        title: 'Mobile Purchase & Action Hierarchy',
-        tag: 'Conversion & Ergonomics',
-        overview:
-          'Engineered for natural one-handed thumb ergonomics, eliminating purchase hesitation while catering simultaneously to immediate buyers and bookmarkers.',
-        keyPoints: [
-          {
-            title: 'Unified Action Row',
-            detail:
-              'Price tag, wishlist heart button (#0D47A1), and primary Add to Cart CTA (#ED7C1E) are grouped on a single horizontal row for instant evaluation without scrolling.',
-          },
-          {
-            title: 'Dual-Intent Action Placement',
-            detail:
-              'Placing the wishlist action directly alongside Add to Cart prevents drop-off by giving undecided shoppers a frictionless 1-tap save alternative.',
-          },
-          {
-            title: 'Digestible Product Bullet Highlights',
-            detail:
-              'Replaced dense technical specification tables with scannable bullet points, communicating key hardware value before the full spec breakdown.',
-          },
-        ],
-      },
-    ],
-    todoPlaceholders: [
-      'TODO: Add direct Figma link for the mobile prototype',
-    ],
-  },
-
-  {
     id: '06',
     slug: 'service-track',
     title: 'ServiceTrack · Service Business App',
@@ -1307,6 +1051,262 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     todoPlaceholders: [],
+  },
+
+  {
+    id: '03',
+    slug: 'preed-financial-intelligence',
+    title: 'Preed · Financial Intelligence',
+    shortTitle: 'Preed · Financial App',
+    subtitle: 'AI-Powered Stock Prediction & Algorithmic Market Intelligence Platform',
+    tagline: 'UI/UX Case Study',
+    category: 'UI/UX Design',
+    template: 'design',
+    role: 'Lead UI/UX Designer & Frontend Engineer',
+    date: '2024',
+    tools: ['React.js', 'JavaScript', 'CSS Design Tokens', 'UI/UX Design', 'Data Visualization'],
+    summary:
+      'A full-featured AI-powered stock prediction web application engineered directly in React and JavaScript — combining algorithmic signal analysis, live portfolio tracking, and multi-stock comparison into a data-dense, dark-mode-first financial interface.',
+    archivedParagraph:
+      'Designed interfaces that are clear, functional, and visually deliberate — translated directly from information architecture into high-performance React components with modular state, responsive data tables, and dynamic financial charts.',
+    seoTitle: 'Preed Financial Intelligence | Khush Makwana UI/UX Case Study',
+    seoDescription:
+      'UI/UX design and frontend case study for Preed: An AI-driven stock prediction dashboard engineered in React and JavaScript with real-time portfolio analytics.',
+    image: '/assets/preed1.png',
+    figmaUrl: 'https://www.figma.com',
+    hasLivePreview: false,
+    metrics: [
+      { label: 'Prediction Accuracy', value: '87.5%', note: 'Verified across 24 logged prediction events' },
+      { label: 'Core Modules', value: '5 Screens', note: 'Analysis, Dashboard, Portfolio, Compare, Logs' },
+      { label: 'Design System', value: '28 Tokens', note: 'Curated colors, typography scales, spacing, & radius' },
+    ],
+    challenge:
+      'Retail investors are often overwhelmed by cluttered financial dashboards, arcane signals, and opaque algorithmic predictions. The core challenge was distilling complex algorithmic signals and Indian market equity data into clear, actionable, confident recommendations without stripping away essential analytical depth.',
+    solution:
+      'Created a structured, dark-mode-first modular design system with high-contrast data visualization, clear BUY/HOLD/SELL signal hierarchies with confidence scoring, and dedicated workspaces for single-stock deep dives, portfolio tracking, and multi-asset comparisons.',
+    screens: [
+      {
+        title: 'Prediction Analysis',
+        desc: 'Core signal input engine returning BUY / HOLD / SELL recommendations with multi-factor confidence scoring, price targets, and algorithmic rationale.',
+        iconName: 'BarChart2',
+      },
+      {
+        title: 'Market Overview & Dashboard',
+        desc: 'Comprehensive command center featuring top market gainers, active signals, portfolio snapshot, and real-time market sentiment telemetry.',
+        iconName: 'LayoutDashboard',
+      },
+      {
+        title: 'Portfolio Tracker',
+        desc: 'Live tracking of active investments, portfolio valuation (₹54,309.1+), realized returns, and a candidate watchlist of analyzed stocks ready for entry.',
+        iconName: 'Briefcase',
+      },
+      {
+        title: 'Stock Comparison Matrix',
+        desc: 'Side-by-side comparative analytics evaluating confidence, technical indicators (RSI, MACD), sentiment, and Kelly Criterion allocation sizing.',
+        iconName: 'ArrowLeftRight',
+      },
+      {
+        title: 'Prediction Logs & Audit History',
+        desc: 'Audited chronological ledger tracking predictions vs actual outcomes, historical variance, accuracy rates (87.5%), and one-click CSV export.',
+        iconName: 'FileText',
+      },
+    ],
+    designSystemTokens: {
+      typography: [
+        'Inter Bold (Headings & Metrics)',
+        'Inter Medium (UI Controls & Table Data)',
+        'Inter Regular (Body & Subtitles)',
+      ],
+      colors: [
+        { name: 'Dark Surface', hex: '#0B1326' },
+        { name: 'Primary Blue', hex: '#2563EB' },
+        { name: 'Bullish Green', hex: '#10B981' },
+        { name: 'Hold Deep Blue', hex: '#1E3A8A' },
+        { name: 'Return Amber', hex: '#F59E0B' },
+        { name: 'Metric Purple', hex: '#A855F7' },
+      ],
+      tokensCount: 28,
+    },
+    keyFindings: [
+      'Multi-factor confidence scoring (Sentiment, Technical, Fundamental) builds significantly higher user trust than a standalone target price.',
+      'A dark-mode-first table architecture with sticky column headers and high-contrast badges allows rapid scanning across volatile market sessions.',
+      'Clear position-sizing recommendations (Kelly Criterion, Fixed Fraction) help retail users manage downside risk alongside predictions.',
+    ],
+    proofSectionTitle: 'Production Interface',
+    proofSectionSubtitle: '05 · Code Implementation & Visual Proof',
+    proofSectionBadge: 'Built with React.js & JavaScript · Production Frontend Architecture',
+    proofScreens: [
+      {
+        title: 'Dashboard',
+        desc: 'Production dashboard view featuring multi-factor Signal Analysis (BUY 59%), available signal indicators (High Potential, Momentum Breakout), and algorithmic confidence factor progress metrics.',
+        image: '/assets/preed/preed-dashboard.png',
+        highlights: [
+          'Recharts algorithmic Signal Analysis with confidence weighting',
+          'Confidence factor metrics: Sentiment (32%), Technical (15%), & Fundamental (12%)',
+          'Algorithmic recommendation rationale with priority tagging',
+        ],
+      },
+      {
+        title: 'Portfolio Tracker',
+        desc: 'Real-time portfolio management view tracking overall portfolio valuation (₹54,309.1), total invested capital (₹50,000), total returns (+₹4,309.1), 95.0% prediction accuracy, and analyzed equity candidate table.',
+        image: '/assets/preed/preed-portfolio-tracker.png',
+        highlights: [
+          'Dynamic KPI summary cards: Portfolio Value, Invested Capital, & Returns',
+          'Analyzed stock candidate queue with direct BUY execution actions',
+          'Historical tracking and performance metrics for active holdings',
+        ],
+      },
+      {
+        title: 'Stock Detailed Comparison',
+        desc: 'Side-by-side comparative financial matrix evaluating Reliance, TCS, and Infosys across 12 quantitative metrics including Kelly Criterion position sizing, trend predictions, and sentiment scores.',
+        image: '/assets/preed/preed-stock-comparison.png',
+        highlights: [
+          'Multi-asset comparative table across 12 quantitative dimensions',
+          'Mathematical position sizing formulas (Kelly Criterion & Fixed Fraction)',
+          'Dynamic stock selection chips supporting up to 6 simultaneous equities',
+        ],
+      },
+    ],
+    todoPlaceholders: [],
+  },
+
+  {
+    id: '04',
+    slug: 'online-electronics-store',
+    title: 'Online Electronics Store',
+    shortTitle: 'Electronics Store UX',
+    subtitle: 'High-Conversion E-Commerce Mobile & Web Experience',
+    tagline: 'E-Commerce UI/UX',
+    category: 'UI/UX Design',
+    template: 'design',
+    role: 'Product Designer',
+    date: '2024',
+    tools: ['Figma', 'Wireframing', 'Prototyping', 'Mobile UX', 'Design Systems'],
+    summary:
+      'A high-conversion storefront designed with behavioral UX principles — precision-crafted product flows, micro-interactions, responsive category filtering, and a streamlined multi-step checkout architecture.',
+    archivedParagraph:
+      'Designed wireframes, product catalog architectures, and checkout funnel prototypes that remove friction and guide buyers clearly from discovery to purchase.',
+    seoTitle: 'Online Electronics Store | Khush Makwana UI/UX Case Study',
+    seoDescription:
+      'E-commerce UI/UX case study: Mobile-first electronics storefront optimized for rapid product discovery, scannability, and frictionless checkout.',
+    image: '/assets/Electronic-Store.png',
+    figmaUrl: 'https://www.figma.com',
+    hasLivePreview: false,
+    metrics: [
+      { label: 'Screen Flows', value: '20+ Screens', note: 'Catalog, product detail, cart, checkout, profile & more' },
+      { label: 'Checkout Steps', value: '3 Steps', note: 'Reduced friction cart-to-order confirmation funnel' },
+      { label: 'Responsive Layout', value: 'Mobile-First', note: 'Optimized touch targets and bottom sheet drawers' },
+    ],
+    challenge:
+      'Electronics consumers demand detailed technical specs, comparative pricing, and verified reviews without getting bogged down in messy specification tables during quick mobile purchasing.',
+    solution:
+      'Designed a scannable spec-card hierarchy, sticky buy-box on mobile viewports, rapid filter drawer, and a transparent 3-step checkout with instant address validation.',
+    screens: [
+      {
+        title: 'Authentication & Guided Onboarding',
+        desc: 'Clean sign-in and sign-up flows with social logins and passwordless authentication.',
+        iconName: 'User',
+      },
+      {
+        title: 'Home & Category Discovery',
+        desc: 'Scannable product grid with horizontal category pills, promotional banners, and quick-add actions.',
+        iconName: 'Layers',
+      },
+      {
+        title: 'Real-Time Search & Faceted Filtering',
+        desc: 'Instant search with suggestions, recent searches, and multi-facet filtering (brand, price, specs).',
+        iconName: 'Zap',
+      },
+      {
+        title: 'Product Deep Dive & Spec Matrix',
+        desc: 'High-res image gallery, key highlights, expandable technical specifications, and verified buyer reviews.',
+        iconName: 'Smartphone',
+      },
+      {
+        title: 'Cart & Seamless Checkout',
+        desc: 'Streamlined checkout funnel with shipping estimate, coupon code validation, and order tracking.',
+        iconName: 'LayoutDashboard',
+      },
+      {
+        title: 'Profile, Wishlist & Many More',
+        desc: 'Comprehensive auxiliary flows including user wishlist, order tracking ledger, saved addresses, and profile settings across 15+ mobile screens.',
+        iconName: 'Sparkles',
+      },
+    ],
+    designSystemTokens: {
+      typography: [
+        'Roboto Bold (Headers & Product Titles)',
+        'Roboto Medium (Pricing & Navigation Controls)',
+        'Roboto Regular (Body & Spec Descriptions)',
+      ],
+      colors: [
+        { name: 'Brand Amber Header', hex: '#FF9800' },
+        { name: 'Primary Action Orange', hex: '#ED7C1E' },
+        { name: 'Electric Price Blue', hex: '#2196F3' },
+        { name: 'Wishlist Navy Blue', hex: '#0D47A1' },
+        { name: 'Dark Mode Surface', hex: '#09031B' },
+        { name: 'Pure White Surface', hex: '#FFFFFF' },
+      ],
+    },
+    keyFindings: [
+      'Sticky purchase actions on mobile increased mock checkout completions significantly.',
+      'Collapsible spec accordions kept the product page clean while remaining accessible for power users.',
+    ],
+    proofSectionTitle: 'Key UX Decisions & Mobile Architecture',
+    proofSectionSubtitle: '05 · Architectural Strategy',
+    uxDecisions: [
+      {
+        id: '01',
+        title: 'Dual-Theme Contrast Architecture',
+        tag: 'Visual Ergonomics & Hardware Clarity',
+        overview:
+          'Consumer electronics (cameras, smartphones, audio gear) are mostly dark hardware. In standard dark mode, dark products blend into dark backgrounds and lose contour clarity.',
+        keyPoints: [
+          {
+            title: 'High-Contrast White Card Framing',
+            detail:
+              'Product imagery is mounted on clean white cards (#FFFFFF) inside the dark theme (#09031B), keeping dark hardware edges, lenses, and finishes instantly recognizable.',
+          },
+          {
+            title: 'Dedicated Electric Price Accent',
+            detail:
+              'All pricing is pinned to vibrant sky blue (#2196F3), ensuring clear visual hierarchy and immediate price recognition across both light and dark themes.',
+          },
+          {
+            title: 'Adaptive Interactive Controls',
+            detail:
+              'Filled royal blue action buttons in light mode seamlessly transition to crisp white outline controls in dark mode to minimize visual fatigue.',
+          },
+        ],
+      },
+      {
+        id: '02',
+        title: 'Mobile Purchase & Action Hierarchy',
+        tag: 'Conversion & Ergonomics',
+        overview:
+          'Engineered for natural one-handed thumb ergonomics, eliminating purchase hesitation while catering simultaneously to immediate buyers and bookmarkers.',
+        keyPoints: [
+          {
+            title: 'Unified Action Row',
+            detail:
+              'Price tag, wishlist heart button (#0D47A1), and primary Add to Cart CTA (#ED7C1E) are grouped on a single horizontal row for instant evaluation without scrolling.',
+          },
+          {
+            title: 'Dual-Intent Action Placement',
+            detail:
+              'Placing the wishlist action directly alongside Add to Cart prevents drop-off by giving undecided shoppers a frictionless 1-tap save alternative.',
+          },
+          {
+            title: 'Digestible Product Bullet Highlights',
+            detail:
+              'Replaced dense technical specification tables with scannable bullet points, communicating key hardware value before the full spec breakdown.',
+          },
+        ],
+      },
+    ],
+    todoPlaceholders: [
+      'TODO: Add direct Figma link for the mobile prototype',
+    ],
   },
 ];
 

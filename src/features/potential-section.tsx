@@ -3,13 +3,22 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { RippleButton } from '@/shared/ui/ripple-button';
+import { ClipWipeHeading } from '@/shared/ui/motion-primitives';
 import { siteConfig } from '@/shared/lib/site-config';
 
 export const PotentialSection = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setScrollProgress(0.65);
+      return;
+    }
+
+    let rafId = 0;
+
     const handleScroll = () => {
+      rafId = 0;
       const section = document.getElementById('potential-section');
       if (!section) return;
 
@@ -24,9 +33,16 @@ export const PotentialSection = () => {
       setScrollProgress(clampedProgress);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(handleScroll);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   // Limit visual progress to 95% so needle and ticks don't reach the absolute arc end
@@ -64,9 +80,12 @@ export const PotentialSection = () => {
 
       <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-12 relative z-10 flex flex-col items-center w-full">
         <div className="w-full text-center mb-8 pointer-events-none">
-          <h2 className="select-none text-[#0F172A] tracking-wide text-[clamp(24px,8vw,30px)] sm:text-display">
+          <ClipWipeHeading
+            as="h2"
+            className="select-none text-[#0F172A] tracking-wide text-[clamp(24px,8vw,30px)] sm:text-display"
+          >
             Working To Full Potential
-          </h2>
+          </ClipWipeHeading>
         </div>
 
         <div className="relative w-[min(86vw,340px)] sm:w-full aspect-square sm:aspect-[2/1] md:aspect-[2.5/1] lg:aspect-[2.8/1] flex items-end justify-center overflow-hidden max-h-[360px] sm:max-h-[600px] md:max-h-[700px] mx-auto">

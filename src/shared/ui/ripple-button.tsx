@@ -24,6 +24,9 @@ const RippleButton = React.forwardRef<HTMLButtonElement, RippleButtonProps>(
       onPointerDown?.(event)
 
       if (asChild) return
+      if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return
+      }
 
       const button = event.currentTarget
       const rect = button.getBoundingClientRect()
@@ -47,78 +50,49 @@ const RippleButton = React.forwardRef<HTMLButtonElement, RippleButtonProps>(
 
     if (asChild) {
       return (
-        <>
-          <Comp
-            ref={ref}
-            className={cn(
-              "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-opacity duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 relative isolate overflow-hidden hover:opacity-90 active:opacity-100",
-              className
-            )}
-            onPointerDown={handlePointerDown}
-            {...props}
-          >
-            {children}
-          </Comp>
-          <style jsx global>{`
-            @keyframes ripple {
-              0% {
-                transform: scale(0);
-                opacity: 0.45;
-              }
-              100% {
-                transform: scale(2.4);
-                opacity: 0;
-              }
-            }
-          `}</style>
-        </>
-      )
-    }
-
-    return (
-      <>
-        <button
+        <Comp
           ref={ref}
-          type={type}
           className={cn(
-            "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-opacity duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 relative isolate overflow-hidden hover:opacity-90 active:opacity-100",
+            "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 relative isolate overflow-hidden hover:opacity-90 active:scale-[0.98]",
             className
           )}
           onPointerDown={handlePointerDown}
           {...props}
         >
-          {ripples.map((ripple) => (
-            <span
-              key={ripple.id}
-              aria-hidden="true"
-              className="pointer-events-none absolute rounded-full bg-white/25"
-              style={{
-                left: ripple.x,
-                top: ripple.y,
-                width: ripple.size,
-                height: ripple.size,
-                animation: "ripple 650ms ease-out forwards",
-              }}
-              onAnimationEnd={(event) => handleRippleAnimationEnd(event, ripple.id)}
-            />
-          ))}
-          <div className="relative z-10 flex h-full w-full items-center justify-center gap-3">
-            {children}
-          </div>
-        </button>
-        <style jsx global>{`
-          @keyframes ripple {
-            0% {
-              transform: scale(0);
-              opacity: 0.45;
-            }
-            100% {
-              transform: scale(2.4);
-              opacity: 0;
-            }
-          }
-        `}</style>
-      </>
+          {children}
+        </Comp>
+      )
+    }
+
+    return (
+      <button
+        ref={ref}
+        type={type}
+        className={cn(
+          "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 relative isolate overflow-hidden hover:opacity-90 active:scale-[0.98]",
+          className
+        )}
+        onPointerDown={handlePointerDown}
+        {...props}
+      >
+        {ripples.map((ripple) => (
+          <span
+            key={ripple.id}
+            aria-hidden="true"
+            className="ripple-ring pointer-events-none absolute rounded-full bg-white/25"
+            style={{
+              left: ripple.x,
+              top: ripple.y,
+              width: ripple.size,
+              height: ripple.size,
+            }}
+            onAnimationEnd={(event) => handleRippleAnimationEnd(event, ripple.id)}
+          />
+        ))}
+        <div className="relative z-10 flex h-full w-full items-center justify-center gap-3">
+          {children}
+        </div>
+      </button>
     )
   }
 )

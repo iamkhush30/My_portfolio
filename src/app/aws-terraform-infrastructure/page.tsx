@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getProjectBySlug } from '@/data/projects';
+import { getAdjacentProjects, getProjectBySlug } from '@/data/projects';
 import { DevOpsProjectTemplate } from '@/features/case-study/devops-template';
 import { siteConfig } from '@/shared/lib/site-config';
 
@@ -47,5 +47,11 @@ export default function AwsTerraformInfraPage() {
   const project = getProjectBySlug(SLUG);
   if (!project) notFound();
 
-  return <DevOpsProjectTemplate project={project} />;
+  const { prev, next } = getAdjacentProjects(SLUG);
+  const adjacentProjects = {
+    prev: { slug: prev.slug, category: prev.category, title: prev.title },
+    next: { slug: next.slug, category: next.category, title: next.title },
+  };
+
+  return <DevOpsProjectTemplate project={project} adjacentProjects={adjacentProjects} />;
 }

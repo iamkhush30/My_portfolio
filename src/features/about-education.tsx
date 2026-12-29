@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { ClipWipeHeading, SoftCrossfade } from '@/shared/ui/motion-primitives';
 
 export const AboutEducation: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
@@ -10,14 +11,12 @@ export const AboutEducation: React.FC = () => {
   const fullText = `I'm Khush Makwana, a self-taught Cloud & DevOps engineer and UI/UX designer. On the cloud side, I built a Jenkins, Docker, and Nexus pipeline that tests a Flask app and stops the build when tests fail, and a Terraform setup on AWS that serves my portfolio from private EC2 instances across two AZs, behind a load balancer with auto scaling. On the design side, I've taught UI/UX to college students for six months and work in Figma on wireframes and design systems. I treat both as one discipline: engineering makes my interfaces buildable, and design makes my infrastructure intuitive.`;
 
   const words = fullText.split(" ");
-  const totalLetters = fullText.length;
+  const totalWords = words.length;
 
   const { scrollYProgress } = useScroll({
     target: textRef,
     offset: ["start 0.85", "start 0.24"]
   });
-
-  let letterCount = 0;
 
   return (
     <section
@@ -29,10 +28,14 @@ export const AboutEducation: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-8 sm:gap-y-10 lg:gap-x-20 items-start w-full">
           <div className="lg:col-span-4 flex flex-col">
             <div className="flex flex-col">
-              <span className="text-label text-primary mb-2">Core Identity</span>
-              <h2 className="text-heading text-foreground tracking-tighter">About</h2>
+              <SoftCrossfade>
+                <span className="text-label text-primary mb-2 block">Core Identity</span>
+              </SoftCrossfade>
+              <ClipWipeHeading as="h2" className="text-heading text-foreground tracking-tighter">
+                About
+              </ClipWipeHeading>
             </div>
-            <div className="mt-8 sm:mt-10 lg:mt-24 flex flex-col gap-8 sm:gap-10">
+            <SoftCrossfade delay={0.12} className="mt-8 sm:mt-10 lg:mt-24 flex flex-col gap-8 sm:gap-10">
               <div className="flex flex-col gap-2">
                 <span className="text-label text-primary">PRIMARY FOCUS</span>
                 <span className="text-body text-foreground leading-[1.45]">
@@ -41,7 +44,7 @@ export const AboutEducation: React.FC = () => {
                   <span className="text-muted-foreground text-sm">Terraform · Docker · Jenkins · AWS </span>
                 </span>
               </div>
-            </div>
+            </SoftCrossfade>
           </div>
 
           <div className="lg:col-span-8 flex items-center">
@@ -55,20 +58,16 @@ export const AboutEducation: React.FC = () => {
                 <span className="sr-only">{fullText}</span>
                 <span aria-hidden="true" className="flex flex-wrap">
                   {words.map((word, wordIndex) => {
+                    const start = wordIndex / totalWords;
+                    const end = Math.min(1, start + 1.6 / totalWords);
                     return (
-                      <span key={wordIndex} className="inline-block mr-[0.25em] whitespace-nowrap">
-                        {word.split("").map((letter, letterIndex) => {
-                          const start = letterCount / totalLetters;
-                          const end = start + (1 / totalLetters);
-                          letterCount++;
-                          return (
-                            <Letter key={letterIndex} progress={scrollYProgress} range={[start, end]}>
-                              {letter}
-                            </Letter>
-                          );
-                        })}
-                        {(() => { letterCount++; return null; })()}
-                      </span>
+                      <Word
+                        key={wordIndex}
+                        progress={scrollYProgress}
+                        range={[start, end]}
+                      >
+                        {word}
+                      </Word>
                     );
                   })}
                 </span>
@@ -89,11 +88,22 @@ export const AboutEducation: React.FC = () => {
   );
 };
 
-const Letter = ({ children, progress, range }: { children: string; progress: any; range: [number, number] }) => {
+const Word = ({
+  children,
+  progress,
+  range,
+}: {
+  children: string;
+  progress: MotionValue<number>;
+  range: [number, number];
+}) => {
   const opacity = useTransform(progress, range, [0.15, 1]);
 
   return (
-    <motion.span style={{ opacity }} className="text-black inline-block">
+    <motion.span
+      style={{ opacity }}
+      className="text-black inline-block mr-[0.26em] whitespace-nowrap"
+    >
       {children}
     </motion.span>
   );
