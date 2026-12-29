@@ -54,7 +54,7 @@ export const PotentialSection = () => {
 
       return { x1, y1, x2, y2, isMajor, isActive, i, edgeFade };
     });
-  }, [scrollProgress]);
+  }, [cappedProgress]);
 
   return (
     <div id="potential-section" className="relative z-10 flex flex-col items-center justify-center overflow-visible py-4 sm:py-6">
@@ -95,10 +95,17 @@ export const PotentialSection = () => {
                   <stop offset="100%" stopColor="#2563EB" stopOpacity="1" />
                 </linearGradient>
 
+                <radialGradient id="sweep-gradient" cx="250" cy="250" r="175" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#3B82F6" stopOpacity="0" />
+                  <stop offset="50%" stopColor="#60A5FA" stopOpacity="0.10" />
+                  <stop offset="82%" stopColor="#2563EB" stopOpacity="0.22" />
+                  <stop offset="100%" stopColor="#93C5FD" stopOpacity="0" />
+                </radialGradient>
+
                 <radialGradient id="needle-fan-gradient" cx="250" cy="250" r="185" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stopColor="#3B82F6" stopOpacity="0" />
-                  <stop offset="55%" stopColor="#60A5FA" stopOpacity="0.18" />
-                  <stop offset="85%" stopColor="#93C5FD" stopOpacity="0.32" />
+                  <stop offset="55%" stopColor="#60A5FA" stopOpacity="0.20" />
+                  <stop offset="85%" stopColor="#3B82F6" stopOpacity="0.36" />
                   <stop offset="100%" stopColor="#BFDBFE" stopOpacity="0" />
                 </radialGradient>
 
@@ -107,30 +114,11 @@ export const PotentialSection = () => {
                   <feDropShadow dx="0" dy="2" stdDeviation="2.5" floodColor="#2563EB" floodOpacity="0.18" />
                 </filter>
 
-                <filter id="sweep-blur" x="-50%" y="-50%" width="200%" height="200%">
+                <filter id="sweep-blur" filterUnits="userSpaceOnUse" x="0" y="0" width="500" height="300">
                   <feGaussianBlur stdDeviation="6" />
                 </filter>
 
-                <linearGradient id="needle-fan-gradient" x1="210" y1="250" x2="250" y2="250" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#93C5FD" stopOpacity="0" />
-                  <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.55" />
-                </linearGradient>
-
-                <linearGradient id="needle-fan-fade-bottom" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="white" stopOpacity="1" />
-                  <stop offset="100%" stopColor="white" stopOpacity="1" />
-                </linearGradient>
-
-
-                <linearGradient id="needle-fan-fade-bottom-real" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="white" stopOpacity="1" />
-                  <stop offset="100%" stopColor="white" stopOpacity="0" />
-                </linearGradient>
-
-                <filter id="fan-blur" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="14" />
-                </filter>
-                <filter id="fan-blur" x="-50%" y="-50%" width="200%" height="200%">
+                <filter id="fan-blur" filterUnits="userSpaceOnUse" x="0" y="0" width="500" height="300">
                   <feGaussianBlur stdDeviation="14" />
                 </filter>
 

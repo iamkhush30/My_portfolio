@@ -49,7 +49,7 @@ export const DevOpsProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
   const baseUrl = siteConfig.url.replace(/\/$/, '');
 
   const hasVerification = Boolean(project.isDraftSlot);
-  const isTerraform = project.tools.includes('Terraform');
+  const isTerraform = Boolean(project.iacWorkflow?.length);
   const hasInteractiveHostingArchitecture =
     project.slug === 'aws-web-hosting';
   const hasEngineeringChallenges = Boolean(project.engineeringChallenges?.length);

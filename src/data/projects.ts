@@ -1,3 +1,5 @@
+import type { MobileShowcaseScreen } from '@/features/case-study/mobile-screen-gallery';
+
 export type ProjectCategory = 'DevOps' | 'UI/UX Design';
 export type ProjectTemplate = 'devops' | 'design';
 
@@ -98,6 +100,17 @@ export interface ProjectItem {
   liveUrl?: string;
   figmaUrl?: string;
   hasLivePreview?: boolean;
+  repoRequest?: {
+    label: string;
+    subject: string;
+    note?: string;
+  };
+  designOwnershipNote?: {
+    ownershipTitle: string;
+    ownershipText: string;
+    feedbackTitle: string;
+    feedbackText: string;
+  };
   metrics: MetricItem[];
   // DevOps specific
   pipelineFlow?: string;
@@ -123,6 +136,7 @@ export interface ProjectItem {
   proofSectionBadge?: string;
   proofScreens?: ProofScreenTab[];
   uxDecisions?: UXDecision[];
+  mobileShowcase?: MobileShowcaseScreen[];
   // Placeholder markers
   isDraftSlot?: boolean;
   todoPlaceholders?: string[];
@@ -951,6 +965,348 @@ export const PROJECTS: ProjectItem[] = [
     todoPlaceholders: [
       'TODO: Add direct Figma link for the mobile prototype',
     ],
+  },
+
+  {
+    id: '06',
+    slug: 'service-track',
+    title: 'ServiceTrack · Service Business App',
+    shortTitle: 'ServiceTrack',
+    subtitle: 'Mobile SaaS App for Client Tracking, Service Reminders, Billing & Inventory',
+    tagline: 'Mobile UI/UX Case Study',
+    category: 'UI/UX Design',
+    template: 'design',
+    role: 'UI/UX Designer',
+    tools: ['Mobile UI/UX', 'Design Systems', 'User Feedback', 'Usability Testing', 'User Flows', 'Flutter'],
+    summary:
+      'A mobile-first SaaS application built for small service businesses to manage clients, recurring service reminders, inventory, billing PDFs, analytics, encrypted local backups, and subscription plans in one connected workflow. I designed every screen end to end while thinking as both a UI and UX designer, then walked through the flows with real users and refined the layouts based on their feedback.',
+    archivedParagraph:
+      'Focused on clarity in real-world field conditions: high-contrast urgency badges, one-thumb orange action buttons, bottom-sheet forms that preserve context, and explicit confirmation guardrails around destructive or billing actions.',
+    seoTitle: 'ServiceTrack Mobile App | Khush Makwana UI/UX Case Study',
+    seoDescription:
+      'UI/UX case study for ServiceTrack — a 19-screen mobile SaaS app for service businesses featuring recurring reminders, WhatsApp follow-ups, billing, inventory, analytics, and tiered plans.',
+    image: '/assets/service-track-cover.webp',
+    hasLivePreview: false,
+    repoRequest: {
+      label: 'Request GitHub Access',
+      subject: 'GitHub Access Request — ServiceTrack Project',
+      note: 'Source code is private and available on request.',
+    },
+    designOwnershipNote: {
+      ownershipTitle: 'End-to-End Design Ownership',
+      ownershipText:
+        'All 19 production screens, navigation patterns, form interactions, empty/error states, and reusable UI components were designed by me — approaching every flow from both a visual UI and practical UX perspective.',
+      feedbackTitle: 'Evaluated & Refined With Real Users',
+      feedbackText:
+        'After designing the core flows, I reviewed and tested the screens with real users to observe where friction appeared. Their feedback directly shaped clearer status hierarchy, simpler action placement, safer confirmations, and faster day-to-day navigation.',
+    },
+    metrics: [
+      {
+        label: 'Production Screens',
+        value: '19 Screens',
+        note: 'Auth, Dashboard, Clients, Inventory, Billing, Reminders, Analytics, Profile & Plans',
+      },
+      {
+        label: 'Core Modules',
+        value: '9 Modules',
+        note: 'Connected under a persistent 5-tab mobile navigation shell',
+      },
+      {
+        label: 'User + Admin Views',
+        value: 'Dual-Role',
+        note: 'Separate owner console & customer mobile app',
+      },
+    ],
+    challenge:
+      'Independent technicians and small service businesses often juggle notebooks, spreadsheets, and scattered WhatsApp chats to remember repeat visits, track spare parts, and send bills. The challenge was bringing all of these daily operations into a single mobile app that stays calm, scannable, and effortless to operate on the move.',
+    solution:
+      'Created a structured, light-first mobile design system using deep operational blue for navigation and high-contrast orange strictly for key revenue actions like New Bill and Confirm Payment. Paired persistent 5-tab navigation with bottom-sheet forms, countdown-based reminders, and clear safety prompts so users never lose context or make accidental mistakes.',
+    screens: [
+      {
+        title: 'Authentication & Session Flow',
+        desc: 'Login (with single-device session conflict alerts), Sign Up with optional business logo picker and image compression, and Forgot Password confirmation.',
+        iconName: 'ShieldCheck',
+      },
+      {
+        title: 'Dashboard & 5-Tab Shell',
+        desc: 'Persistent Home, Clients, Inventory (live low-stock badge), Billing, and Profile navigation. Surfaces low-stock alerts, Today/Month sales, reminders due, and a primary New Bill CTA.',
+        iconName: 'LayoutDashboard',
+      },
+      {
+        title: 'Client Directory & Profiles',
+        desc: 'Searchable client list with overdue/due-soon badges, full detail screen with service schedule, lifetime value, billing history, and a sticky PDF + New Bill action bar.',
+        iconName: 'User',
+      },
+      {
+        title: 'Inventory & Low-Stock Tracking',
+        desc: 'Product list with search, stock-status pills, right-aligned SKUs, filtered Low Stock view, detail screen, and bottom-sheet add/edit form with photo upload and stock stepper.',
+        iconName: 'Package',
+      },
+      {
+        title: 'Billing & PDF Invoices',
+        desc: 'New Bill flow with searchable client picker, date selector, inline quantity steppers capped against live stock, post-bill frequency reset prompt, and shareable invoice PDF detail view.',
+        iconName: 'Receipt',
+      },
+      {
+        title: 'Service Reminders & WhatsApp',
+        desc: 'Countdown-first hero badges (days overdue, due today, days left), swipe gestures to toggle Active/Sent status, and one-tap WhatsApp follow-up with clipboard fallback.',
+        iconName: 'Bell',
+      },
+      {
+        title: 'Business Analytics',
+        desc: 'Time-period filter chips with custom date range picker, 5 KPI cards, sales line chart, billing bar chart, top products, inventory overview, top clients, and Excel export action.',
+        iconName: 'BarChart2',
+      },
+      {
+        title: 'Profile & Encrypted Backups',
+        desc: 'Editable business profile and logo upload with save confirmation, plus a dedicated Backup & Restore screen supporting manual encrypted snapshots, validation, deletion confirmation, and scheduling.',
+        iconName: 'Layers',
+      },
+      {
+        title: 'Plans, Gating & UPI Payment',
+        desc: 'Monthly/Yearly pricing toggle (Basic, featured Advanced, Pro) paired with contextual locked-feature cards and a UPI QR payment screen with copyable VPA and verification flow.',
+        iconName: 'CreditCard',
+      },
+    ],
+    designSystemTokens: {
+      typography: [
+        'Manrope Bold 700 (Display 28px / 24px)',
+        'Manrope SemiBold 600 (Headings 22px / Titles 18px)',
+        'Manrope Regular 400 (Body 16px / Secondary 14px)',
+        'Manrope Medium 500 (Labels 12px / Buttons 14px)',
+      ],
+      colors: [
+        { name: 'Primary Brand Blue', hex: '#0052CC' },
+        { name: 'Action CTA Orange', hex: '#FF6B00' },
+        { name: 'Card Surface White', hex: '#FFFFFF' },
+        { name: 'App Canvas Surface', hex: '#F5F6F8' },
+        { name: 'Border & Divider Rule', hex: '#E2E8F0' },
+        { name: 'Primary Text Ink', hex: '#0F172A' },
+        { name: 'Secondary Text Slate', hex: '#64748B' },
+        { name: 'Success / In Stock Green', hex: '#16A34A' },
+        { name: 'Warning / Low Stock Amber', hex: '#F59E0B' },
+        { name: 'Alert / Out of Stock Red', hex: '#DC2626' },
+      ],
+      tokensCount: 10,
+    },
+    keyFindings: [
+      'Surface the decision, not the raw data (Reminders): Users had to mentally calculate dates to judge urgency. Leading with bold countdown states ("1 DAY LEFT", "DAYS OVERDUE") turned date-reading into instant prioritization.',
+      'Add only the metadata that earns its space (Inventory): Users requested SKU visibility for shelf matching, so SKU was placed consistently along the right edge — keeping product titles clean while supporting fast stock checks.',
+      'Cut friction by removing non-essential info (Billing): Extra details inside bill item cards slowed scanning on mobile. Trimming each row to name, quantity stepper, line total, and remove icon kept invoicing calm under time pressure.',
+      'Design for real-world edge cases & mistakes (Error Prevention): Added non-blocking fallbacks (Copy Message when WhatsApp is unavailable) and explicit confirmations before irreversible actions (delete, restore, and post-bill service schedule resets).',
+      'Known trade-off — clarity over depth on mobile (Next Iteration): To keep core flows simple for solo technicians, features like payment method, GST breakdown, and batch/lot tracking were intentionally left out of v1 — while still giving users the ability to download a specific client’s bill as a PDF and export analytics data to Excel.',
+    ],
+    proofSectionTitle: 'Interactive Screen Showcase',
+    proofSectionSubtitle: '05 · Real App & Admin UI Screenshots',
+    proofSectionBadge: 'Designed by Khush Makwana · 13 Screens (Sensitive Data Masked)',
+    mobileShowcase: [
+      {
+        id: 'dashboard',
+        title: 'Dashboard Overview',
+        module: 'User App · Tab 01',
+        group: 'Core App',
+        image: '/assets/service-track/dashboard.webp',
+        purpose:
+          'Gives the business owner a single glance at what needs attention right now — low-stock alerts, daily and monthly revenue, pending service reminders, and a one-tap New Bill CTA.',
+        highlights: [
+          'Actionable red low-stock banner routes straight to the filtered inventory list',
+          'Today vs. This Month sales summary with bold visual separation',
+          'Orange New Bill button stands out clearly from blue navigation and View Analysis',
+        ],
+        feedbackNote:
+          'Kept Quick Actions focused on a single primary New Bill button after reviewing daily priorities so the home screen stays uncluttered and scannable.',
+        wireframeVariant: 'dashboard',
+      },
+      {
+        id: 'clients',
+        title: 'Client Directory',
+        module: 'User App · Tab 02',
+        group: 'Core App',
+        image: '/assets/service-track/clients.webp',
+        purpose:
+          'Searchable client list displaying contact numbers alongside instant due-status pills so repeat-visit urgency is visible without opening each record.',
+        highlights: [
+          'Amber "Due soon" vs. blue "Next / Up to date" status badges for quick scanning',
+          'Clean search bar at the top plus floating "+" button for fast client entry',
+          'Consistent white card elevation over the soft #F5F6F8 canvas',
+        ],
+        wireframeVariant: 'clients',
+      },
+      {
+        id: 'inventory',
+        title: 'Inventory & Stock Alerts',
+        module: 'User App · Tab 03',
+        group: 'Core App',
+        image: '/assets/service-track/inventory.webp',
+        purpose:
+          'Tracks spare parts and quantities with immediate visual differentiation between In Stock, Low Stock, and Out of Stock items.',
+        highlights: [
+          'Live red badge count (4) synced directly onto the bottom navigation Inventory icon',
+          'Dimmed cards with strikethrough titles clearly identify zero-stock items',
+          'Consistent right-aligned SKU labels support quick physical shelf checks',
+        ],
+        feedbackNote:
+          'Users asked for quick SKU visibility while checking inventory, so right-aligned SKU labels were added to every product row for faster stock lookup and verification.',
+        wireframeVariant: 'inventory',
+      },
+      {
+        id: 'billing',
+        title: 'New Bill & Line Items',
+        module: 'User App · Tab 04',
+        group: 'Core App',
+        image: '/assets/service-track/billing.webp',
+        purpose:
+          'Makes on-site invoicing fast and error-resistant with searchable client selection, date picker, inline quantity steppers, and live total calculation.',
+        highlights: [
+          'Clear client card with circular initial avatar, phone number, and quick clear action',
+          'Compact +/- quantity steppers and delete icon directly on each line item card',
+          'High-contrast total card paired with a clear Submit Bill button',
+        ],
+        feedbackNote:
+          'Trimmed each line-item card down to the essentials — product name, quantity stepper, line total, and remove icon — keeping the billing flow clean and distraction-free.',
+        wireframeVariant: 'billing',
+      },
+      {
+        id: 'reminders',
+        title: 'Service Reminders',
+        module: 'User App · Retention',
+        group: 'Core App',
+        image: '/assets/service-track/reminders.webp',
+        purpose:
+          'Turns repeat service schedules into a clear, prioritized action list so upcoming and overdue visits never slip through the cracks.',
+        highlights: [
+          'Countdown-first hero box ("1 DAY LEFT") with color-coded urgency border',
+          'Active status pill plus phone and last-service metadata at a glance',
+          'Full-width WhatsApp button launches pre-filled client follow-up messages in one tap',
+        ],
+        wireframeVariant: 'reminders',
+      },
+      {
+        id: 'profile',
+        title: 'Profile & Business Info',
+        module: 'User App · Tab 05',
+        group: 'Core App',
+        image: '/assets/service-track/profile.webp',
+        purpose:
+          'Centralizes business branding (optional logo upload for invoices), contact info, and locked email identity in a calm single-column form.',
+        highlights: [
+          'Clear icon-prefixed inputs with helper text explaining the locked email field',
+          'One-tap camera badge on the business logo avatar for quick updates',
+          'Personal details redacted with neutral demo placeholders for portfolio display',
+        ],
+        wireframeVariant: 'backup',
+      },
+      {
+        id: 'analytics-overview',
+        title: 'Analytics · Sales KPIs',
+        module: 'Insights · Overview',
+        group: 'Analytics',
+        image: '/assets/service-track/analytics-overview.webp',
+        purpose:
+          'Summarizes revenue, client count, product count, low-stock items, and average bill value above a clean time-series sales chart.',
+        highlights: [
+          'Top filter chips (Today, This Week, This Month, This Year) update KPIs together',
+          'Red alert tint on the Low Stock card draws attention right next to revenue stats',
+          'Smooth primary-blue sales line chart keeps dense numbers easy to read',
+        ],
+        wireframeVariant: 'analytics',
+      },
+      {
+        id: 'analytics-products',
+        title: 'Billing & Top Products',
+        module: 'Insights · Activity',
+        group: 'Analytics',
+        image: '/assets/service-track/analytics-products.webp',
+        purpose:
+          'Shows weekly billing rhythm alongside ranked top-selling products with an instant toggle between Quantity Sold and Sales Generated.',
+        highlights: [
+          'Weekly bar chart highlights peak billing days clearly with zero visual clutter',
+          'Orange active pill toggle makes switching metric views immediately obvious',
+          'Horizontal progress bars let owners compare best-sellers proportionally',
+        ],
+        feedbackNote:
+          'Used a crisp 2-option segmented toggle instead of duplicating separate chart cards so the analytics feed stays compact on mobile.',
+        wireframeVariant: 'analytics',
+      },
+      {
+        id: 'analytics-inventory',
+        title: 'Stock Health & Top Clients',
+        module: 'Insights · Live State',
+        group: 'Analytics',
+        image: '/assets/service-track/analytics-inventory.webp',
+        purpose:
+          'Ranks the lowest-stock items in ascending order so owners can prioritize replenishment before running out on a job.',
+        highlights: [
+          'Soft amber and red summary tiles flag low vs. zero-stock counts immediately',
+          'Threshold lines and color-coded progress bars show urgency per product',
+          'Expandable "Show Top 10" toggle keeps the default view scannable',
+        ],
+        feedbackNote:
+          'Added explicit threshold text below each progress bar so users understand why an item is flagged as Low Stock.',
+        wireframeVariant: 'analytics',
+      },
+      {
+        id: 'admin-dashboard',
+        title: 'Admin Console Home',
+        module: 'Companion Admin App',
+        group: 'Admin',
+        image: '/assets/service-track/admin-dashboard.webp',
+        purpose:
+          'Gives the platform owner a focused command hub to manage customer accounts, audit logs, revenue metrics, and admin security separately from the user app.',
+        highlights: [
+          'High-contrast blue welcome banner establishes authorized admin context',
+          'Color-coded icon tiles separate User Management, Audit Logs, Analytics, and Security',
+          'Spacious single-column card layout minimizes accidental taps',
+        ],
+        wireframeVariant: 'dashboard',
+      },
+      {
+        id: 'admin-users',
+        title: 'Customer Accounts',
+        module: 'Admin · User Management',
+        group: 'Admin',
+        image: '/assets/service-track/admin-users.webp',
+        purpose:
+          'Displays all subscriber businesses with live summary counts, plan filters, status badges, and quick access to each customer’s plan details.',
+        highlights: [
+          'Top count cards track Total Users, Active Subs, and Unassigned accounts',
+          'Plan filter chips (All, Basic, Advanced, Pro, Unassigned) narrow large lists fast',
+          'Customer names, emails, and phones masked with demo placeholders for privacy',
+        ],
+        wireframeVariant: 'clients',
+      },
+      {
+        id: 'admin-add-user',
+        title: 'Create New User Account',
+        module: 'Admin · Onboarding',
+        group: 'Admin',
+        image: '/assets/service-track/admin-add-user.webp',
+        purpose:
+          'Streamlines manual account provisioning with business branding upload, required field indicators, and one-tap initial password generation.',
+        highlights: [
+          'Optional logo upload mirrors the user app profile setup for visual consistency',
+          'Built-in "Generate New" action with visibility toggle speeds up onboarding',
+          'Generated password masked cleanly for public portfolio presentation',
+        ],
+        wireframeVariant: 'backup',
+      },
+      {
+        id: 'admin-user-details',
+        title: 'Subscription & Plan Control',
+        module: 'Admin · Account Detail',
+        group: 'Admin',
+        image: '/assets/service-track/admin-user-details.webp',
+        purpose:
+          'Allows instant tier upgrades and billing-cycle changes per customer, paired with historical revenue analytics directly underneath.',
+        highlights: [
+          'Dropdown tier selector + orange Monthly/Yearly toggle with immediate confirmation CTA',
+          'Time-filtered revenue KPIs give context on how actively the business uses the app',
+          'Customer identifiers masked with demo placeholders for portfolio privacy',
+        ],
+        wireframeVariant: 'plans',
+      },
+    ],
+    todoPlaceholders: [],
   },
 ];
 

@@ -8,6 +8,7 @@ import { Badge } from '@/shared/ui/badge';
 import { Breadcrumbs } from '@/features/case-study/breadcrumbs';
 import { StickySectionNav, SectionLink } from '@/features/case-study/sticky-section-nav';
 import { ProjectNav } from '@/features/case-study/project-nav';
+import { MobileScreenGallery } from '@/features/case-study/mobile-screen-gallery';
 import { ProjectItem } from '@/data/projects';
 import { siteConfig } from '@/shared/lib/site-config';
 import { cn } from '@/shared/lib/utils';
@@ -27,6 +28,13 @@ import {
   Zap,
   Smartphone,
   Sparkles,
+  Mail,
+  Lock,
+  Bell,
+  Receipt,
+  Package,
+  CreditCard,
+  ShieldCheck,
 } from 'lucide-react';
 
 const DESIGN_ICONS: Record<string, React.ReactNode> = {
@@ -40,6 +48,11 @@ const DESIGN_ICONS: Record<string, React.ReactNode> = {
   Zap: <Zap className="w-5 h-5 text-primary" />,
   Smartphone: <Smartphone className="w-5 h-5 text-primary" />,
   Sparkles: <Sparkles className="w-5 h-5 text-primary" />,
+  Bell: <Bell className="w-5 h-5 text-primary" />,
+  Receipt: <Receipt className="w-5 h-5 text-primary" />,
+  Package: <Package className="w-5 h-5 text-primary" />,
+  CreditCard: <CreditCard className="w-5 h-5 text-primary" />,
+  ShieldCheck: <ShieldCheck className="w-5 h-5 text-primary" />,
 };
 
 export const DesignProjectTemplate: React.FC<{ project: ProjectItem }> = ({ project }) => {
@@ -53,7 +66,9 @@ export const DesignProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
     { id: 'research', label: '04. Insights & Heuristics' },
     {
       id: 'prototype',
-      label: project.proofScreens
+      label: project.mobileShowcase?.length
+        ? '05. Interactive Screens'
+        : project.proofScreens
         ? '05. Production Interface'
         : project.uxDecisions
         ? '05. Design Architecture'
@@ -122,6 +137,20 @@ export const DesignProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                   <span>Explore Figma Design</span>
                   <ExternalLink size={12} className="opacity-60" />
                 </a>
+              ) : project.repoRequest ? (
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={`mailto:${siteConfig.links.email}?subject=${encodeURIComponent(project.repoRequest.subject)}`}
+                    className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-slate-900 text-white hover:bg-slate-800 transition-colors text-xs font-mono font-semibold"
+                  >
+                    <Mail size={14} />
+                    <span>{project.repoRequest.label}</span>
+                  </a>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-mono">
+                    <Lock size={12} className="shrink-0" />
+                    <span>{project.repoRequest.note || 'Private repository'}</span>
+                  </span>
+                </div>
               ) : (
                 <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-mono">
                   <AlertCircle size={14} className="shrink-0" />
@@ -204,6 +233,30 @@ export const DesignProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                     </div>
                   )}
                 </div>
+
+                {/* Design Ownership & User Feedback (optional, e.g. ServiceTrack) */}
+                {project.designOwnershipNote && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 w-full min-w-0">
+                    <div className="p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-50 border border-border space-y-2 min-w-0">
+                      <div className="flex items-center gap-2 text-primary font-mono text-xs uppercase tracking-wider font-bold">
+                        <Palette size={14} className="shrink-0" />
+                        <span>{project.designOwnershipNote.ownershipTitle}</span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed">
+                        {project.designOwnershipNote.ownershipText}
+                      </p>
+                    </div>
+                    <div className="p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-blue-50/60 border border-blue-200/80 space-y-2 min-w-0">
+                      <div className="flex items-center gap-2 text-blue-700 font-mono text-xs uppercase tracking-wider font-bold">
+                        <CheckCircle2 size={14} className="shrink-0" />
+                        <span>{project.designOwnershipNote.feedbackTitle}</span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        {project.designOwnershipNote.feedbackText}
+                      </p>
+                    </div>
+                  </div>
+                )}
 
                 {/* Tools Stack */}
                 <div className="pt-2 sm:pt-4">
@@ -374,7 +427,12 @@ export const DesignProjectTemplate: React.FC<{ project: ProjectItem }> = ({ proj
                   </h2>
                 </div>
 
-                {project.proofScreens && project.proofScreens.length > 0 ? (
+                {project.mobileShowcase && project.mobileShowcase.length > 0 ? (
+                  <MobileScreenGallery
+                    screens={project.mobileShowcase}
+                    appName={project.shortTitle || project.title}
+                  />
+                ) : project.proofScreens && project.proofScreens.length > 0 ? (
                   <div className="rounded-xl sm:rounded-2xl border border-border bg-white p-4 sm:p-6 md:p-8 space-y-4 sm:space-y-6 w-full min-w-0">
                     {/* Interactive Tab Switcher */}
                     <div className="flex flex-wrap gap-1.5 sm:gap-2 p-1.5 rounded-xl bg-slate-100 border border-slate-200 w-full min-w-0">
