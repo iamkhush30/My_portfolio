@@ -16,6 +16,7 @@ import { Breadcrumbs } from '@/features/case-study/breadcrumbs';
 import { StickySectionNav, SectionLink } from '@/features/case-study/sticky-section-nav';
 import { ProjectNav, type AdjacentProjects } from '@/features/case-study/project-nav';
 import { MobileScreenGallery } from '@/features/case-study/mobile-screen-gallery';
+import { WatchScreenGallery } from '@/features/case-study/watch-screen-gallery';
 import type { ProjectItem } from '@/data/projects';
 import { siteConfig } from '@/shared/lib/site-config';
 import { cn } from '@/shared/lib/utils';
@@ -42,6 +43,12 @@ import {
   Package,
   CreditCard,
   ShieldCheck,
+  Watch,
+  HeartPulse,
+  AlarmClock,
+  Phone,
+  Mic,
+  Calculator,
 } from 'lucide-react';
 
 const DESIGN_ICONS: Record<string, React.ReactNode> = {
@@ -60,6 +67,12 @@ const DESIGN_ICONS: Record<string, React.ReactNode> = {
   Package: <Package className="w-5 h-5 text-primary" />,
   CreditCard: <CreditCard className="w-5 h-5 text-primary" />,
   ShieldCheck: <ShieldCheck className="w-5 h-5 text-primary" />,
+  Watch: <Watch className="w-5 h-5 text-primary" />,
+  HeartPulse: <HeartPulse className="w-5 h-5 text-primary" />,
+  AlarmClock: <AlarmClock className="w-5 h-5 text-primary" />,
+  Phone: <Phone className="w-5 h-5 text-primary" />,
+  Mic: <Mic className="w-5 h-5 text-primary" />,
+  Calculator: <Calculator className="w-5 h-5 text-primary" />,
 };
 
 export const DesignProjectTemplate: React.FC<{
@@ -76,9 +89,10 @@ export const DesignProjectTemplate: React.FC<{
     { id: 'research', label: '04. Insights & Heuristics' },
     {
       id: 'prototype',
-      label: project.mobileShowcase?.length
-        ? '05. Interactive Screens'
-        : project.proofScreens
+      label:
+        project.mobileShowcase?.length || project.watchShowcase?.length
+          ? '05. Interactive Screens'
+          : project.proofScreens
         ? '05. Production Interface'
         : project.uxDecisions
         ? '05. Design Architecture'
@@ -260,9 +274,16 @@ export const DesignProjectTemplate: React.FC<{
                   )}
                 </div>
 
-                {/* Design Ownership & User Feedback (optional, e.g. ServiceTrack) */}
+                {/* Design Ownership & optional User Feedback (e.g. ServiceTrack) */}
                 {project.designOwnershipNote && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 w-full min-w-0">
+                  <div
+                    className={cn(
+                      'grid grid-cols-1 gap-3 sm:gap-4 w-full min-w-0',
+                      project.designOwnershipNote.feedbackTitle &&
+                        project.designOwnershipNote.feedbackText &&
+                        'md:grid-cols-2'
+                    )}
+                  >
                     <StaggerRise index={0} className="min-w-0 h-full">
                       <div className="p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-50 border border-border space-y-2 min-w-0 h-full">
                         <div className="flex items-center gap-2 text-primary font-mono text-xs uppercase tracking-wider font-bold">
@@ -274,17 +295,20 @@ export const DesignProjectTemplate: React.FC<{
                         </p>
                       </div>
                     </StaggerRise>
-                    <StaggerRise index={1} className="min-w-0 h-full">
-                      <div className="p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-blue-50/60 border border-blue-200/80 space-y-2 min-w-0 h-full">
-                        <div className="flex items-center gap-2 text-blue-700 font-mono text-xs uppercase tracking-wider font-bold">
-                          <CheckCircle2 size={14} className="shrink-0" />
-                          <span>{project.designOwnershipNote.feedbackTitle}</span>
-                        </div>
-                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                          {project.designOwnershipNote.feedbackText}
-                        </p>
-                      </div>
-                    </StaggerRise>
+                    {project.designOwnershipNote.feedbackTitle &&
+                      project.designOwnershipNote.feedbackText && (
+                        <StaggerRise index={1} className="min-w-0 h-full">
+                          <div className="p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-blue-50/60 border border-blue-200/80 space-y-2 min-w-0 h-full">
+                            <div className="flex items-center gap-2 text-blue-700 font-mono text-xs uppercase tracking-wider font-bold">
+                              <CheckCircle2 size={14} className="shrink-0" />
+                              <span>{project.designOwnershipNote.feedbackTitle}</span>
+                            </div>
+                            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                              {project.designOwnershipNote.feedbackText}
+                            </p>
+                          </div>
+                        </StaggerRise>
+                      )}
                   </div>
                 )}
 
@@ -471,6 +495,13 @@ export const DesignProjectTemplate: React.FC<{
                   <StaggerRise index={1}>
                     <MobileScreenGallery
                       screens={project.mobileShowcase}
+                      appName={project.shortTitle || project.title}
+                    />
+                  </StaggerRise>
+                ) : project.watchShowcase && project.watchShowcase.length > 0 ? (
+                  <StaggerRise index={1}>
+                    <WatchScreenGallery
+                      screens={project.watchShowcase}
                       appName={project.shortTitle || project.title}
                     />
                   </StaggerRise>

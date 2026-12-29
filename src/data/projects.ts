@@ -1,4 +1,5 @@
 import type { MobileShowcaseScreen } from '@/features/case-study/mobile-screen-gallery';
+import type { WatchShowcaseScreen } from '@/features/case-study/watch-screen-gallery';
 
 export type ProjectCategory = 'DevOps' | 'UI/UX Design';
 export type ProjectTemplate = 'devops' | 'design';
@@ -108,8 +109,8 @@ export interface ProjectItem {
   designOwnershipNote?: {
     ownershipTitle: string;
     ownershipText: string;
-    feedbackTitle: string;
-    feedbackText: string;
+    feedbackTitle?: string;
+    feedbackText?: string;
   };
   metrics: MetricItem[];
   // DevOps specific
@@ -137,6 +138,7 @@ export interface ProjectItem {
   proofScreens?: ProofScreenTab[];
   uxDecisions?: UXDecision[];
   mobileShowcase?: MobileShowcaseScreen[];
+  watchShowcase?: WatchShowcaseScreen[];
   // Placeholder markers
   isDraftSlot?: boolean;
   todoPlaceholders?: string[];
@@ -1171,6 +1173,413 @@ export const PROJECTS: ProjectItem[] = [
   },
 
   {
+    id: '07',
+    slug: 'smartwatch-ui-design',
+    title: 'Smartwatch OS · Wearable UI Design',
+    shortTitle: 'Smartwatch UI',
+    subtitle: '19-Screen Dark-Mode Smartwatch Interface Designed in Figma',
+    tagline: 'Wearable UI/UX Case Study',
+    category: 'UI/UX Design',
+    template: 'design',
+    role: 'UI/UX Designer',
+    tools: ['Figma', 'Wearable UI/UX', 'Design Systems', 'OLED Dark UI', 'Iconography'],
+    summary:
+      'A 19-screen smartwatch interface system designed in Figma covering everyday wrist interactions — from watch face, weather, calendar, and health tracking to alarms, tasks, calls, messaging, voice assistance, and connectivity states. I designed every screen end to end for small OLED displays.',
+    archivedParagraph:
+      'Focused on glanceability and comfort on a tiny display: true-black OLED backgrounds that blend with the bezel, oversized numeric readouts, circular touch targets built for moving thumbs, and color-coded accents so each app reads instantly without hunting for labels.',
+    seoTitle: 'Smartwatch OS UI Design | Khush Makwana UI/UX Case Study',
+    seoDescription:
+      'UI/UX case study for a 19-screen dark-mode smartwatch interface designed in Figma — featuring watch face, fitness tracking, alarms, tasks, calling, voice assistant, and connectivity states.',
+    image: '/assets/smartwatch-ui-cover.png',
+    hasLivePreview: false,
+    repoRequest: {
+      label: 'Request Figma Access',
+      subject: 'Figma Access Request — Smartwatch UI Design',
+      note: 'Figma source file available on request.',
+    },
+    designOwnershipNote: {
+      ownershipTitle: 'End-to-End Design Ownership',
+      ownershipText:
+        'All 19 smartwatch screens, layout structures, status indicators, empty/disconnected states, and reusable UI components were designed by me in Figma — built from scratch with both visual clarity and practical wrist ergonomics in mind.',
+    },
+    metrics: [
+      {
+        label: 'Designed Screens',
+        value: '19 Screens',
+        note: 'Watch face, fitness, productivity, calls, voice & connectivity states',
+      },
+      {
+        label: 'Functional Modules',
+        value: '6 Modules',
+        note: 'Color-coded accents for instant app recognition on OLED displays',
+      },
+      {
+        label: 'Target Platform',
+        value: 'Wearable UI',
+        note: 'Built for quick glanceability and circular thumb-friendly targets',
+      },
+    ],
+    challenge:
+      'A smartwatch gives you only a small square of screen and a couple of seconds of attention. Shrinking phone layouts onto the wrist creates tiny tap targets, cluttered text, and hard-to-read charts. The challenge was covering everyday apps — health, scheduling, communication, utilities, and navigation — while keeping each screen calm, legible, and usable in one quick glance.',
+    solution:
+      'Designed a dark-mode-first wearable UI system anchored on true OLED black (#000000) with elevated dark cards (#242424) for lists and keypads. Paired bold centered numerals with circular hit targets and dedicated module accent colors (red for heart rate and tasks, orange for alarms, blue for settings and music, green for calls and messages) so users recognize context immediately.',
+    screens: [
+      {
+        title: 'Watch Face, Weather & Calendar',
+        desc: 'Layered mountain-and-sun clock face over OLED black, minimal weather readout with sun icon and city label, and a monthly calendar grid with a circular active-day highlight.',
+        iconName: 'Watch',
+      },
+      {
+        title: 'Fitness & Health Telemetry',
+        desc: 'Walking activity progress ring (42%), steps trend area chart with swipe pagination, and a high-contrast heart rate BPM visualizer with alternating pulse bars.',
+        iconName: 'HeartPulse',
+      },
+      {
+        title: 'Alarms, Tasks & System Controls',
+        desc: 'Toggle-based alarm list with clear active/muted hierarchy, quick checkbox task manager with badge counters, honeycomb app launcher, and dot-coded Settings rows.',
+        iconName: 'AlarmClock',
+      },
+      {
+        title: 'Calculator & Music Player',
+        desc: '4×4 circular keypad calculator with a live expression readout, paired with a distraction-free music player featuring core playback and quick utility icons.',
+        iconName: 'Calculator',
+      },
+      {
+        title: 'Calls, Dialer & Empty States',
+        desc: 'Incoming and outgoing call screens with color-coded Answer/Decline actions, a circular numeric dialer, plus clean empty states for Messages and Contacts.',
+        iconName: 'Phone',
+      },
+      {
+        title: 'Voice Assistant & Connectivity',
+        desc: 'Waveform-led voice assistant prompt paired with a clear Bluetooth disconnected state diagram linking phone and watch.',
+        iconName: 'Mic',
+      },
+    ],
+    designSystemTokens: {
+      typography: [
+        'Geometric Sans Bold (Large Time, Temp & BPM Readouts)',
+        'Geometric Sans SemiBold (Module Headers & Call Labels)',
+        'Geometric Sans Medium (List Rows, Controls & Keypad)',
+        'Geometric Sans Regular (Empty States & Secondary Labels)',
+      ],
+      colors: [
+        { name: 'OLED Screen Black', hex: '#000000' },
+        { name: 'Card & Keypad Surface', hex: '#242424' },
+        { name: 'Health & Task Red', hex: '#FF0000' },
+        { name: 'Weather Yellow', hex: '#FFC300' },
+        { name: 'Alarm & Mode Orange', hex: '#FF9500' },
+        { name: 'Settings Blue', hex: '#2094FA' },
+        { name: 'Music Accent Indigo', hex: '#333FFF' },
+        { name: 'Do Not Disturb Violet', hex: '#787AFF' },
+        { name: 'Cellular & Comms Green', hex: '#04DE71' },
+        { name: 'Messages Muted Green', hex: '#338530' },
+      ],
+      tokensCount: 10,
+    },
+    keyFindings: [
+      'One primary job per screen keeps wrist interactions fast: Combining multiple metrics or actions on a watch face slows scanning. Separating weather, steps, walking goal, and heart rate into single-focus swipeable cards made every value readable at arm’s length.',
+      'Module-level color coding reduces reading effort: Giving alarms (orange), tasks and heart rate (red), settings (blue), and communication (green) distinct accents helped users recognize which app they were in without scanning headers.',
+      'Circular touch targets suit small-screen ergonomics: Across the calculator, dialer, call controls, and task toolbar, evenly spaced circular buttons minimized mis-taps compared with dense rectangular grids.',
+      'Visual contrast guides priority automatically: Dimming inactive alarms and separating bright active controls from #242424 list surfaces let users tell what is enabled at a glance.',
+    ],
+    proofSectionTitle: 'Interactive Screen Showcase',
+    proofSectionSubtitle: '05 · Interactive Smartwatch UI Showcase',
+    proofSectionBadge: 'Designed by Khush Makwana · 19 Live Screens in Figma',
+    watchShowcase: [
+      {
+        id: 'watch-face',
+        title: 'Watch Face',
+        module: 'Screen 01 · Home',
+        group: 'Glanceable',
+        image: '/assets/smart-watch/face.svg',
+        accentColor: '#C96A3B',
+        icon: 'watch',
+        purpose:
+          'Primary home clock designed for instant time and date readability over a calm, layered landscape illustration.',
+        highlights: [
+          'Bold centered time readout above compact day and date text',
+          'Warm terracotta, muted green, and cream mountain-and-sun artwork adds character while keeping the layout serene',
+          'Slightly dimmed wallpaper over true OLED black preserves clear text contrast inside the rounded bezel',
+        ],
+      },
+      {
+        id: 'weather',
+        title: 'Weather Overview',
+        module: 'Screen 02 · Glanceable',
+        group: 'Glanceable',
+        image: '/assets/smart-watch/default%20screen.svg',
+        accentColor: '#FFC300',
+        icon: 'sun',
+        purpose:
+          'Delivers the current condition, temperature, and city name in one glance without cluttering the screen with forecast tables.',
+        highlights: [
+          'High-contrast yellow sun outline anchors the screen visually',
+          'Oversized temperature numeral leads above a subtle city label on OLED black',
+        ],
+      },
+      {
+        id: 'calendar',
+        title: 'Monthly Calendar',
+        module: 'Screen 03 · Schedule',
+        group: 'Glanceable',
+        image: '/assets/smart-watch/calender.svg',
+        accentColor: '#4F46E5',
+        icon: 'calendar',
+        purpose:
+          'Provides a compact monthly grid so users can check dates and jump between months directly from the wrist.',
+        highlights: [
+          'Chevron arrows frame the month header with single-letter weekday labels for tight spacing',
+          'Active date highlighted inside a solid circular blue badge',
+        ],
+      },
+      {
+        id: 'walking-activity',
+        title: 'Walking Activity Ring',
+        module: 'Screen 04 · Fitness',
+        group: 'Health',
+        image: '/assets/smart-watch/walking%20activity.svg',
+        accentColor: '#3B82F6',
+        icon: 'activity',
+        purpose:
+          'Visualizes daily walking progress with a single circular ring and percentage so goal completion registers immediately.',
+        highlights: [
+          'Blue-and-red progress arc stands clearly against the light track',
+          'Large centered percentage eliminates the need to read sub-labels',
+          'Consistent month switcher keeps fitness history navigable',
+        ],
+      },
+      {
+        id: 'steps-trend',
+        title: 'Steps Counter & Chart',
+        module: 'Screen 05 · Fitness',
+        group: 'Health',
+        image: '/assets/smart-watch/today%27s%20step.svg',
+        accentColor: '#EF4444',
+        icon: 'footprints',
+        purpose:
+          'Pairs the total step count with a simple trend chart to show daily movement rhythm at a glance.',
+        highlights: [
+          'Bold numeric total leads above a sharp trend line and red-to-black gradient fill',
+          '3-dot pagination indicator signals adjacent swipeable health cards',
+        ],
+      },
+      {
+        id: 'heart-rate',
+        title: 'Heart Rate Monitor',
+        module: 'Screen 06 · Health',
+        group: 'Health',
+        image: '/assets/smart-watch/BPM.svg',
+        accentColor: '#FF0000',
+        icon: 'heart',
+        purpose:
+          'Displays current BPM alongside alternating vertical pulse bars so intensity reads immediately during movement.',
+        highlights: [
+          'Alternating white and vibrant red capsule bars convey rhythm cleanly',
+          'Oversized BPM readout stays legible even while exercising',
+          '3-dot pagination links seamlessly with companion fitness views',
+        ],
+      },
+      {
+        id: 'alarms',
+        title: 'Alarms List',
+        module: 'Screen 07 · Productivity',
+        group: 'System',
+        image: '/assets/smart-watch/alarm.svg',
+        accentColor: '#FF9500',
+        icon: 'alarm',
+        purpose:
+          'Scrollable dark card list that separates active alarms from disabled ones using clear contrast and toggle states.',
+        highlights: [
+          'Orange module header pairs with rounded #242424 cards for generous spacing',
+          'Muted typography and dimmed switch clearly differentiate OFF states',
+        ],
+      },
+      {
+        id: 'my-tasks',
+        title: 'My Tasks',
+        module: 'Screen 08 · Productivity',
+        group: 'System',
+        image: '/assets/smart-watch/task.svg',
+        accentColor: '#FF0000',
+        icon: 'tasks',
+        purpose:
+          'Lightweight checklist for viewing upcoming reminders and adding new tasks without typing-heavy chrome.',
+        highlights: [
+          'Top action row groups count badge, reminder bell, and filled add button',
+          'Red-outlined pill rows keep focus strictly on pending items',
+          'Simple square checkboxes provide clear tap targets on the wrist',
+        ],
+      },
+      {
+        id: 'app-launcher',
+        title: 'App Launcher Grid',
+        module: 'Screen 09 · Navigation',
+        group: 'System',
+        image: '/assets/smart-watch/menu.svg',
+        accentColor: '#60A5FA',
+        icon: 'grid',
+        purpose:
+          'Compact circular cluster of app icons designed for fast visual scanning and quick launching on a rounded watch face.',
+        highlights: [
+          'Honeycomb grouping concentrates primary apps toward the screen center',
+          'True black background keeps rounded app icons crisp and distinct',
+        ],
+      },
+      {
+        id: 'settings',
+        title: 'Settings Menu',
+        module: 'Screen 10 · System',
+        group: 'System',
+        image: '/assets/smart-watch/settings.svg',
+        accentColor: '#2094FA',
+        icon: 'settings',
+        purpose:
+          'Organizes core device controls into single-column cards with colored indicator dots for fast recognition.',
+        highlights: [
+          'Color-coded dots map to General, Do Not Disturb, Airplane Mode, and Cellular',
+          'Tall full-width rows make tapping reliable while moving',
+        ],
+      },
+      {
+        id: 'calculator',
+        title: 'Calculator',
+        module: 'Screen 11 · Utility',
+        group: 'Utilities',
+        image: '/assets/smart-watch/calculator.svg',
+        accentColor: '#94A3B8',
+        icon: 'calculator',
+        purpose:
+          'Handles quick everyday calculations with a compact 4×4 circular keypad and a high-contrast expression readout.',
+        highlights: [
+          'Right-aligned live equation stays visible above the keypad',
+          'Evenly spaced circular dark-grey buttons avoid accidental edge taps',
+        ],
+      },
+      {
+        id: 'music-player',
+        title: 'Music Player',
+        module: 'Screen 12 · Media',
+        group: 'Utilities',
+        image: '/assets/smart-watch/music.svg',
+        accentColor: '#333FFF',
+        icon: 'music',
+        purpose:
+          'Strips playback down to track identity, primary transport buttons, and four quick utility icons.',
+        highlights: [
+          'Centered previous, pause, and next icons prioritize one-tap control',
+          'Bottom row tucks queue, volume, repeat, and favorite actions neatly',
+        ],
+      },
+      {
+        id: 'messages-empty',
+        title: 'Messages (Empty State)',
+        module: 'Screen 13 · Comms',
+        group: 'Comms',
+        image: '/assets/smart-watch/message.svg',
+        accentColor: '#338530',
+        icon: 'messages',
+        purpose:
+          'Gives clear, calm confirmation when there are no unread threads instead of leaving a blank black screen.',
+        highlights: [
+          'Muted green header and outlined double-bubble icon signal messaging at a glance',
+          'Short, plain empty label prevents confusion',
+        ],
+      },
+      {
+        id: 'incoming-call',
+        title: 'Incoming Call',
+        module: 'Screen 14 · Calling',
+        group: 'Comms',
+        image: '/assets/smart-watch/call.svg',
+        accentColor: '#3BFD10',
+        icon: 'phone-in',
+        purpose:
+          'Prioritizes caller identity and instant Answer or Decline decisions when the wrist buzzes.',
+        highlights: [
+          'White avatar silhouette and blue caller name read immediately',
+          'Clear green status text indicates incoming call state',
+          'Oversized circular green and red action buttons minimize wrong taps',
+        ],
+      },
+      {
+        id: 'contacts-empty',
+        title: 'Contacts (Empty State)',
+        module: 'Screen 15 · Comms',
+        group: 'Comms',
+        image: '/assets/smart-watch/contact.svg',
+        accentColor: '#338530',
+        icon: 'contacts',
+        purpose:
+          'Communicates when no synced contacts are available using a consistent empty-state layout matching Messages.',
+        highlights: [
+          'Consistent green header reinforces visual unity across communication apps',
+          'Centered address-book glyph keeps the empty state instantly recognizable',
+        ],
+      },
+      {
+        id: 'outgoing-call',
+        title: 'Outgoing Call',
+        module: 'Screen 16 · Calling',
+        group: 'Comms',
+        image: '/assets/smart-watch/calling.svg',
+        accentColor: '#EF4444',
+        icon: 'phone-out',
+        purpose:
+          'Keeps active-call controls accessible on one horizontal row — speaker, end call, and mute — while showing connection status.',
+        highlights: [
+          'Centered red end-call button clearly separates the destructive action',
+          'Muted grey speaker and mic circles preserve visual hierarchy',
+        ],
+      },
+      {
+        id: 'dialer',
+        title: 'Keypad Dialer',
+        module: 'Screen 17 · Calling',
+        group: 'Comms',
+        image: '/assets/smart-watch/phone.svg',
+        accentColor: '#3BFD10',
+        icon: 'dialer',
+        purpose:
+          'Allows direct numeric dialing on a tight watch viewport using a familiar 3×4 circular pad.',
+        highlights: [
+          'Entered digits stay anchored cleanly at the top right',
+          'Bright green call button contrasts directly against the keypad and backspace control',
+        ],
+      },
+      {
+        id: 'voice-assistant',
+        title: 'Voice Assistant',
+        module: 'Screen 18 · Voice',
+        group: 'Voice & Status',
+        image: '/assets/smart-watch/assistant.svg',
+        accentColor: '#3B82F6',
+        icon: 'mic',
+        purpose:
+          'Provides a minimal listening screen pairing a friendly prompt with a focused blue audio waveform.',
+        highlights: [
+          'Left-aligned prompt keeps the top half open and conversational',
+          'Blue vertical waveform communicates active listening without extra chrome',
+        ],
+      },
+      {
+        id: 'bluetooth-disconnected',
+        title: 'Bluetooth Disconnected',
+        module: 'Screen 19 · Connectivity',
+        group: 'Voice & Status',
+        image: '/assets/smart-watch/disconnect.svg',
+        accentColor: '#EF4444',
+        icon: 'bluetooth-off',
+        purpose:
+          'Explains pairing loss visually so the user understands why notifications or phone-dependent features are paused.',
+        highlights: [
+          'Line-art diagram pairs phone and watch icons via dashed line with a red X',
+          'Direct heading states the connection loss in three words',
+        ],
+      },
+    ],
+    todoPlaceholders: [],
+  },
+  {
     id: '04',
     slug: 'online-electronics-store',
     title: 'Online Electronics Store',
@@ -1308,6 +1717,7 @@ export const PROJECTS: ProjectItem[] = [
       'TODO: Add direct Figma link for the mobile prototype',
     ],
   },
+
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
