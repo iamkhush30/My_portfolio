@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useMemo, useState, useCallback, useEffect } from 'react';
-import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ChevronLeft,
@@ -31,6 +30,7 @@ import {
   ImageIcon,
 } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
+import { ManagedImage, usePreloadImages } from '@/shared/ui/managed-image';
 
 export type WatchIconKey =
   | 'watch'
@@ -143,6 +143,12 @@ export const WatchScreenGallery: React.FC<WatchScreenGalleryProps> = ({
     visibleScreens.findIndex((s) => s.id === selectedId)
   );
   const currentScreen = visibleScreens[activeIndex] || visibleScreens[0];
+
+  const screenImageUrls = useMemo(
+    () => visibleScreens.map((s) => s.image),
+    [visibleScreens]
+  );
+  usePreloadImages(screenImageUrls, activeIndex);
 
   useEffect(() => {
     if (!visibleScreens.some((s) => s.id === selectedId) && visibleScreens[0]) {
@@ -313,14 +319,22 @@ export const WatchScreenGallery: React.FC<WatchScreenGalleryProps> = ({
                       className="w-44 h-44 rounded-full blur-3xl opacity-20 absolute pointer-events-none"
                       style={{ backgroundColor: currentScreen.accentColor }}
                     />
-                    <Image
+                    <ManagedImage
                       src={currentScreen.image}
                       alt={`${currentScreen.title} — ${appName} smartwatch UI screen by Khush Makwana`}
                       width={251}
                       height={432}
                       unoptimized
                       priority
-                      className="relative z-10 w-[205px] sm:w-[228px] h-auto object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)]"
+                      theme="dark"
+                      accentColor={currentScreen.accentColor}
+                      loadingLabel="Loading screen…"
+                      fallbackTitle={currentScreen.title}
+                      fallbackSubtitle={currentScreen.module}
+                      fallbackDescription={currentScreen.purpose}
+                      fallbackBadge="Preview unavailable"
+                      wrapperClassName="relative z-10 flex items-center justify-center rounded-2xl min-h-[355px] sm:min-h-[395px] w-[205px] sm:w-[228px]"
+                      className="w-[205px] sm:w-[228px] h-auto object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)]"
                     />
                   </motion.div>
                 ) : (

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useMemo, useState, useCallback, useEffect } from 'react';
-import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ChevronLeft,
@@ -18,8 +17,16 @@ import {
   CreditCard,
   ShieldCheck,
   ImageIcon,
+  MapPin,
+  Calendar,
+  Settings,
+  LogIn,
+  Ruler,
+  Target,
+  History,
 } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
+import { ManagedImage, usePreloadImages } from '@/shared/ui/managed-image';
 
 export interface MobileShowcaseScreen {
   id: string;
@@ -38,12 +45,29 @@ export interface MobileShowcaseScreen {
   | 'inventory'
   | 'analytics'
   | 'plans'
-  | 'backup';
+  | 'backup'
+  | 'map'
+  | 'calendar'
+  | 'settings'
+  | 'auth'
+  | 'ruler'
+  | 'target'
+  | 'history';
+}
+
+export interface MobileScreenGalleryConfig {
+  screenAspectRatio?: string;
+  screenFit?: 'cover' | 'contain';
+  screenCanvasBg?: string;
+  accentColor?: string;
+  showDeviceNotch?: boolean;
+  showHomeIndicator?: boolean;
 }
 
 interface MobileScreenGalleryProps {
   screens: MobileShowcaseScreen[];
   appName: string;
+  config?: MobileScreenGalleryConfig;
 }
 
 const VARIANT_ICON: Record<MobileShowcaseScreen['wireframeVariant'], React.ReactNode> = {
@@ -55,12 +79,26 @@ const VARIANT_ICON: Record<MobileShowcaseScreen['wireframeVariant'], React.React
   analytics: <BarChart3 className="w-4 h-4" />,
   plans: <CreditCard className="w-4 h-4" />,
   backup: <ShieldCheck className="w-4 h-4" />,
+  map: <MapPin className="w-4 h-4" />,
+  calendar: <Calendar className="w-4 h-4" />,
+  settings: <Settings className="w-4 h-4" />,
+  auth: <LogIn className="w-4 h-4" />,
+  ruler: <Ruler className="w-4 h-4" />,
+  target: <Target className="w-4 h-4" />,
+  history: <History className="w-4 h-4" />,
 };
 
 export const MobileScreenGallery: React.FC<MobileScreenGalleryProps> = ({
   screens,
   appName,
+  config,
 }) => {
+  const screenAspectRatio = config?.screenAspectRatio ?? '9 / 20';
+  const screenFit = config?.screenFit ?? 'cover';
+  const screenCanvasBg = config?.screenCanvasBg ?? '#F5F6F8';
+  const accentColor = config?.accentColor ?? '#0052CC';
+  const showDeviceNotch = config?.showDeviceNotch ?? true;
+  const showHomeIndicator = config?.showHomeIndicator ?? false;
   const groups = useMemo(() => {
     const unique = Array.from(new Set(screens.map((s) => s.group)));
     return ['All', ...unique];
@@ -82,6 +120,12 @@ export const MobileScreenGallery: React.FC<MobileScreenGalleryProps> = ({
     visibleScreens.findIndex((s) => s.id === selectedId)
   );
   const currentScreen = visibleScreens[activeIndex] || visibleScreens[0];
+
+  const screenImageUrls = useMemo(
+    () => visibleScreens.map((s) => s.image),
+    [visibleScreens]
+  );
+  usePreloadImages(screenImageUrls, activeIndex);
 
   useEffect(() => {
     if (!visibleScreens.some((s) => s.id === selectedId) && visibleScreens[0]) {
@@ -245,15 +289,23 @@ export const MobileScreenGallery: React.FC<MobileScreenGalleryProps> = ({
               />
 
               <div className="relative rounded-[2.05rem] bg-[#0B0F17] p-[6px] ring-1 ring-slate-500/60 shadow-[0_24px_50px_-14px_rgba(15,23,42,0.40),0_4px_12px_-2px_rgba(15,23,42,0.18)]">
-                {/* Realistic punch-hole selfie camera */}
-                <div
-                  aria-hidden="true"
-                  className="absolute top-[11px] left-1/2 -translate-x-1/2 z-20 h-[10px] w-[10px] rounded-full bg-[#05070B] ring-1 ring-slate-700/80 flex items-center justify-center"
-                >
-                  <span className="h-[3.5px] w-[3.5px] rounded-full bg-slate-600/70" />
-                </div>
+                {/* Realistic punch-hole selfie camera (hidden when screens include native status bars) */}
+                {showDeviceNotch && (
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-[11px] left-1/2 -translate-x-1/2 z-20 h-[10px] w-[10px] rounded-full bg-[#05070B] ring-1 ring-slate-700/80 flex items-center justify-center"
+                  >
+                    <span className="h-[3.5px] w-[3.5px] rounded-full bg-slate-600/70" />
+                  </div>
+                )}
 
-                <div className="relative aspect-[9/20] w-full rounded-[1.68rem] overflow-hidden bg-[#F5F6F8]">
+                <div
+                  className="relative w-full rounded-[1.68rem] overflow-hidden"
+                  style={{
+                    aspectRatio: screenAspectRatio,
+                    backgroundColor: screenCanvasBg,
+                  }}
+                >
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={currentScreen.id}
@@ -264,18 +316,37 @@ export const MobileScreenGallery: React.FC<MobileScreenGalleryProps> = ({
                       className="absolute inset-0"
                     >
                       {currentScreen.image ? (
-                        <Image
+                        <ManagedImage
                           src={currentScreen.image}
                           alt={`${currentScreen.title} — ${appName} mobile UI design by Khush Makwana`}
                           fill
-                          className="object-cover object-top"
                           sizes="(max-width: 640px) 274px, 288px"
+                          theme="light"
+                          accentColor={accentColor}
+                          loadingLabel="Loading screen…"
+                          fallbackTitle={currentScreen.title}
+                          fallbackSubtitle={currentScreen.module}
+                          fallbackDescription={currentScreen.purpose}
+                          fallbackBadge="Preview unavailable"
+                          className={cn(
+                            screenFit === 'contain'
+                              ? 'object-contain object-center'
+                              : 'object-cover object-top'
+                          )}
                         />
                       ) : (
                         <WireframePhonePreview screen={currentScreen} />
                       )}
                     </motion.div>
                   </AnimatePresence>
+
+                  {/* Optional bottom home-indicator bar (matches OS gesture pill) */}
+                  {showHomeIndicator && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-[6px] left-1/2 -translate-x-1/2 z-20 h-[3.5px] w-[35%] rounded-full bg-slate-900/75"
+                    />
+                  )}
                 </div>
               </div>
             </div>
@@ -399,6 +470,13 @@ function WireframePhonePreview({ screen }: { screen: MobileShowcaseScreen }) {
     analytics: 'Analytics',
     plans: 'Plans & Pricing',
     backup: 'Backup & Restore',
+    map: 'Live Map',
+    calendar: 'Schedule',
+    settings: 'Settings',
+    auth: 'Sign In',
+    ruler: 'Onboarding',
+    target: 'Goal',
+    history: 'History',
   };
 
   return (

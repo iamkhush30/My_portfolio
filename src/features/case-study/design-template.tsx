@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
-import Image from 'next/image';
+import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Header } from '@/features/header';
 import { Footer } from '@/features/footer';
@@ -17,6 +16,7 @@ import { StickySectionNav, SectionLink } from '@/features/case-study/sticky-sect
 import { ProjectNav, type AdjacentProjects } from '@/features/case-study/project-nav';
 import { MobileScreenGallery } from '@/features/case-study/mobile-screen-gallery';
 import { WatchScreenGallery } from '@/features/case-study/watch-screen-gallery';
+import { ManagedImage, usePreloadImages } from '@/shared/ui/managed-image';
 import type { ProjectItem } from '@/data/projects';
 import { siteConfig } from '@/shared/lib/site-config';
 import { cn } from '@/shared/lib/utils';
@@ -49,6 +49,16 @@ import {
   Phone,
   Mic,
   Calculator,
+  MapPin,
+  Calendar,
+  Settings,
+  LogIn,
+  Ruler,
+  Target,
+  History,
+  MessageSquareWarning,
+  ArrowUpRight,
+  Github,
 } from 'lucide-react';
 
 const DESIGN_ICONS: Record<string, React.ReactNode> = {
@@ -73,6 +83,13 @@ const DESIGN_ICONS: Record<string, React.ReactNode> = {
   Phone: <Phone className="w-5 h-5 text-primary" />,
   Mic: <Mic className="w-5 h-5 text-primary" />,
   Calculator: <Calculator className="w-5 h-5 text-primary" />,
+  MapPin: <MapPin className="w-5 h-5 text-primary" />,
+  Calendar: <Calendar className="w-5 h-5 text-primary" />,
+  Settings: <Settings className="w-5 h-5 text-primary" />,
+  LogIn: <LogIn className="w-5 h-5 text-primary" />,
+  Ruler: <Ruler className="w-5 h-5 text-primary" />,
+  Target: <Target className="w-5 h-5 text-primary" />,
+  History: <History className="w-5 h-5 text-primary" />,
 };
 
 export const DesignProjectTemplate: React.FC<{
@@ -81,6 +98,12 @@ export const DesignProjectTemplate: React.FC<{
 }> = ({ project, adjacentProjects }) => {
   const [activeScreenIndex, setActiveScreenIndex] = useState<number>(0);
   const baseUrl = siteConfig.url.replace(/\/$/, '');
+
+  const proofImageUrls = useMemo(
+    () => (project.proofScreens || []).map((s) => s.image),
+    [project.proofScreens]
+  );
+  usePreloadImages(proofImageUrls, activeScreenIndex);
 
   const sections: SectionLink[] = [
     { id: 'overview', label: '01. Overview' },
@@ -169,6 +192,25 @@ export const DesignProjectTemplate: React.FC<{
                   <span>Explore Figma Design</span>
                   <ExternalLink size={12} className="opacity-60" />
                 </a>
+              ) : project.githubUrl ? (
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-slate-900 text-white hover:bg-slate-800 transition-colors text-xs font-mono font-semibold"
+                  >
+                    <Github size={14} />
+                    <span>View UI on GitHub</span>
+                    <ExternalLink size={12} className="opacity-60" />
+                  </a>
+                  {project.availabilityNote && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-mono">
+                      <Lock size={12} className="shrink-0" />
+                      <span>{project.availabilityNote}</span>
+                    </span>
+                  )}
+                </div>
               ) : project.repoRequest ? (
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a
@@ -351,19 +393,34 @@ export const DesignProjectTemplate: React.FC<{
                         <div
                           className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-white border border-border space-y-2.5 sm:space-y-3 hover:border-primary/40 hover:shadow-md transition-[border-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group min-w-0 h-full"
                         >
-                        <div className="flex items-center justify-between">
-                          <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                            {screen.iconName && DESIGN_ICONS[screen.iconName]
-                              ? DESIGN_ICONS[screen.iconName]
-                              : <Layout className="w-5 h-5 text-primary" />}
+                        {project.hideScreenCount ? (
+                          <div className="flex items-center gap-3">
+                            <div className="p-2 rounded-lg bg-primary/10 text-primary shrink-0">
+                              {screen.iconName && DESIGN_ICONS[screen.iconName]
+                                ? DESIGN_ICONS[screen.iconName]
+                                : <Layout className="w-5 h-5 text-primary" />}
+                            </div>
+                            <h3 className="text-sm sm:text-base font-bold text-foreground group-hover:text-primary transition-colors leading-snug">
+                              {screen.title}
+                            </h3>
                           </div>
-                          <span className="text-xs font-mono text-muted-foreground">
-                            Screen 0{idx + 1}
-                          </span>
-                        </div>
-                        <h3 className="text-sm sm:text-base font-bold text-foreground group-hover:text-primary transition-colors">
-                          {screen.title}
-                        </h3>
+                        ) : (
+                          <>
+                            <div className="flex items-center justify-between">
+                              <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                                {screen.iconName && DESIGN_ICONS[screen.iconName]
+                                  ? DESIGN_ICONS[screen.iconName]
+                                  : <Layout className="w-5 h-5 text-primary" />}
+                              </div>
+                              <span className="text-xs font-mono text-muted-foreground">
+                                Screen 0{idx + 1}
+                              </span>
+                            </div>
+                            <h3 className="text-sm sm:text-base font-bold text-foreground group-hover:text-primary transition-colors">
+                              {screen.title}
+                            </h3>
+                          </>
+                        )}
                         <p className="text-xs sm:text-sm text-foreground/75 leading-relaxed">
                           {screen.desc}
                         </p>
@@ -414,6 +471,11 @@ export const DesignProjectTemplate: React.FC<{
                           ? ` (${project.designSystemTokens.tokensCount} total tokens)`
                           : ''}
                       </span>
+                      {project.designSystemTokens.colorsNote && (
+                        <p className="text-xs sm:text-sm text-muted-foreground mb-3.5 leading-relaxed">
+                          {project.designSystemTokens.colorsNote}
+                        </p>
+                      )}
                       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3 w-full min-w-0">
                         {project.designSystemTokens.colors.map((c, ci) => (
                           <div
@@ -492,12 +554,108 @@ export const DesignProjectTemplate: React.FC<{
                 </div>
 
                 {project.mobileShowcase && project.mobileShowcase.length > 0 ? (
-                  <StaggerRise index={1}>
-                    <MobileScreenGallery
-                      screens={project.mobileShowcase}
-                      appName={project.shortTitle || project.title}
-                    />
-                  </StaggerRise>
+                  <div className="space-y-6">
+                    <StaggerRise index={1}>
+                      <MobileScreenGallery
+                        screens={project.mobileShowcase}
+                        appName={project.shortTitle || project.title}
+                        config={project.mobileShowcaseConfig}
+                      />
+                    </StaggerRise>
+
+                    {project.dialogShowcase && project.dialogShowcase.items.length > 0 && (
+                      <StaggerRise index={2}>
+                        <div className="rounded-xl sm:rounded-2xl border border-border bg-white p-4 sm:p-6 md:p-8 space-y-5">
+                          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-border">
+                            <div className="space-y-1">
+                              <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-widest text-primary">
+                                <MessageSquareWarning size={13} />
+                                {project.dialogShowcase.eyebrow || 'Dialogs & System States'}
+                              </span>
+                              <h3 className="text-base sm:text-lg md:text-xl font-bold text-foreground">
+                                {project.dialogShowcase.title}
+                              </h3>
+                              {project.dialogShowcase.subtitle && (
+                                <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
+                                  {project.dialogShowcase.subtitle}
+                                </p>
+                              )}
+                            </div>
+
+                            {project.dialogShowcase.moreLink && (
+                              project.dialogShowcase.moreLink.href.startsWith('http') ? (
+                                <a
+                                  href={project.dialogShowcase.moreLink.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900 text-white hover:bg-slate-800 transition-colors text-[11px] font-mono font-semibold shrink-0 self-start sm:self-auto"
+                                >
+                                  <span>{project.dialogShowcase.moreLink.label}</span>
+                                  <ArrowUpRight size={13} />
+                                </a>
+                              ) : (
+                                <a
+                                  href={project.dialogShowcase.moreLink.href}
+                                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900 text-white hover:bg-slate-800 transition-colors text-[11px] font-mono font-semibold shrink-0 self-start sm:self-auto"
+                                >
+                                  <Mail size={12} />
+                                  <span>{project.dialogShowcase.moreLink.label}</span>
+                                </a>
+                              )
+                            )}
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                            {project.dialogShowcase.items.map((dialog) => (
+                              <div
+                                key={dialog.id}
+                                className="flex flex-col rounded-xl border border-border overflow-hidden bg-slate-50/70"
+                              >
+                                <div
+                                  className="p-4 sm:p-5 flex items-center justify-center bg-slate-100/60 border-b border-border"
+                                  style={
+                                    project.dialogShowcase?.canvasBg
+                                      ? { backgroundColor: project.dialogShowcase.canvasBg }
+                                      : undefined
+                                  }
+                                >
+                                  <div className="relative w-full aspect-[402/361]">
+                                    <ManagedImage
+                                      src={dialog.image}
+                                      alt={`${dialog.title} — ${project.title} dialog UI by Khush Makwana`}
+                                      fill
+                                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+                                      theme="light"
+                                      accentColor={project.mobileShowcaseConfig?.accentColor || '#314536'}
+                                      loadingLabel="Loading dialog…"
+                                      fallbackTitle={dialog.title}
+                                      fallbackSubtitle={dialog.tag}
+                                      fallbackDescription={dialog.desc}
+                                      fallbackBadge="Preview unavailable"
+                                      className="object-contain"
+                                    />
+                                  </div>
+                                </div>
+                                <div className="p-4 space-y-1.5 flex-1">
+                                  <div className="flex items-center justify-between gap-2">
+                                    <h4 className="text-sm font-bold text-foreground">
+                                      {dialog.title}
+                                    </h4>
+                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-white text-slate-600 border border-border shrink-0">
+                                      {dialog.tag}
+                                    </span>
+                                  </div>
+                                  <p className="text-xs text-muted-foreground leading-relaxed">
+                                    {dialog.desc}
+                                  </p>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </StaggerRise>
+                    )}
+                  </div>
                 ) : project.watchShowcase && project.watchShowcase.length > 0 ? (
                   <StaggerRise index={1}>
                     <WatchScreenGallery
@@ -565,14 +723,22 @@ export const DesignProjectTemplate: React.FC<{
 
                             {/* Screenshot Container */}
                             <div className="relative w-full overflow-hidden bg-[#0B1326] flex items-center justify-center">
-                              <Image
+                              <ManagedImage
                                 src={project.proofScreens[activeScreenIndex].image}
                                 alt={`${project.proofScreens[activeScreenIndex].title} — ${project.title} Interface View by Khush Makwana`}
                                 width={1920}
                                 height={880}
-                                className="w-full h-auto object-contain block"
                                 sizes="(max-width: 1200px) 100vw, 1200px"
                                 priority
+                                theme="dark"
+                                accentColor="#2563EB"
+                                loadingLabel="Loading view…"
+                                fallbackTitle={project.proofScreens[activeScreenIndex].title}
+                                fallbackSubtitle={`Screen 0${activeScreenIndex + 1} of 0${project.proofScreens.length}`}
+                                fallbackDescription={project.proofScreens[activeScreenIndex].desc}
+                                fallbackBadge="Preview unavailable"
+                                wrapperClassName="min-h-[260px] sm:min-h-[360px] flex items-center justify-center"
+                                className="w-full h-auto object-contain block"
                               />
                             </div>
                           </div>
@@ -656,12 +822,19 @@ export const DesignProjectTemplate: React.FC<{
                 ) : project.image ? (
                   <StaggerRise index={1} className="rounded-xl sm:rounded-2xl border border-border bg-white p-4 sm:p-6 md:p-8 space-y-4 sm:space-y-6 w-full min-w-0">
                     <div className="relative aspect-[16/10] sm:aspect-[21/9] rounded-lg sm:rounded-xl overflow-hidden bg-slate-900 border border-border">
-                      <Image
+                      <ManagedImage
                         src={project.image}
                         alt={`${project.title} — Interface design and UX system visual by Khush Makwana`}
                         fill
-                        className="object-cover"
                         sizes="(max-width: 1200px) 100vw, 1000px"
+                        theme="dark"
+                        accentColor="#2563EB"
+                        loadingLabel="Loading preview…"
+                        fallbackTitle={project.title}
+                        fallbackSubtitle={project.category}
+                        fallbackDescription={project.subtitle}
+                        fallbackBadge="Preview unavailable"
+                        className="object-cover"
                       />
                     </div>
                   </StaggerRise>

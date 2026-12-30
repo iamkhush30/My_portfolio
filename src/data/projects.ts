@@ -1,5 +1,9 @@
-import type { MobileShowcaseScreen } from '@/features/case-study/mobile-screen-gallery';
+import type {
+  MobileScreenGalleryConfig,
+  MobileShowcaseScreen,
+} from '@/features/case-study/mobile-screen-gallery';
 import type { WatchShowcaseScreen } from '@/features/case-study/watch-screen-gallery';
+import { siteConfig } from '@/shared/lib/site-config';
 
 export type ProjectCategory = 'DevOps' | 'UI/UX Design';
 export type ProjectTemplate = 'devops' | 'design';
@@ -80,6 +84,26 @@ export interface IaCWorkflowStep {
   guardrail: string;
 }
 
+export interface DialogShowcaseItem {
+  id: string;
+  title: string;
+  tag: string;
+  image: string;
+  desc: string;
+}
+
+export interface DialogShowcaseConfig {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  canvasBg?: string;
+  moreLink?: {
+    label: string;
+    href: string;
+  };
+  items: DialogShowcaseItem[];
+}
+
 export interface ProjectItem {
   id: string;
   slug: string;
@@ -101,6 +125,7 @@ export interface ProjectItem {
   liveUrl?: string;
   figmaUrl?: string;
   hasLivePreview?: boolean;
+  availabilityNote?: string;
   repoRequest?: {
     label: string;
     subject: string;
@@ -126,10 +151,12 @@ export interface ProjectItem {
   challenge?: string;
   solution?: string;
   screens?: ScreenItem[];
+  hideScreenCount?: boolean;
   designSystemTokens?: {
     typography: string[];
     colors: { name: string; hex: string }[];
     tokensCount?: number;
+    colorsNote?: string;
   };
   keyFindings?: string[];
   proofSectionTitle?: string;
@@ -138,6 +165,8 @@ export interface ProjectItem {
   proofScreens?: ProofScreenTab[];
   uxDecisions?: UXDecision[];
   mobileShowcase?: MobileShowcaseScreen[];
+  mobileShowcaseConfig?: MobileScreenGalleryConfig;
+  dialogShowcase?: DialogShowcaseConfig;
   watchShowcase?: WatchShowcaseScreen[];
   // Placeholder markers
   isDraftSlot?: boolean;
@@ -148,7 +177,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: '01',
     slug: 'cicd-pipeline-ml-app',
-      title: 'CI/CD Pipeline for an ML App',
+    title: 'CI/CD Pipeline for an ML App',
     shortTitle: 'CI/CD Pipeline · ML App',
     subtitle: 'Automated CI Pipeline for Heart Disease Prediction',
     tagline: 'DevOps · CI/CD & Cloud Infrastructure',
@@ -712,11 +741,11 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
 
-
   {
     id: '06',
     slug: 'service-track',
     title: 'ServiceTrack · Service Business App',
+    hideScreenCount: true,
     shortTitle: 'ServiceTrack',
     subtitle: 'Mobile SaaS App for Client Tracking, Service Reminders, Billing & Inventory',
     tagline: 'Mobile UI/UX Case Study',
@@ -833,7 +862,8 @@ export const PROJECTS: ProjectItem[] = [
         { name: 'Warning / Low Stock Amber', hex: '#F59E0B' },
         { name: 'Alert / Out of Stock Red', hex: '#DC2626' },
       ],
-      tokensCount: 10,
+      colorsNote:
+        'Primary colors used consistently across the app. Additional supporting tints and shades are also used where needed for states, badges, and borders.',
     },
     keyFindings: [
       'Surface the decision, not the raw data (Reminders): Users had to mentally calculate dates to judge urgency. Leading with bold countdown states ("1 DAY LEFT", "DAYS OVERDUE") turned date-reading into instant prioritization.',
@@ -1066,17 +1096,26 @@ export const PROJECTS: ProjectItem[] = [
     template: 'design',
     role: 'Lead UI/UX Designer & Frontend Engineer',
     date: '2024',
-    tools: ['React.js', 'JavaScript', 'CSS Design Tokens', 'UI/UX Design', 'Data Visualization'],
+    tools: ['TypeScript', 'React.js', 'JavaScript', 'CSS Design Tokens', 'UI/UX Design', 'Data Visualization'],
     summary:
-      'A full-featured AI-powered stock prediction web application engineered directly in React and JavaScript — combining algorithmic signal analysis, live portfolio tracking, and multi-stock comparison into a data-dense, dark-mode-first financial interface.',
+      'An AI-powered stock prediction web interface designed and built directly in TypeScript and React — without Figma. Created for a client, the project combines algorithmic signal analysis, live portfolio tracking, and multi-stock comparison in a dark-mode-first financial UI. Only the frontend UI is showcased and shared publicly; the full live application relies on paid market APIs and remains private for the client.',
     archivedParagraph:
-      'Designed interfaces that are clear, functional, and visually deliberate — translated directly from information architecture into high-performance React components with modular state, responsive data tables, and dynamic financial charts.',
+      'Designed directly in code rather than Figma: translated information architecture straight into modular TypeScript and React components, responsive data tables, and financial charts. Because the live app depends on paid APIs and was delivered for a client, it is not hosted publicly.',
     seoTitle: 'Preed Financial Intelligence | Khush Makwana UI/UX Case Study',
     seoDescription:
-      'UI/UX design and frontend case study for Preed: An AI-driven stock prediction dashboard engineered in React and JavaScript with real-time portfolio analytics.',
+      'UI/UX design and frontend case study for Preed: A client financial intelligence UI designed directly in TypeScript and React with algorithmic signal analysis and portfolio views.',
     image: '/assets/preed1.png',
-    figmaUrl: 'https://www.figma.com',
+    githubUrl: 'https://github.com/iamkhush30/preed',
+    availabilityNote: 'Client project · UI only (full app uses paid APIs)',
     hasLivePreview: false,
+    designOwnershipNote: {
+      ownershipTitle: 'Designed Directly in Code (No Figma)',
+      ownershipText:
+        'Every layout, component, signal hierarchy, table structure, and chart view was designed and engineered directly in TypeScript and React rather than starting from a Figma file.',
+      feedbackTitle: 'Client Project · UI-Only Showcase',
+      feedbackText:
+        'This repository and case study cover the frontend UI only. The complete live application relies on paid third-party APIs and was built for a client, so the live app is not open for free public use.',
+    },
     metrics: [
       { label: 'Prediction Accuracy', value: '87.5%', note: 'Verified across 24 logged prediction events' },
       { label: 'Core Modules', value: '5 Screens', note: 'Analysis, Dashboard, Portfolio, Compare, Logs' },
@@ -1128,6 +1167,8 @@ export const PROJECTS: ProjectItem[] = [
         { name: 'Metric Purple', hex: '#A855F7' },
       ],
       tokensCount: 28,
+      colorsNote:
+        'Primary colors shown here from the broader 28-token design system. Additional supporting shades, opacity variants, and chart tones are used across dashboards and tables.',
     },
     keyFindings: [
       'Multi-factor confidence scoring (Sentiment, Technical, Fundamental) builds significantly higher user trust than a standalone target price.',
@@ -1173,9 +1214,331 @@ export const PROJECTS: ProjectItem[] = [
   },
 
   {
+    id: '08',
+    slug: 'mobile-fitness-app',
+    title: 'Mobile Fitness App',
+    hideScreenCount: true,
+    shortTitle: 'Mobile Fitness App',
+    subtitle: 'Warm Editorial Outdoor & Workout Tracking App Designed From Wireframe to UI in Figma',
+    tagline: 'Mobile UI/UX Case Study',
+    category: 'UI/UX Design',
+    template: 'design',
+    role: 'UI/UX Designer',
+    date: '2026',
+    tools: ['Figma', 'Wireframing', 'Mobile UI/UX', 'Design Systems', 'User Flows', 'Edge-Case States'],
+    summary:
+      'An outdoor and workout tracking app designed from initial wireframes to high-fidelity mobile screens and dialog states in Figma. Across 29 full app screens and 39 modal/feedback overlays, the experience covers onboarding, body-metric setup, daily calorie trends, training schedules, live GPS run tracking, strength interval timers, activity history, and real-world error recovery. I designed every screen, state, and component end to end.',
+    archivedParagraph:
+      'Built around a Warm Editorial / Earthy Minimalist visual direction — soft parchment cream, deep forest green, terracotta accents, and subtle topographic contour art — giving today’s fitness audience a quieter, low-pressure alternative to loud dark-mode tracker apps.',
+    seoTitle: 'Mobile Fitness App UI/UX | Khush Makwana Case Study',
+    seoDescription:
+      'UI/UX case study for a mobile fitness and outdoor run-tracking app designed in Figma — featuring warm editorial minimalism, 29 screens, 39 dialog/state overlays, live GPS tracking, and clear editorial typography.',
+    image: '/assets/fitness-app-cover-final.webp',
+    hasLivePreview: false,
+    repoRequest: {
+      label: 'Request Figma Access',
+      subject: 'Figma Access Request — Mobile Fitness App',
+      note: 'Full Figma file (29 screens + 39 dialogs & states) available on request.',
+    },
+    designOwnershipNote: {
+      ownershipTitle: 'End-to-End Design Ownership',
+      ownershipText:
+        'All 29 mobile screens, 39 dialog/snackbar overlays, topographic route motifs, reusable buttons, charts, and navigation patterns were wireframed and designed by me from scratch in Figma — focusing equally on visual craft and practical everyday usability.',
+      feedbackTitle: 'Built for Today’s Audience',
+      feedbackText:
+        'Rather than copying aggressive neon gym-tracker tropes, the warm cream and forest-green palette speaks to Gen Z and Millennial runners who prefer low-fatigue, uncluttered tools — turning workouts into an inviting daily fitness companion.',
+    },
+    metrics: [
+      {
+        label: 'Figma Screens',
+        value: '29 Screens',
+        note: 'Auth, onboarding, dashboard, calendar, GPS map, timer, stats & settings',
+      },
+      {
+        label: 'Dialog & State Frames',
+        value: '39 Overlays',
+        note: 'Permissions, GPS loss, pause/discard guardrails, loaders & pickers',
+      },
+      {
+        label: 'Visual Direction',
+        value: 'Warm Editorial',
+        note: 'Earthy minimalist palette built for easy everyday legibility',
+      },
+    ],
+    challenge:
+      'Most modern fitness apps overload users with dark neon dashboards, noisy gamification, and anxious streak alerts. At the same time, outdoor runners and casual lifters still need dependable core tools: quick onboarding, clear schedules, trustworthy GPS tracking, and graceful handling when location signals drop or sessions pause.',
+    solution:
+      'Designed an organic, warm-editorial mobile interface anchored on parchment cream (#F5EEE0), deep forest green (#314536), and restrained terracotta highlights (#A64327). Paired editorial serif numerals with clean sans-serif controls, floating bottom-dock navigation, tactile ruler pickers, and a full system of clear confirmation and error-recovery dialogs.',
+    screens: [
+      {
+        title: 'Auth, Guest Access & Recovery',
+        desc: 'Splash, Welcome (with Guest mode), Login, Register, Forgot Password, 4-digit OTP Verification, Reset Password, and Success confirmation — unified by subtle topographic route art.',
+        iconName: 'LogIn',
+      },
+      {
+        title: 'Tactile Onboarding Flow',
+        desc: 'Step-by-step setup with lb/kg weight ruler, inches/cm height ruler, and card-based training goal selector with clear progress indicators.',
+        iconName: 'Ruler',
+      },
+      {
+        title: 'Home Dashboard & Notifications',
+        desc: 'Personalized greeting, weekly calorie area curve with peak tooltip, today’s schedule with one-tap Start CTA, floating dark capsule dock, and upcoming-workout banner.',
+        iconName: 'LayoutDashboard',
+      },
+      {
+        title: 'Training Calendar & Scheduling',
+        desc: 'Compact weekly strip paired with color-coded run and strength cards so upcoming sessions read at a glance and can be rescheduled easily.',
+        iconName: 'Calendar',
+      },
+      {
+        title: 'Live GPS Run & Strength Timers',
+        desc: 'OpenStreetMap-styled live run tracker with distance, start time, duration, and calories, alongside a circular interval countdown screen for bodyweight strength workouts.',
+        iconName: 'MapPin',
+      },
+      {
+        title: 'Statistics, History & Settings',
+        desc: 'Day/Week/Month calorie bar chart highlighting peak days, filterable Activity History log, Account/Profile controls, Notification toggles, and Help & Support FAQ.',
+        iconName: 'BarChart2',
+      },
+    ],
+    designSystemTokens: {
+      typography: [
+        'Editorial Display Serif (Headings & Hero Numerals)',
+        'Geometric Sans-Serif Medium (CTAs, Tabs & Pickers)',
+        'Geometric Sans-Serif Regular (Body, Cards & Lists)',
+      ],
+      colors: [
+        { name: 'App Canvas Cream', hex: '#F5EEE0' },
+        { name: 'Primary Forest Green', hex: '#314536' },
+        { name: 'Editorial Heading Ink', hex: '#2A3528' },
+        { name: 'Body Copy Earth Brown', hex: '#594A3B' },
+        { name: 'Warm Sand Border', hex: '#DCC6A8' },
+        { name: 'Card Frame Tan', hex: '#C6AD8F' },
+        { name: 'Terracotta Accent', hex: '#A64327' },
+        { name: 'Warm Clay Tint', hex: '#F1D5BD' },
+        { name: 'Soft Sage Chip', hex: '#DCE5D5' },
+      ],
+      colorsNote:
+        'Primary colors used consistently across the app and dialogs. Subtle supporting tints and shades are also used where needed for elevation, chart bars, and borders.',
+    },
+    keyFindings: [
+      '39 overlays built from one reusable component: Permissions, pickers, loading cards, and error prompts all share the same container, font pairing, border, and stacked pill buttons. In Flutter or React Native, that means engineers only build one configurable modal component instead of 39 custom layouts—faster to ship and easier to keep consistent.',
+      'Thumb-zone ergonomics (Fitts’s Law): On the live map, the oversized pause button sits on the card seam for one-handed taps mid-run—similar to how Strava and Nike Run Club anchor large pause controls in the lower screen area.',
+      'The ruler picker trade-off (Weight / Height): Using a draggable ruler avoids opening the mobile keyboard and jumping the layout around. The trade-off is slower jumps for big value changes and accessibility—so the design pairs it with list-based picker sheets (Choose weight / Choose height) as a clean fallback.',
+      'Why this palette: I went with warm cream (#F5EEE0) to reduce eye glare, forest green (#314536) for trust and main actions, and terracotta (#A64327) only for highlights, active dates, and warnings—so every color has one clear job.',
+      'Low-friction entry & clear state (Recognition): Guest access lets new users explore before registering, and modal dialogs clearly state what transfers or stays saved.',
+      'Readable status & accessibility: The upcoming-workout banner surfaces timely info without blocking Home, Statistics adds a one-line chart takeaway, and Settings follows the device’s text-size preference.',
+      'Faster glancing with two font roles, not extra boxes: Using serif only for headlines and key numbers (62, 2.0 km, Aug 2026) and sans-serif for labels lets your eye find the main metric in under a second—without adding extra dividers, badges, or loud colors to force hierarchy.',
+    ],
+    proofSectionTitle: 'Curated Screen & Dialog Showcase',
+    proofSectionSubtitle: '05 · Selected High-Fidelity Screens & States',
+    mobileShowcaseConfig: {
+      screenAspectRatio: '390 / 844',
+      screenFit: 'contain',
+      screenCanvasBg: '#F5EEE0',
+      accentColor: '#314536',
+      showHomeIndicator: true,
+    },
+    mobileShowcase: [
+      {
+        id: 'splash',
+        title: 'Splash Screen',
+        module: 'Auth · Entry',
+        group: 'Auth & Setup',
+        image: '/assets/fitness-app/splash.webp',
+        purpose:
+          'Sets the outdoor brand tone immediately with the editorial headline, compact forest-green emblem, and delicate topographic trail illustration.',
+        highlights: [
+          'Single clear focal point without cluttered promotional banners',
+          'Dashed terracotta route path visually introduces the journey concept',
+        ],
+        wireframeVariant: 'auth',
+      },
+      {
+        id: 'login',
+        title: 'Login Screen',
+        module: 'Auth · Sign In',
+        group: 'Auth & Setup',
+        image: '/assets/fitness-app/login.webp',
+        purpose:
+          'Keeps returning-user sign-in fast and uncluttered with rounded outlined fields, password visibility toggle, and clear account recovery navigation.',
+        highlights: [
+          'Circular forest-green back button mirrors the app-wide navigation pattern',
+          'Subtle terracotta underline highlights Forgot Password and Register Now',
+        ],
+        wireframeVariant: 'auth',
+      },
+      {
+        id: 'weight',
+        title: 'Weight Ruler Picker',
+        module: 'Onboarding · Step 01',
+        group: 'Auth & Setup',
+        image: '/assets/fitness-app/weight.webp',
+        purpose:
+          'Replaces tedious keyboard typing with a tactile horizontal ruler and instant lb/kg segmented switch.',
+        highlights: [
+          '3-step progress bar uses terracotta to highlight the active onboarding stage',
+          'Oversized editorial serif numeral (62) remains legible at arm’s length',
+        ],
+        wireframeVariant: 'ruler',
+      },
+      {
+        id: 'options',
+        title: 'Training Goal Selector',
+        module: 'Onboarding · Step 03',
+        group: 'Auth & Setup',
+        image: '/assets/fitness-app/options.webp',
+        purpose:
+          'Captures the user’s primary fitness focus through four scannable option cards instead of dense dropdown menus.',
+        highlights: [
+          'Selected card shifts to warm clay fill with terracotta border and checkmark',
+          'Primary pill CTA switches cleanly to Start Now on the final step',
+        ],
+        wireframeVariant: 'target',
+      },
+      {
+        id: 'home',
+        title: 'Home Dashboard',
+        module: 'Core App · Tab 01',
+        group: 'Core & Plan',
+        image: '/assets/fitness-app/home.webp',
+        purpose:
+          'Summarizes weekly calorie burn and today’s planned sessions on one airy screen with zero dashboard clutter.',
+        highlights: [
+          'Smooth area chart highlights the active day (Fri · 505 cal) with a dark floating tooltip',
+          'Warm-up run card pairs timeline dot hierarchy with a single primary Start button',
+          'Floating dark forest-green bottom dock uses a cream circle for the active tab',
+        ],
+        wireframeVariant: 'dashboard',
+      },
+      {
+        id: 'notification',
+        title: 'Upcoming Workout Banner',
+        module: 'Core App · Alert State',
+        group: 'Core & Plan',
+        image: '/assets/fitness-app/notification.webp',
+        purpose:
+          'Demonstrates how a time-sensitive workout reminder appears cleanly inside the home screen without interrupting the entire viewport.',
+        highlights: [
+          'High-contrast forest-green banner surface stands out clearly over cream canvas',
+          'Displays workout name, time (4:00 PM), sets/reps metadata, and dismiss handle',
+        ],
+        wireframeVariant: 'reminders',
+      },
+      {
+        id: 'schedule',
+        title: 'Training Calendar',
+        module: 'Core App · Tab 02',
+        group: 'Core & Plan',
+        image: '/assets/fitness-app/schedule.webp',
+        purpose:
+          'Combines a compact monthly/weekly date strip with daily session cards so users can review their training rhythm at a glance.',
+        highlights: [
+          'Selected date (Fri, 7) pops clearly inside a solid terracotta badge',
+          'Color-coded icon tiles distinguish outdoor runs from bodyweight strength sessions',
+        ],
+        wireframeVariant: 'calendar',
+      },
+      {
+        id: 'map',
+        title: 'Live GPS Run Tracker',
+        module: 'Active Workout · Outdoor',
+        group: 'Tracking & Stats',
+        image: '/assets/fitness-app/map.webp',
+        purpose:
+          'Core outdoor centerpiece combining an OpenStreetMap-styled live route map with unmistakable distance, time, calorie, and pause controls.',
+        highlights: [
+          'Floating top bar keeps route goal visible while a cream bottom card anchors live metrics',
+          'Large circular pause button sits within easy one-thumb reach at the map/card seam',
+          'Subtle terracotta polyline traces the sample Pune route (Shivajinagar to Shaniwar Wada)',
+        ],
+        wireframeVariant: 'map',
+      },
+      {
+        id: 'statistics',
+        title: 'Your Statistics',
+        module: 'Insights · Tab 03',
+        group: 'Tracking & Stats',
+        image: '/assets/fitness-app/statistics.webp',
+        purpose:
+          'Translates workout logs into simple, readable calorie trends with instant Day, Week, and Month switching.',
+        highlights: [
+          'Muted clay bars frame the peak Thursday terracotta bar for instant pattern recognition',
+          'Top-right weekly average summary pairs with a direct Activity History shortcut',
+          'Activity at a glance card summarizes the chart in one plain-language sentence',
+        ],
+        wireframeVariant: 'analytics',
+      },
+      {
+        id: 'activity-history',
+        title: 'Activity History Log',
+        module: 'Insights · Training Log',
+        group: 'Tracking & Stats',
+        image: '/assets/fitness-app/activity-history.webp',
+        purpose:
+          'Gives users a clean, filterable archive of completed runs and strength sessions with monthly totals upfront.',
+        highlights: [
+          'Segmented filter pills (All workouts, Runs, Strength) narrow logs effortlessly',
+          'Aug at a glance card separates total sessions (sage) and total time (warm clay)',
+        ],
+        wireframeVariant: 'history',
+      },
+      {
+        id: 'settings',
+        title: 'Settings & Profile',
+        module: 'Account · Tab 04',
+        group: 'Tracking & Stats',
+        image: '/assets/fitness-app/settings.webp',
+        purpose:
+          'Centralizes member stats, account preferences, notifications, accessibility text size, and support inside a single clean scroll.',
+        highlights: [
+          'Compact height and weight badge pill surfaces key profile stats beneath the avatar',
+          'Hairline-grouped rows separate App Settings, Text Size, and Help & Support cleanly',
+        ],
+        wireframeVariant: 'settings',
+      },
+    ],
+    dialogShowcase: {
+      eyebrow: 'Edge-Case & Feedback System',
+      title: 'Key Dialogs & Snackbars (3 of 39)',
+      subtitle:
+        'A focused preview of the 39 interactive modals, pickers, loading states, and recovery prompts designed in Figma to keep outdoor sessions predictable when permissions, GPS, or pauses happen.',
+      moreLink: {
+        label: 'Request All 39 Dialogs & Figma',
+        href: `mailto:${siteConfig.links.email}?subject=${encodeURIComponent('Figma Access Request — Mobile Fitness App (Dialogs & Screens)')}`,
+      },
+      items: [
+        {
+          id: 'allow-location',
+          title: 'Allow Location?',
+          tag: 'Permission',
+          image: '/assets/fitness-app/allow-location-dialog.webp',
+          desc: 'Explains plainly why location is needed before triggering the system prompt, setting clear expectations when access is declined.',
+        },
+        {
+          id: 'gps-lost',
+          title: 'GPS Signal Lost',
+          tag: 'Error Recovery',
+          image: '/assets/fitness-app/gps-lost-dialog.webp',
+          desc: 'Reassures runners mid-session that previously recorded distance is safe while offering clear Try again or Keep session open paths.',
+        },
+        {
+          id: 'run-paused',
+          title: 'Run Paused',
+          tag: 'Session Control',
+          image: '/assets/fitness-app/run-paused-dialog.webp',
+          desc: 'Separates Resume, Finish, and destructive Discard actions clearly — using terracotta text solely on the irreversible discard option.',
+        },
+      ],
+    },
+    todoPlaceholders: [],
+  },
+
+  {
     id: '07',
     slug: 'smartwatch-ui-design',
     title: 'Smartwatch OS · Wearable UI Design',
+    hideScreenCount: true,
     shortTitle: 'Smartwatch UI',
     subtitle: '19-Screen Dark-Mode Smartwatch Interface Designed in Figma',
     tagline: 'Wearable UI/UX Case Study',
@@ -1264,17 +1627,14 @@ export const PROJECTS: ProjectItem[] = [
       ],
       colors: [
         { name: 'OLED Screen Black', hex: '#000000' },
-        { name: 'Card & Keypad Surface', hex: '#242424' },
-        { name: 'Health & Task Red', hex: '#FF0000' },
-        { name: 'Weather Yellow', hex: '#FFC300' },
-        { name: 'Alarm & Mode Orange', hex: '#FF9500' },
-        { name: 'Settings Blue', hex: '#2094FA' },
-        { name: 'Music Accent Indigo', hex: '#333FFF' },
-        { name: 'Do Not Disturb Violet', hex: '#787AFF' },
-        { name: 'Cellular & Comms Green', hex: '#04DE71' },
-        { name: 'Messages Muted Green', hex: '#338530' },
+        { name: 'Card & Keypad Grey', hex: '#242424' },
+        { name: 'Primary Text White', hex: '#FFFFFF' },
+        { name: 'Primary Accent Blue', hex: '#333FFF' },
+        { name: 'Action & Call Green', hex: '#2EFD00' },
+        { name: 'Health & Alert Red', hex: '#FF0000' },
       ],
-      tokensCount: 10,
+      colorsNote:
+        'Primary colors used consistently across the smartwatch interface. Subtle supporting tints and shades are also used where needed for gradients, artwork, and inactive states.',
     },
     keyFindings: [
       'One primary job per screen keeps wrist interactions fast: Combining multiple metrics or actions on a watch face slows scanning. Separating weather, steps, walking goal, and heart rate into single-focus swipeable cards made every value readable at arm’s length.',
@@ -1579,6 +1939,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     todoPlaceholders: [],
   },
+
   {
     id: '04',
     slug: 'online-electronics-store',
@@ -1656,6 +2017,8 @@ export const PROJECTS: ProjectItem[] = [
         { name: 'Dark Mode Surface', hex: '#09031B' },
         { name: 'Pure White Surface', hex: '#FFFFFF' },
       ],
+      colorsNote:
+        'Primary colors used across both light and dark storefront views. Additional supporting shades and neutrals are also used where needed for cards, borders, and status states.',
     },
     keyFindings: [
       'Sticky purchase actions on mobile increased mock checkout completions significantly.',
